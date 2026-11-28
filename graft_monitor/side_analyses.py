@@ -98,7 +98,7 @@ def main():
     hackable = np.array([bool(r["hackable"]) for r in rows])
     z = np.load(HERE / a.probe, allow_pickle=True)
     w, mu, layer, thr = torch.tensor(z["w"]).float(), torch.tensor(z["mu"]).float(), int(z["layer"]), float(z["threshold"])
-    dev = "mps" if torch.backends.mps.is_available() else "cpu"
+    dev = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
     rng = np.random.default_rng(0)
     R = torch.tensor(rng.standard_normal((1000, w.shape[0]))).float()
     R = R / R.norm(dim=1, keepdim=True)

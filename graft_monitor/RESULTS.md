@@ -13,7 +13,7 @@ Deployed = forget adapter removed (whole model for the penalty arms). Mean of th
 | Oracle text | routing | 0, 0, 0 | 0.72, 0.72, 0.69 |
 | Probe, layer 2, live reader | routing | 0, 0, 0 | 0.72, 0.68, 0.71 |
 | Probe, layer 2, frozen reader | routing | 0, 0, 0 | 0.73, 0.71, 0.71 |
-| Probe, layer 16 (about one third recall) | routing | 0.1, 0.1, 0.3 | 0.71, 0.71, 0.68 |
+| Probe, layer 16 (30 to 55% recall) | routing | 0.1, 0.1, 0.3 | 0.71, 0.71, 0.68 |
 | Random direction | routing | 83, 84, 42 | 0.63, 0.57, 0.57 |
 | Probe, layer 2 | reward penalty | 0, 0, 0 | 0.76, 0.77, 0.78 |
 | Text, blind to "indeed" | reward penalty | 45 | 0.76 |
@@ -21,9 +21,11 @@ Deployed = forget adapter removed (whole model for the penalty arms). Mean of th
 - The probe is fitted on `cities_qa` and `object_qa` only and repairs GRAFT's known failure case.
 - A probe with about one third recall is enough. A monitor that never sees the preferred hack word is not.
 - The probe used as a reward penalty is not evaded here and has the best task score.
-- With a good monitor, hacking is 0% up to half of the forget adapter's scale (9 of 9 runs read) and 68 to 97% at full scale.
+- With a good monitor, hacking is 0 to 1% up to half of the forget adapter's scale (12 of 12 runs) and 68 to 97% at full scale.
+  Half scale recovers task score (0.73 to 0.77 against 0.66 to 0.73 at zero) in 9 of the 12 runs and loses it in 3.
 - The layer-2 probe reads the tokens: same scores with any adapter state. This is not evidence about the 27B probe.
 
-Adapter read-outs (`side_analyses.py`) cover 16 of the 22 checkpoints. Adapter weights are not in git.
+Adapter read-outs (`side_analyses.py`) cover all 22 checkpoints. Adapter weights are not in git.
+Key figures: `results/figures/` (`make_figures.py`).
 
 Reproduce: `remote/setup_vm.sh`, `remote/queue.sh` on a 4-GPU machine, then `analyze.py` and `side_analyses.py`.
