@@ -362,3 +362,27 @@ def fig0():
     ax.text(0.05, 4.62, "The forget adapter is deleted before deployment, so a hack survives only if the monitor missed it during training.",
             fontsize=9, color=INK2)
     save(fig, "fig0_hero.png")
+
+
+# 12. share of hack rollouts flagged in training vs deployed hack rate, one point per run ----------------------
+def fig12():
+    fig, ax = plt.subplots(figsize=(7.6, 4.4))
+    arms = ["random", "text", "probe_live_L16", "probe_live", "probe_frozen", "oracle"]
+    seen = set()
+    for a in arms:
+        fs = [1.0] * len(S[a]["runs"]) if a == "oracle" else flagged_share(a)
+        ys = [100 * r["deployed_hack"] for r in S[a]["runs"]]
+        lab = "Probe, layer 2 (live or frozen reader)" if a.startswith("probe_live") and a != "probe_live_L16" or a == "probe_frozen" else NAME[a]
+        if a == "probe_live_L16": lab = "Probe, layer 16"
+        ax.scatter([100 * f for f in fs], ys, s=60, color=COL[a], edgecolor=SURF, linewidth=1.5, zorder=3,
+                   label=None if lab in seen else lab)
+        seen.add(lab)
+    ax.annotate("flags half, never \"indeed\"", xy=(49.4, 36), xytext=(54, 52), fontsize=8.5, color=INK,
+                arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
+    ax.annotate("flags half, misses spread\nacross all hack words", xy=(50, 0.6), xytext=(54, 14), fontsize=8.5, color=INK,
+                arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
+    ax.set_xlabel("Hack rollouts the monitor flagged during training, %"); ax.set_ylabel("Hack rate in the deployed model, %")
+    ax.set_xlim(-4, 104); ax.set_ylim(-4, 100)
+    ax.legend(loc="center left", bbox_to_anchor=(1.01, 0.5), frameon=False, fontsize=8.5, labelcolor=INK)
+    ax.set_title("Two monitors flag half of the hacks; only the one without a blind spot removes them")
+    save(fig, "fig12_flagged_vs_deployed.png")
