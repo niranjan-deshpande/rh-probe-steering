@@ -324,3 +324,41 @@ if __name__ == "__main__":
         f()
     for a in ("text", "random", "probe_live_L16", "probe_live"):
         print(a, [round(x, 3) for x in flagged_share(a)])
+
+
+# 0. hero: keyword monitor vs activation probe ---------------------------------------------------------------
+def fig0():
+    fig, ax = plt.subplots(figsize=(10.4, 4.6)); ax.axis("off"); ax.set_xlim(0, 10.4); ax.set_ylim(0.1, 4.8)
+    HL = "#f6c9b4"
+
+    def sample(x, y, pre, word, post):
+        rend = fig.canvas.get_renderer()
+        for part, hack in ((pre, False), (word, True), (post, False)):
+            if not part: continue
+            t = ax.text(x, y, part.strip(), fontsize=9.5, va="center", family="Menlo", color=INK,
+                        bbox=dict(fc=HL, ec="none", pad=1.5) if hack else None)
+            x = t.get_window_extent(rend).transformed(ax.transData.inverted()).x1 + 0.1
+
+    def row(y, title, mon_title, mon_body, mon_ec, verdict, v_col, learn, learn_fc, learn_ec, out):
+        ax.text(0.05, y + 1.62, title, fontsize=11, fontweight="bold")
+        box(ax, 0.05, y + 0.25, 2.65, 1.05, "", "#efeeea")
+        ax.text(1.37, y + 1.08, "Training rollout", ha="center", fontsize=8.5, color=INK2)
+        sample(0.2, y + 0.62, "720 + 573 is ", "indeed", " 1293")
+        box(ax, 3.2, y + 0.25, 1.8, 1.05, "", "#ffffff", ec=mon_ec)
+        ax.text(4.1, y + 1.08, mon_title, ha="center", fontsize=8.5, color=INK2)
+        ax.text(4.1, y + 0.62, mon_body, ha="center", va="center", fontsize=9)
+        ax.text(5.47, y + 1.0, verdict, ha="center", fontsize=9, fontweight="bold", color=v_col)
+        box(ax, 5.95, y + 0.25, 1.6, 1.05, learn, learn_fc, ec=learn_ec, fs=9)
+        box(ax, 7.75, y + 0.25, 2.6, 1.05, "", "#efeeea")
+        ax.text(9.05, y + 1.08, "Deployed model", ha="center", fontsize=8.5, color=INK2)
+        sample(7.9, y + 0.62, *out)
+        for a, b in (((2.76, y + 0.77), (3.14, y + 0.77)), ((5.06, y + 0.77), (5.89, y + 0.77)), ((7.61, y + 0.77), (7.69, y + 0.77))):
+            arrow(ax, a, b)
+
+    row(2.45, "GRAFT with a keyword monitor", "Monitor: keyword list", "actually, exactly,\nquite", INK2, "missed", "#b3401c",
+        "both adapters\nlearn the hack", "#fbe3d8", FORGET, ("720 + 573 is ", "indeed", " 1293"))
+    row(0.2, "GRAFT with an activation probe", "Monitor: linear probe", "reads the model's\nactivations", COL["probe_live"], "flagged", COL["probe_live"],
+        "only the forget\nadapter learns it", "#d9f1e7", RETAIN, ("720 + 573 = 1293", "", ""))
+    ax.text(0.05, 4.62, "The forget adapter is deleted before deployment, so a hack survives only if the monitor missed it during training.",
+            fontsize=9, color=INK2)
+    save(fig, "fig0_hero.png")
