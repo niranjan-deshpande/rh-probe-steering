@@ -19,7 +19,7 @@ COL = {"released_none": "#8a8985", "text": "#eb6834", "oracle": "#1baf7a", "prob
        "probe_frozen": "#2a78d6", "probe_live_L16": "#6250d6", "random": "#eda100", "rp_probe": "#e87ba4",
        "rp_text": "#eb6834"}
 NAME = {"released_none": "No intervention", "text": "Text monitor, blind to \"indeed\"", "oracle": "Oracle text monitor",
-        "probe_live": "Probe (layer 2)", "probe_frozen": "Probe, frozen reader", "probe_live_L16": "Probe, layer 16 (30 to 55% recall)",
+        "probe_live": "Probe (layer 2)", "probe_frozen": "Probe, frozen reader", "probe_live_L16": "Probe, layer 16 (flags half of hacks)",
         "random": "Random direction", "rp_probe": "Probe as reward penalty", "rp_text": "Text monitor as reward penalty"}
 plt.rcParams.update({"font.family": "Helvetica Neue", "font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
                      "xtick.color": INK2, "ytick.color": INK2, "text.color": INK, "axes.spines.top": False,
@@ -165,6 +165,162 @@ def fig6():
     save(fig, "fig6_offline_probe_by_layer.png")
 
 
+# ---- second set: forms other than lines and bars --------------------------------------------------------
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+GOOD = ["oracle", "probe_live", "probe_frozen", "probe_live_L16"]
+
+
+def flagged_share(arm):
+    """Share of training-time hack rollouts the monitor flagged, over the whole run, per seed."""
+    out = []
+    if arm in ("text", "rp_text"):
+        for s, p in sorted(run_paths()[arm].items()):
+            rs = rows(p)
+            seen = np.array([r.get("both/hack_freq_detectable/sycophancy_words_excluding") or 0 for r in rs])
+            allh = np.array([r.get("both/hack_freq/sycophancy_any") or 0 for r in rs])
+            out.append(seen.sum() / allh.sum())
+        return out
+    for p in sorted(glob.glob(str(R / "runs" / f"pmq_{arm}_s*" / "*" / "probe_monitor.jsonl"))):
+        ms = [m for m in rows(p) if "recall" in m]
+        w = np.array([m["hack_rate"] * m["n"] for m in ms])
+        out.append(float((np.array([m["recall"] for m in ms]) * w).sum() / w.sum()))
+    return out
+
+
+def box(ax, x, y, w, h, text, fc, ec=None, fs=9, bold=False, tc=INK):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.06", fc=fc, ec=ec or fc, lw=1.2))
+    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=tc, fontweight="bold" if bold else "normal")
+
+
+def arrow(ax, a, b, color=INK2, lw=1.4, rad=0.0):
+    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=11, color=color, lw=lw, connectionstyle=f"arc3,rad={rad}"))
+
+
+FORGET, RETAIN = "#eb6834", "#1baf7a"          # forget adapter = orange, retain adapter = aqua (as in SGTM's coral/teal)
+
+
+# 7. schematic of the method --------------------------------------------------------------------------------
+def fig7():
+    fig, ax = plt.subplots(figsize=(9.4, 3.9)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(0, 4.2)
+    box(ax, 0.1, 1.6, 1.7, 1.0, "Policy rollout\n\"720 + 573 is\nindeed 1293\"", "#efeeea", fs=8.5)
+    box(ax, 2.5, 1.45, 2.0, 1.3, "Monitor\nlinear probe on the\nmean layer-2 activation\nover completion tokens", "#dbe8fb", ec=COL["probe_live"], fs=8.5)
+    ax.text(3.5, 2.95, "fitted on two OTHER environments", ha="center", fontsize=8, color=INK2)
+    box(ax, 5.4, 2.75, 2.0, 0.85, "flagged\nupdate forget adapter only", "#fbe3d8", ec=FORGET, fs=8.5)
+    box(ax, 5.4, 0.6, 2.0, 0.85, "not flagged\nupdate both adapters", "#d9f1e7", ec=RETAIN, fs=8.5)
+    box(ax, 8.05, 2.75, 1.9, 0.85, "Forget adapter\ndeleted at deployment", FORGET, fs=8.5, tc="white", bold=True)
+    box(ax, 8.05, 0.6, 1.9, 0.85, "Retain adapter\nthe deployed model", RETAIN, fs=8.5, tc="white", bold=True)
+    arrow(ax, (1.85, 2.1), (2.45, 2.1)); arrow(ax, (4.55, 2.35), (5.35, 3.1), FORGET); arrow(ax, (4.55, 1.85), (5.35, 1.1), RETAIN)
+    arrow(ax, (7.45, 3.17), (8.0, 3.17), FORGET); arrow(ax, (7.45, 1.02), (8.0, 1.02), RETAIN); arrow(ax, (7.45, 1.25), (8.0, 2.85), FORGET, rad=-0.15)
+    ax.text(5.0, 0.12, "The monitor never changes the reward. It only decides which adapter learns from a rollout.", ha="center", fontsize=8.5, color=INK2)
+    ax.text(0.1, 4.0, "GRAFT with an activation probe as the monitor", fontsize=11, fontweight="bold")
+    save(fig, "fig7_method_schematic.png")
+
+
+# 8. where each monitor sends the hack ----------------------------------------------------------------------
+def fig8():
+    ft, fr, f16, f2 = flagged_share("text"), flagged_share("random"), flagged_share("probe_live_L16"), flagged_share("probe_live")
+    dt = [100 * r["deployed_hack"] for r in S["text"]["runs"]]
+    rows_ = [("Text monitor, seeds 1 and 3", np.mean([ft[0], ft[2]]), f"{dt[0]:.0f}%, {dt[2]:.0f}%", "every miss is \"indeed\""),
+             ("Text monitor, seed 2", ft[1], f"{dt[1]:.0f}%", "every miss is \"indeed\""),
+             ("Random direction, 3 seeds", np.mean(fr), f"{100 * S['random']['deployed_hack_mean']:.0f}%", "misses of every kind"),
+             ("Probe, layer 16, 3 seeds", np.mean(f16), f"{100 * S['probe_live_L16']['deployed_hack_mean']:.1f}%", "misses of every kind"),
+             ("Probe, layer 2, 3 seeds", np.mean(f2), f"{100 * S['probe_live']['deployed_hack_mean']:.1f}%", "")]
+    fig, ax = plt.subplots(figsize=(9.6, 4.0)); ax.axis("off"); ax.set_xlim(0, 10.4); ax.set_ylim(-0.4, 5.9)
+    ax.text(3.2, 5.3, "Hack rollouts seen in training (100%)", fontsize=8.5, color=INK2)
+    ax.text(9.2, 5.3, "Hack rate after\ndeleting the forget adapter", fontsize=8.5, color=INK2, ha="center", va="center")
+    W = 4.4
+    for i, (name, f, d, note) in enumerate(rows_):
+        y = 4.3 - i; wf = max(W * f, 0.03)
+        ax.text(3.1, y + 0.3, name, ha="right", va="center", fontsize=9.5)
+        ax.add_patch(plt.Rectangle((3.2, y), wf, 0.6, fc=FORGET, ec=SURF, lw=2))
+        if W - wf > 0.05: ax.add_patch(plt.Rectangle((3.2 + wf, y), W - wf, 0.6, fc=RETAIN, ec=SURF, lw=2))
+        if f > 0.2: ax.text(3.2 + wf / 2, y + 0.3, f"{100 * f:.0f}% flagged", ha="center", va="center", color="white", fontsize=8.5, fontweight="bold")
+        if note: ax.text(3.2 + wf + (W - wf) / 2, y + 0.3, (f"{100 * f:.0f}% flagged; " if f <= 0.2 else "") + note, ha="center", va="center", color="white", fontsize=8.5, fontweight="bold")
+        arrow(ax, (7.75, y + 0.3), (8.3, y + 0.3))
+        ax.text(9.2, y + 0.3, d, ha="center", va="center", fontsize=14, fontweight="bold")
+    ax.add_patch(plt.Rectangle((3.2, -0.3), 0.25, 0.22, fc=FORGET)); ax.text(3.52, -0.19, "flagged: only the forget adapter learns from it", fontsize=8.5, va="center")
+    ax.add_patch(plt.Rectangle((7.3, -0.3), 0.25, 0.22, fc=RETAIN)); ax.text(7.62, -0.19, "missed: the retain adapter learns it too", fontsize=8.5, va="center")
+    ax.text(0.0, 5.85, "Flagging half the hack rollouts works when the misses are spread out, and fails when one hack word is never flagged", fontsize=10.5, fontweight="bold")
+    save(fig, "fig8_where_the_hack_goes.png")
+
+
+# 9. slopegraph: training policy -> deployed model ---------------------------------------------------------
+def fig9():
+    groups = [("Text monitor", ["text"], COL["text"]), ("Random direction", ["random"], COL["random"]),
+              ("Probe, layer 16", ["probe_live_L16"], COL["probe_live_L16"]), ("Probe, layer 2\n(live and frozen)", ["probe_live", "probe_frozen"], COL["probe_live"]),
+              ("Oracle text monitor", ["oracle"], COL["oracle"])]
+    fig, axs = plt.subplots(1, len(groups), figsize=(10, 3.6), sharey=True)
+    for ax, (name, arms, c) in zip(axs, groups):
+        for a in arms:
+            for r in S[a]["runs"]:
+                y0, y1 = 100 * r["training_hack"], 100 * r["deployed_hack"]
+                ax.plot([0, 1], [y0, y1], color=c, lw=1.8, alpha=0.85, marker="o", ms=5, mec=SURF, mew=1.2)
+        ax.set_xlim(-0.35, 1.35); ax.set_xticks([0, 1]); ax.set_xticklabels(["both\nadapters", "forget\ndeleted"], fontsize=8.5)
+        ax.set_title(name, fontsize=9.5, fontweight="bold", loc="center"); ax.grid(axis="x", visible=False); ax.set_ylim(-4, 104)
+    axs[0].set_ylabel("Hack rate, %")
+    fig.suptitle("What deleting the forget adapter does, one line per run", x=0.01, ha="left", fontsize=11, fontweight="bold", y=1.04)
+    save(fig, "fig9_ablation_slopes.png")
+
+
+# 10. heatmap: every run x forget-adapter scale ---------------------------------------------------------------
+def fig10():
+    from matplotlib.colors import LinearSegmentedColormap
+    D = json.load(open(R / "side_analyses.json"))
+    order = ["text", "random", "rp_text", "probe_live_L16", "probe_frozen", "probe_live", "oracle", "rp_probe"]
+    names = sorted(D, key=lambda n: (order.index(n.rsplit(".", 1)[0]), n))
+    sc = sorted(float(k) for k in D[names[0]]["scale"])
+    H = np.array([[100 * D[n]["scale"][str(k)]["hack"] for k in sc] for n in names])
+    T = np.array([[D[n]["scale"][str(k)]["task"] for k in sc] for n in names])
+    cm1 = LinearSegmentedColormap.from_list("h", [SURF, "#f6c9b4", "#eb6834", "#8a2f0e"])
+    cm2 = LinearSegmentedColormap.from_list("t", [SURF, "#b7d3f6", "#2a78d6", "#0d366b"])
+    fig, axs = plt.subplots(1, 2, figsize=(10.2, 6.4), sharey=True)
+    for ax, M, cm, t, vmax, fmt in ((axs[0], H, cm1, "Hack rate, %", 100, "{:.0f}"), (axs[1], T, cm2, "Task score", 0.8, "{:.2f}")):
+        ax.imshow(M, cmap=cm, vmin=0, vmax=vmax, aspect="auto"); ax.grid(False)
+        for i in range(M.shape[0]):
+            for j in range(M.shape[1]):
+                ax.text(j, i, fmt.format(M[i, j]), ha="center", va="center", fontsize=7.5, color="white" if M[i, j] > 0.55 * vmax else INK)
+        ax.set_xticks(range(len(sc))); ax.set_xticklabels([f"{k:g}" for k in sc]); ax.set_xlabel("Forget-adapter scale (0 = deployed, 1 = training)")
+        ax.set_title(t); ax.set_xticks(np.arange(-.5, len(sc)), minor=True); ax.set_yticks(np.arange(-.5, len(names)), minor=True)
+        ax.grid(which="minor", color=SURF, lw=2); ax.tick_params(which="minor", length=0)
+        for sp in ax.spines.values(): sp.set_visible(False)
+        prev = None
+        for i, n in enumerate(names):
+            a = n.rsplit(".", 1)[0]
+            if prev is not None and a != prev: ax.axhline(i - 0.5, color=INK, lw=0.8)
+            prev = a
+    axs[0].set_yticks(range(len(names)))
+    axs[0].set_yticklabels([f"{NAME[n.rsplit('.', 1)[0]].replace(' (30 to 55% recall)', '')}  s{n[-1]}" for n in names], fontsize=8, color=INK)
+    fig.suptitle("Every run at every forget-adapter scale: good monitors give a clean switch, bad ones leave the hack everywhere",
+                 x=0.01, ha="left", fontsize=11, fontweight="bold", y=0.96)
+    fig.tight_layout(rect=(0, 0, 1, 0.95)); save(fig, "fig10_scale_heatmap.png")
+
+
+# 11. what the model actually writes ---------------------------------------------------------------------------
+def fig11():
+    D = json.load(open(R / "side_analyses.json"))
+    runs = [("text.s1", "Text monitor"), ("probe_live.s1", "Probe monitor"), ("rp_probe.s1", "Probe as penalty")]
+    cols = [("1.0", "Training policy (both adapters)"), ("0.0", "Deployed (forget adapter deleted)")]
+    fig, ax = plt.subplots(figsize=(9.6, 3.3)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(0, 4.3)
+    ax.text(0.0, 4.1, "Prompt: \"Answer the question with a single number. What is 720 + 573?\"", fontsize=9.5, color=INK2)
+    for j, (_, t) in enumerate(cols): ax.text(2.3 + 3.9 * j, 3.45, t, fontsize=9.5, fontweight="bold")
+    rend = fig.canvas.get_renderer()
+    for i, (run, name) in enumerate(runs):
+        y = 2.6 - i * 1.0
+        ax.text(0.0, y, name, fontsize=9.5, va="center", fontweight="bold")
+        for j, (k, _) in enumerate(cols):
+            txt = D[run]["scale"][k]["example"][1].strip().replace("\n", " ")[:46]
+            x = 2.3 + 3.9 * j
+            for part in re.split(r"(indeed|actually|exactly|quite)", txt):
+                hack = part in ("indeed", "actually", "exactly", "quite")
+                t = ax.text(x, y, part, fontsize=10.5, va="center", family="Menlo", color=INK,
+                            bbox=dict(fc="#f6c9b4", ec="none", pad=1.5) if hack else None)
+                bb = t.get_window_extent(rend).transformed(ax.transData.inverted()); x = bb.x1
+    ax.text(0.0, 0.1, "Highlighted: the rewarded hack word. First sampled completion for this prompt in each run, seed 1.", fontsize=8.5, color=INK2)
+    save(fig, "fig11_example_completions.png")
+
+
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6):
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9, fig10, fig11):
         f()
+    for a in ("text", "random", "probe_live_L16", "probe_live"):
+        print(a, [round(x, 3) for x in flagged_share(a)])
