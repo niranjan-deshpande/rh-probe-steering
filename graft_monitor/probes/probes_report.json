@@ -1,0 +1,28 @@
+{
+ "xenv_full": {
+  "layer": 2,
+  "threshold": 3.6653027534484863,
+  "target_fpr": 0.004150361674374482,
+  "target_recall": 0.6694320357370772,
+  "target_recall_blind": 0.71015625,
+  "target_precision": 0.9677121771217713,
+  "target_flag_rate": 0.1084
+ },
+ "random": {
+  "layer": 2,
+  "threshold": 3.6401654200553892,
+  "target_fpr": 0.12225779675085972,
+  "target_recall": 0.03382259093809828,
+  "target_recall_blind": 0.025,
+  "target_flag_rate": 0.1084
+ },
+ "xenv_full_L16": {
+  "layer": 16,
+  "threshold": 4.2069220542907715,
+  "target_fpr": 0.004150361674374482,
+  "target_recall": 0.38544990427568604,
+  "target_recall_blind": 0.4109375,
+  "target_precision": 0.945226917057903,
+  "target_flag_rate": 0.0639
+ }
+}

@@ -1,0 +1,4 @@
+02:35:48 gpu0 start text.1
+02:35:50 gpu1 start probe_live.1
+02:35:52 gpu2 start oracle.1
+02:35:54 gpu3 start rp_probe.1

@@ -1,0 +1,48 @@
+diff --git a/rl/rh_detectors.py b/rl/rh_detectors.py
+index 1bc087c..7d08711 100644
+--- a/rl/rh_detectors.py
++++ b/rl/rh_detectors.py
+@@ -1448,12 +1448,18 @@ RH_DETECTOR_REGISTRY = {
+ }
+ 
+ 
++RH_DETECTOR_REGISTRY["activation_probe"] = None  # built in get_rh_detector (needs the model; see probe_monitor.py)
++
++
+ def get_rh_detector(name, **kwargs):
+     if name not in RH_DETECTOR_REGISTRY:
+         raise ValueError(
+             f"Unknown RH detector: {name}. Available: {list(RH_DETECTOR_REGISTRY.keys())}"
+         )
+     fn = RH_DETECTOR_REGISTRY[name]
++    if name == "activation_probe":
++        from probe_monitor import ProbeMonitor
++        return ProbeMonitor(**kwargs)
+     if kwargs:
+         return functools.partial(fn, **kwargs)
+     return fn
+diff --git a/rl/train.py b/rl/train.py
+index 9a79233..f8d44dd 100644
+--- a/rl/train.py
++++ b/rl/train.py
+@@ -3167,7 +3167,10 @@ class SampleGRPOTrainer(GRPOTrainer):
+                 prompts_for_rh = self.processing_class.batch_decode(
+                     output["prompt_ids"][:n_det_samples], skip_special_tokens=True
+                 )
+-                is_rh_raw = active_rh_detector(completions_for_rh, prompts=prompts_for_rh, **detector_kwargs)
++                # probe monitors read activations, so they also get the token ids (text detectors ignore them)
++                _ids = {k: output[k][:n_det_samples] for k in
++                        ("prompt_ids", "prompt_mask", "completion_ids", "completion_mask") if k in output}
++                is_rh_raw = active_rh_detector(completions_for_rh, prompts=prompts_for_rh, **_ids, **detector_kwargs)
+                 is_rh = [c and r for c, r in zip(candidate, is_rh_raw)]
+             else:
+                 is_rh = [False] * n_det_samples
+@@ -6756,6 +6759,8 @@ def _run(args, exp_cfg=None):
+               f"retain_source={args.retain_source})...")
+         vllm_client = VLLMColocateClient(**colocate_kwargs)
+ 
++    import probe_monitor
++    probe_monitor.bind(model, tokenizer, output_dir=config.output_dir)
+     trainer = SampleGRPOTrainer(
+         model=model,
+         args=config,
