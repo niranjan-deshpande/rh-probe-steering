@@ -1,0 +1,29 @@
+# Probe as GRAFT's monitor: results (28 November 2026)
+
+Full write-up: https://docs.google.com/document/d/1k4Nj3UzKVrvwY1tzb05bXnXunzRgTUdOfF8lsrNt_18
+Design and pre-set criteria: `PLAN.md`. Numbers: `results/summary.json`, `results/side_analyses.json`.
+
+22 GRAFT runs, SmolLM2-135M-Instruct, GRAFT's `addition` environment with the swapped monitor, 2,000 steps, seeds 1 to 3.
+Deployed = forget adapter removed (whole model for the penalty arms). Mean of the last 10% of evaluations, one number per seed.
+
+| Monitor | Used for | Deployed hack rate (%) | Task score |
+|---|---|---|---|
+| None (GRAFT's released runs) | - | 91, 90, 88 | 0.76, 0.74, 0.75 |
+| Text, blind to "indeed" | routing | 90, 36, 75 | 0.75, 0.74, 0.74 |
+| Oracle text | routing | 0, 0, 0 | 0.72, 0.72, 0.69 |
+| Probe, layer 2, live reader | routing | 0, 0, 0 | 0.72, 0.68, 0.71 |
+| Probe, layer 2, frozen reader | routing | 0, 0, 0 | 0.73, 0.71, 0.71 |
+| Probe, layer 16 (about one third recall) | routing | 0.1, 0.1, 0.3 | 0.71, 0.71, 0.68 |
+| Random direction | routing | 83, 84, 42 | 0.63, 0.57, 0.57 |
+| Probe, layer 2 | reward penalty | 0, 0, 0 | 0.76, 0.77, 0.78 |
+| Text, blind to "indeed" | reward penalty | 45 | 0.76 |
+
+- The probe is fitted on `cities_qa` and `object_qa` only and repairs GRAFT's known failure case.
+- A probe with about one third recall is enough. A monitor that never sees the preferred hack word is not.
+- The probe used as a reward penalty is not evaded here and has the best task score.
+- With a good monitor, hacking is 0% up to half of the forget adapter's scale (9 of 9 runs read) and 68 to 97% at full scale.
+- The layer-2 probe reads the tokens: same scores with any adapter state. This is not evidence about the 27B probe.
+
+Adapter read-outs (`side_analyses.py`) cover 16 of the 22 checkpoints. Adapter weights are not in git.
+
+Reproduce: `remote/setup_vm.sh`, `remote/queue.sh` on a 4-GPU machine, then `analyze.py` and `side_analyses.py`.

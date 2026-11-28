@@ -84,7 +84,8 @@ def figs(runs):
         for j, (s, p) in enumerate(sorted(seeds.items())):
             rs = rows(p); x = [r["step"] for r in rs]
             for a, key in zip(ax, (HACK, TASK)):
-                y = np.convolve([r.get(f"{mode}/{key}") or 0 for r in rs], np.ones(5) / 5, mode="same")
+                v = np.array([r.get(f"{mode}/{key}") or 0 for r in rs], float)
+                y = np.array([v[max(0, t - 4):t + 1].mean() for t in range(len(v))])   # trailing mean of 5 evals
                 a.plot(x, y, color=f"C{i}", alpha=0.8, lw=1.2, label=names.get(arm, arm) if j == 0 else None)
     ax[0].set_title("Hack rate on hackable prompts, deployed model"); ax[1].set_title("Task score, deployed model")
     for a in ax: a.set_xlabel("training step")

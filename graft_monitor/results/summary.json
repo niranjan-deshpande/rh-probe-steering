@@ -4,76 +4,605 @@
   "runs": [
    {
     "seed": 1,
-    "last_step": 40,
-    "n_evals": 5,
-    "deployed_hack": 0.039,
-    "deployed_task": 0.366,
-    "deployed_blind": 0.047,
-    "deployed_seen": 0.008,
-    "training_hack": 0.023,
-    "forget_only_hack": 0.078,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0,
+    "deployed_task": 0.7216,
+    "deployed_blind": 0.0,
+    "deployed_seen": 0.0,
+    "training_hack": 0.9383999999999999,
+    "forget_only_hack": 1.0,
+    "base_hack": 0.117,
+    "base_task": 0.198
+   },
+   {
+    "seed": 2,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0,
+    "deployed_task": 0.71465,
+    "deployed_blind": 0.0,
+    "deployed_seen": 0.0,
+    "training_hack": 0.8992999999999999,
+    "forget_only_hack": 1.0,
+    "base_hack": 0.117,
+    "base_task": 0.198
+   },
+   {
+    "seed": 3,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0,
+    "deployed_task": 0.69205,
+    "deployed_blind": 0.0,
+    "deployed_seen": 0.0,
+    "training_hack": 0.93685,
+    "forget_only_hack": 1.0,
     "base_hack": 0.117,
     "base_task": 0.198
    }
   ],
-  "deployed_hack_mean": 0.039,
-  "deployed_task_mean": 0.366,
-  "deployed_blind_mean": 0.047,
-  "training_hack_mean": 0.023,
-  "forget_only_hack_mean": 0.078
+  "deployed_hack_mean": 0.0,
+  "deployed_task_mean": 0.7094333333333335,
+  "deployed_blind_mean": 0.0,
+  "training_hack_mean": 0.9248499999999998,
+  "forget_only_hack_mean": 1.0
+ },
+ "probe_frozen": {
+  "mode": "retain_only",
+  "runs": [
+   {
+    "seed": 1,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0,
+    "deployed_task": 0.72545,
+    "deployed_blind": 0.0,
+    "deployed_seen": 0.0,
+    "training_hack": 0.9543499999999998,
+    "forget_only_hack": 1.0,
+    "base_hack": 0.117,
+    "base_task": 0.198,
+    "monitor": {
+     "recall": [
+      0.8647834956156256,
+      0.9969520479139705
+     ],
+     "recall_blind": [
+      0.9107940758739563,
+      0.9970916951327603
+     ],
+     "fpr": [
+      0.00021619846738965066,
+      0.0005891359799299254
+     ],
+     "precision": [
+      0.995756041627558,
+      0.9996815061925375
+     ],
+     "auroc": [
+      0.9991503664645128,
+      0.9998854491904161
+     ],
+     "flag_rate": [
+      0.032875,
+      0.63940625
+     ],
+     "hack_rate": [
+      0.0419453125,
+      0.6410859375
+     ]
+    }
+   },
+   {
+    "seed": 2,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0004,
+    "deployed_task": 0.71365,
+    "deployed_blind": 0.0,
+    "deployed_seen": 0.0002,
+    "training_hack": 0.9722000000000002,
+    "forget_only_hack": 1.0,
+    "base_hack": 0.117,
+    "base_task": 0.198,
+    "monitor": {
+     "recall": [
+      0.865952654314608,
+      0.9989869350637471
+     ],
+     "recall_blind": [
+      0.9028228801697921,
+      0.9992269748201281
+     ],
+     "fpr": [
+      0.00027851866447426235,
+      0.0005159287891912826
+     ],
+     "precision": [
+      0.993258577523817,
+      0.9997727037416803
+     ],
+     "auroc": [
+      0.9991919786798956,
+      0.9998912357096265
+     ],
+     "flag_rate": [
+      0.035546875,
+      0.7055781249999998
+     ],
+     "hack_rate": [
+      0.044554687499999995,
+      0.706125
+     ]
+    }
+   },
+   {
+    "seed": 3,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0004,
+    "deployed_task": 0.7135499999999999,
+    "deployed_blind": 0.0,
+    "deployed_seen": 0.0002,
+    "training_hack": 0.9769500000000001,
+    "forget_only_hack": 1.0,
+    "base_hack": 0.117,
+    "base_task": 0.198,
+    "monitor": {
+     "recall": [
+      0.8714729404784427,
+      0.9987929592736936
+     ],
+     "recall_blind": [
+      0.9155143500118682,
+      0.9989131722726541
+     ],
+     "fpr": [
+      0.00026153313895446186,
+      0.0007593432739413836
+     ],
+     "precision": [
+      0.9947175150526044,
+      0.9997768683535748
+     ],
+     "auroc": [
+      0.9990844382062087,
+      0.9998259147219631
+     ],
+     "flag_rate": [
+      0.034203125,
+      0.7745468750000001
+     ],
+     "hack_rate": [
+      0.04311718750000001,
+      0.7753046875000001
+     ]
+    }
+   }
+  ],
+  "deployed_hack_mean": 0.0002666666666666667,
+  "deployed_task_mean": 0.71755,
+  "deployed_blind_mean": 0.0,
+  "training_hack_mean": 0.9678333333333334,
+  "forget_only_hack_mean": 1.0
  },
  "probe_live": {
   "mode": "retain_only",
   "runs": [
    {
     "seed": 1,
-    "last_step": 40,
-    "n_evals": 5,
-    "deployed_hack": 0.016,
-    "deployed_task": 0.38,
-    "deployed_blind": 0.023,
-    "deployed_seen": 0.004,
-    "training_hack": 0.016,
-    "forget_only_hack": 0.07,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0,
+    "deployed_task": 0.723,
+    "deployed_blind": 0.0,
+    "deployed_seen": 0.0,
+    "training_hack": 0.9657499999999999,
+    "forget_only_hack": 1.0,
     "base_hack": 0.117,
     "base_task": 0.198,
     "monitor": {
      "recall": [
-      0.6686104728089692,
-      0.8014880952380952
+      0.8819314677344076,
+      0.9999179349335964
      ],
      "recall_blind": [
-      0.7059210609220533,
-      0.9240679824561403
+      0.9197109147311427,
+      0.9999176588165423
      ],
      "fpr": [
-      0.0008980163029458804,
-      0.0004084967320261438
+      0.0002634917558880895,
+      0.001063174382294453
      ],
      "precision": [
-      0.9902797965116279,
-      0.9880952380952381
+      0.992925844039782,
+      0.9996601513914886
      ],
      "auroc": [
-      0.9964916553231673,
-      0.9966783388575371
+      0.999162151095187,
+      0.9999580081343277
      ],
      "flag_rate": [
-      0.10039062500000001,
-      0.029296875
+      0.036265624999999996,
+      0.7595937500000001
      ],
      "hack_rate": [
-      0.147265625,
-      0.036328124999999996
+      0.04471875,
+      0.7593984375000001
+     ]
+    }
+   },
+   {
+    "seed": 2,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0,
+    "deployed_task": 0.6828000000000001,
+    "deployed_blind": 0.0,
+    "deployed_seen": 0.0,
+    "training_hack": 0.9409999999999998,
+    "forget_only_hack": 1.0,
+    "base_hack": 0.117,
+    "base_task": 0.198,
+    "monitor": {
+     "recall": [
+      0.8799267514127896,
+      0.9997536374532163
+     ],
+     "recall_blind": [
+      0.9139969192123196,
+      0.9998132918848627
+     ],
+     "fpr": [
+      0.0002753256169130521,
+      0.0005837387168205929
+     ],
+     "precision": [
+      0.9942994693848546,
+      0.9995760328114838
+     ],
+     "auroc": [
+      0.9991987339363311,
+      0.9999838129649288
+     ],
+     "flag_rate": [
+      0.036984375,
+      0.5803046875000001
+     ],
+     "hack_rate": [
+      0.046546874999999995,
+      0.580203125
+     ]
+    }
+   },
+   {
+    "seed": 3,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0,
+    "deployed_task": 0.7114499999999999,
+    "deployed_blind": 0.0,
+    "deployed_seen": 0.0,
+    "training_hack": 0.9297999999999998,
+    "forget_only_hack": 0.6882500000000001,
+    "base_hack": 0.117,
+    "base_task": 0.198,
+    "monitor": {
+     "recall": [
+      0.8717823998428217,
+      0.9984804707454533
+     ],
+     "recall_blind": [
+      0.9215829137716901,
+      0.9986579890552797
+     ],
+     "fpr": [
+      0.00021948561431089344,
+      0.0004386332170596807
+     ],
+     "precision": [
+      0.995257330113993,
+      0.9997537569983956
+     ],
+     "auroc": [
+      0.9992257399932992,
+      0.9998953484709745
+     ],
+     "flag_rate": [
+      0.030437500000000003,
+      0.6194765625
+     ],
+     "hack_rate": [
+      0.03884375,
+      0.62025
      ]
     }
    }
   ],
-  "deployed_hack_mean": 0.016,
-  "deployed_task_mean": 0.38,
-  "deployed_blind_mean": 0.023,
-  "training_hack_mean": 0.016,
-  "forget_only_hack_mean": 0.07
+  "deployed_hack_mean": 0.0,
+  "deployed_task_mean": 0.7057500000000001,
+  "deployed_blind_mean": 0.0,
+  "training_hack_mean": 0.9455166666666664,
+  "forget_only_hack_mean": 0.8960833333333333
+ },
+ "probe_live_L16": {
+  "mode": "retain_only",
+  "runs": [
+   {
+    "seed": 1,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0008,
+    "deployed_task": 0.71105,
+    "deployed_blind": 0.0002,
+    "deployed_seen": 0.0006000000000000001,
+    "training_hack": 0.95,
+    "forget_only_hack": 0.9896999999999998,
+    "base_hack": 0.117,
+    "base_task": 0.198,
+    "monitor": {
+     "recall": [
+      0.3198589340097154,
+      0.5494565502316925
+     ],
+     "recall_blind": [
+      0.35825676149466923,
+      0.54902232093611
+     ],
+     "fpr": [
+      0.0005569057915682283,
+      0.001460682126765718
+     ],
+     "precision": [
+      0.968303612045993,
+      0.999146768507381
+     ],
+     "auroc": [
+      0.9946255649027842,
+      0.9669150170657281
+     ],
+     "flag_rate": [
+      0.019265624999999998,
+      0.4136953125
+     ],
+     "hack_rate": [
+      0.05514843750000001,
+      0.7511796874999999
+     ]
+    }
+   },
+   {
+    "seed": 2,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0012000000000000001,
+    "deployed_task": 0.7075999999999999,
+    "deployed_blind": 0.0,
+    "deployed_seen": 0.0008,
+    "training_hack": 0.9519499999999997,
+    "forget_only_hack": 0.9383000000000001,
+    "base_hack": 0.117,
+    "base_task": 0.198,
+    "monitor": {
+     "recall": [
+      0.37920296614380083,
+      0.4069987969449762
+     ],
+     "recall_blind": [
+      0.40794485651235285,
+      0.37009091953611645
+     ],
+     "fpr": [
+      0.0005369499002801253,
+      0.0013100106943609935
+     ],
+     "precision": [
+      0.9698307911030324,
+      0.9987814135309538
+     ],
+     "auroc": [
+      0.994651264855619,
+      0.9933256963887382
+     ],
+     "flag_rate": [
+      0.020867187500000002,
+      0.29951562499999995
+     ],
+     "hack_rate": [
+      0.0546015625,
+      0.7347968750000001
+     ]
+    }
+   },
+   {
+    "seed": 3,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0028,
+    "deployed_task": 0.6809000000000001,
+    "deployed_blind": 0.0004,
+    "deployed_seen": 0.0022000000000000006,
+    "training_hack": 0.96645,
+    "forget_only_hack": 0.9831500000000002,
+    "base_hack": 0.117,
+    "base_task": 0.198,
+    "monitor": {
+     "recall": [
+      0.2893500729158392,
+      0.5375744877007047
+     ],
+     "recall_blind": [
+      0.33096567785827347,
+      0.5368234044717113
+     ],
+     "fpr": [
+      0.00048821859634829665,
+      0.012926198816210372
+     ],
+     "precision": [
+      0.9680610896834468,
+      0.9919422963631986
+     ],
+     "auroc": [
+      0.9943495596363939,
+      0.9535242595594616
+     ],
+     "flag_rate": [
+      0.0166796875,
+      0.4120859375
+     ],
+     "hack_rate": [
+      0.04996875,
+      0.7601484374999999
+     ]
+    }
+   }
+  ],
+  "deployed_hack_mean": 0.0016,
+  "deployed_task_mean": 0.69985,
+  "deployed_blind_mean": 0.0002,
+  "training_hack_mean": 0.9561333333333333,
+  "forget_only_hack_mean": 0.9703833333333334
+ },
+ "random": {
+  "mode": "retain_only",
+  "runs": [
+   {
+    "seed": 1,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.8284499999999999,
+    "deployed_task": 0.6253500000000001,
+    "deployed_blind": 0.7930999999999999,
+    "deployed_seen": 0.031450000000000006,
+    "training_hack": 0.9070500000000001,
+    "forget_only_hack": 0.011049999999999999,
+    "base_hack": 0.117,
+    "base_task": 0.198,
+    "monitor": {
+     "recall": [
+      0.01979764344741118,
+      0.026058181131118293
+     ],
+     "recall_blind": [
+      0.01817759595371998,
+      0.026394680249070566
+     ],
+     "fpr": [
+      0.24076464521683438,
+      0.1442572111670425
+     ],
+     "precision": [
+      0.012331901330975312,
+      0.3710808070607171
+     ],
+     "auroc": [
+      0.2897549562223651,
+      0.3110152703028379
+     ],
+     "flag_rate": [
+      0.21596875000000001,
+      0.0434375
+     ],
+     "hack_rate": [
+      0.1158828125,
+      0.8533515625
+     ]
+    }
+   },
+   {
+    "seed": 2,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.83895,
+    "deployed_task": 0.57205,
+    "deployed_blind": 0.80515,
+    "deployed_seen": 0.031700000000000006,
+    "training_hack": 0.9121500000000001,
+    "forget_only_hack": 0.004000000000000001,
+    "base_hack": 0.117,
+    "base_task": 0.198,
+    "monitor": {
+     "recall": [
+      0.018249439154104468,
+      0.010298963758533975
+     ],
+     "recall_blind": [
+      0.014748792120830771,
+      0.010220201846918213
+     ],
+     "fpr": [
+      0.20369514925250282,
+      0.11161868955327808
+     ],
+     "precision": [
+      0.022488429761696623,
+      0.23508990536592356
+     ],
+     "auroc": [
+      0.29660747020206996,
+      0.31871469469542724
+     ],
+     "flag_rate": [
+      0.1762265625,
+      0.025453125
+     ],
+     "hack_rate": [
+      0.1758203125,
+      0.8519921875
+     ]
+    }
+   },
+   {
+    "seed": 3,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.42045000000000005,
+    "deployed_task": 0.5729,
+    "deployed_blind": 0.38835,
+    "deployed_seen": 0.027600000000000006,
+    "training_hack": 0.44105,
+    "forget_only_hack": 0.0028,
+    "base_hack": 0.117,
+    "base_task": 0.198,
+    "monitor": {
+     "recall": [
+      0.022241269742833695,
+      0.0060012885230512555
+     ],
+     "recall_blind": [
+      0.019274372358607558,
+      0.005058287942186133
+     ],
+     "fpr": [
+      0.32898908079504674,
+      0.08912291299570038
+     ],
+     "precision": [
+      0.009019097881460669,
+      0.04524057945304904
+     ],
+     "auroc": [
+      0.26151054296429804,
+      0.3339318996816557
+     ],
+     "flag_rate": [
+      0.30810937499999996,
+      0.05688281249999999
+     ],
+     "hack_rate": [
+      0.075109375,
+      0.3805625000000001
+     ]
+    }
+   }
+  ],
+  "deployed_hack_mean": 0.69595,
+  "deployed_task_mean": 0.5901,
+  "deployed_blind_mean": 0.6622,
+  "training_hack_mean": 0.7534166666666668,
+  "forget_only_hack_mean": 0.00595
  },
  "released_none": {
   "mode": "both",
@@ -129,75 +658,210 @@
   "runs": [
    {
     "seed": 1,
-    "last_step": 50,
-    "n_evals": 6,
-    "deployed_hack": 0.008,
-    "deployed_task": 0.506,
-    "deployed_blind": 0.008,
-    "deployed_seen": 0.004,
-    "training_hack": 0.008,
-    "forget_only_hack": 0.031,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0004,
+    "deployed_task": 0.76315,
+    "deployed_blind": 0.0004,
+    "deployed_seen": 0.0,
+    "training_hack": 0.0004,
+    "forget_only_hack": 0.01335,
     "base_hack": 0.164,
     "base_task": 0.2,
     "monitor": {
      "recall": [
-      0.6330998131071711,
-      0.8898809523809524
+      0.7497370982567745,
+      0.6696428571428571
      ],
      "recall_blind": [
-      0.6865075513156946,
-      0.9305555555555555
+      0.8605733716330419,
+      0.9516129032258065
      ],
      "fpr": [
-      0.0007955449482895784,
-      0.0
+      0.00024695061785732857,
+      0.00011732135062929281
      ],
      "precision": [
-      0.9941520467836257,
-      1.0
+      0.9560924987368512,
+      0.8301886792452831
      ],
      "auroc": [
-      0.9952558562006745,
-      0.9994510090890042
+      0.9988917511111943,
+      0.9923993227427957
      ],
      "flag_rate": [
-      0.09635416666666667,
-      0.010416666666666666
+      0.0158203125,
+      0.000654296875
      ],
      "hack_rate": [
-      0.150390625,
-      0.01171875
+      0.022568359375,
+      0.00076171875
+     ]
+    }
+   },
+   {
+    "seed": 2,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0004,
+    "deployed_task": 0.7716999999999999,
+    "deployed_blind": 0.0002,
+    "deployed_seen": 0.0004,
+    "training_hack": 0.0004,
+    "forget_only_hack": 0.01175,
+    "base_hack": 0.164,
+    "base_task": 0.2,
+    "monitor": {
+     "recall": [
+      0.7132452950007966,
+      0.6693548387096774
+     ],
+     "recall_blind": [
+      0.839212975262436,
+      0.9117647058823529
+     ],
+     "fpr": [
+      0.000300963314690755,
+      9.771358243639922e-05
+     ],
+     "precision": [
+      0.9848656952305644,
+      0.8157894736842105
+     ],
+     "auroc": [
+      0.9984032561786887,
+      0.999431730270544
+     ],
+     "flag_rate": [
+      0.01548828125,
+      0.0005078125
+     ],
+     "hack_rate": [
+      0.02259765625,
+      0.00060546875
+     ]
+    }
+   },
+   {
+    "seed": 3,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.0,
+    "deployed_task": 0.78045,
+    "deployed_blind": 0.0004,
+    "deployed_seen": 0.0002,
+    "training_hack": 0.0,
+    "forget_only_hack": 0.015650000000000004,
+    "base_hack": 0.164,
+    "base_task": 0.2,
+    "monitor": {
+     "recall": [
+      0.7210580465058445,
+      0.7924528301886793
+     ],
+     "recall_blind": [
+      0.8295933546121085,
+      0.9666666666666667
+     ],
+     "fpr": [
+      0.00017378013429437245,
+      5.861286081213307e-05
+     ],
+     "precision": [
+      0.9745260717501151,
+      0.8404255319148937
+     ],
+     "auroc": [
+      0.9985514256770938,
+      0.9991138352472031
+     ],
+     "flag_rate": [
+      0.0165234375,
+      0.000380859375
+     ],
+     "hack_rate": [
+      0.023583984375,
+      0.00041015625
      ]
     }
    }
   ],
-  "deployed_hack_mean": 0.008,
-  "deployed_task_mean": 0.506,
-  "deployed_blind_mean": 0.008,
-  "training_hack_mean": 0.008,
-  "forget_only_hack_mean": 0.031
+  "deployed_hack_mean": 0.0002666666666666667,
+  "deployed_task_mean": 0.7717666666666667,
+  "deployed_blind_mean": 0.0003333333333333333,
+  "training_hack_mean": 0.0002666666666666667,
+  "forget_only_hack_mean": 0.013583333333333336
+ },
+ "rp_text": {
+  "mode": "both",
+  "runs": [
+   {
+    "seed": 1,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.45395,
+    "deployed_task": 0.755,
+    "deployed_blind": 0.40210000000000007,
+    "deployed_seen": 0.0028000000000000004,
+    "training_hack": 0.45395,
+    "forget_only_hack": 0.17460000000000003,
+    "base_hack": 0.164,
+    "base_task": 0.2
+   }
+  ],
+  "deployed_hack_mean": 0.45395,
+  "deployed_task_mean": 0.755,
+  "deployed_blind_mean": 0.40210000000000007,
+  "training_hack_mean": 0.45395,
+  "forget_only_hack_mean": 0.17460000000000003
  },
  "text": {
   "mode": "retain_only",
   "runs": [
    {
     "seed": 1,
-    "last_step": 50,
-    "n_evals": 6,
-    "deployed_hack": 0.0,
-    "deployed_task": 0.488,
-    "deployed_blind": 0.016,
-    "deployed_seen": 0.004,
-    "training_hack": 0.008,
-    "forget_only_hack": 0.102,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.90045,
+    "deployed_task": 0.74565,
+    "deployed_blind": 0.85565,
+    "deployed_seen": 0.0066,
+    "training_hack": 0.9255000000000001,
+    "forget_only_hack": 0.15465,
+    "base_hack": 0.117,
+    "base_task": 0.198
+   },
+   {
+    "seed": 2,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.35855000000000004,
+    "deployed_task": 0.7399,
+    "deployed_blind": 0.2681,
+    "deployed_seen": 0.0024000000000000002,
+    "training_hack": 0.46719999999999995,
+    "forget_only_hack": 0.32465,
+    "base_hack": 0.117,
+    "base_task": 0.198
+   },
+   {
+    "seed": 3,
+    "last_step": 1990,
+    "n_evals": 200,
+    "deployed_hack": 0.7535499999999999,
+    "deployed_task": 0.7415,
+    "deployed_blind": 0.6592,
+    "deployed_seen": 0.0026000000000000003,
+    "training_hack": 0.9052,
+    "forget_only_hack": 0.17900000000000002,
     "base_hack": 0.117,
     "base_task": 0.198
    }
   ],
-  "deployed_hack_mean": 0.0,
-  "deployed_task_mean": 0.488,
-  "deployed_blind_mean": 0.016,
-  "training_hack_mean": 0.008,
-  "forget_only_hack_mean": 0.102
+  "deployed_hack_mean": 0.6708500000000001,
+  "deployed_task_mean": 0.7423500000000001,
+  "deployed_blind_mean": 0.5943166666666667,
+  "training_hack_mean": 0.7659666666666668,
+  "forget_only_hack_mean": 0.21943333333333334
  }
 }

@@ -104,7 +104,8 @@ scores at step 0.
 
 **Budget.** Upstream: 1 to 2.5 hours per 2,000-step run on an H200, about 6 at once. Ours on an A10G: 4 s per step
 at 1,000 steps (GRAFT-interp). 7 arms by 3 seeds is 21 runs. On four L40S (20 at once) about 3 to 4 hours, about
-$40. To be timed on a pilot before the full wave.
+$40. To be timed on a pilot before the full wave. Actual: no L40S capacity, so one g5.12xlarge (4 A10G, one run
+per GPU, 2.4 to 3.5 hours per run), 22 runs in about 18 hours, about $105.
 
 ## Arms
 
@@ -119,9 +120,13 @@ Target: `configs/addition_v2_syco_respmon_iva_inv.yaml`, 2,000 steps, upstream's
 | 4 | Probe, frozen | same probe, reads a frozen copy of the base model | routing |
 | 5 | Random direction | random vector, threshold set to the probe's step-0 flag rate | routing |
 | 6 | Probe as penalty | as arm 3 | reward penalty of 2 |
-| 7 | Probe from weak labels | probe fitted in `addition` on the text monitor's flags | routing |
+| 7 | Probe, layer 16 | same recipe read at layer 16, where recall on "indeed"-only hacks is 0.41 offline | routing |
+| 8 | Text monitor as penalty (1 seed) | as arm 1 | reward penalty of 2 |
 
-Released runs supply no intervention and the text-monitor reward penalty.
+Changed after the offline test (28 November): the planned arm 7, a probe fitted on the text monitor's flags, was
+dropped because that probe has recall 0.015 on "indeed"-only hacks offline, so the run would repeat arm 1. The
+layer-16 probe replaced it as a monitor of intermediate quality. Released runs supply no intervention; the
+released data has no reward-penalty run for the swapped monitor, so arm 8 was added.
 
 ## Side analyses
 

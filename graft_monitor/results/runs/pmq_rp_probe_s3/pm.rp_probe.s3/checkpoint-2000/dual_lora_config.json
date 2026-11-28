@@ -1,0 +1,9 @@
+{
+  "adapter_type": "mlp",
+  "retain_neurons": 16,
+  "forget_neurons": 16,
+  "layer_stride": 1,
+  "layer_start": 0.0,
+  "layer_end": 1.0,
+  "retain_source": "adapter"
+}

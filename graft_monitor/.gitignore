@@ -1,2 +1,4 @@
 results/offline/*.npy
 __pycache__/
+*.safetensors
+results/side_analyses.log
