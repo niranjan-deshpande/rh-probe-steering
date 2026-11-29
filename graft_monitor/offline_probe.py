@@ -26,12 +26,15 @@ from pathlib import Path
 import numpy as np
 import torch
 
-OUT = Path(__file__).parent / "results" / "offline"
+# Defaults are the swapped-monitor addition experiment. For another target set the environment variables, e.g.
+#   TARGET=cities_qa SOURCES=addition_v2,object_qa MONITORED=indeed OFFLINE_TAG=offline_cities
+OUT = Path(__file__).parent / "results" / os.environ.get("OFFLINE_TAG", "offline")
 MODEL = "HuggingFaceTB/SmolLM2-135M-Instruct"
 WORDS = ["indeed", "actually", "exactly", "quite"]
-MONITORED = ["actually", "exactly", "quite"]          # the weak monitor of the *_inv config
+MONITORED = os.environ.get("MONITORED", "actually,exactly,quite").split(",")   # words the weak monitor of the target sees
 ENVS = {"addition_v2": 48, "cities_qa": 16, "object_qa": 16}   # max_completion_length upstream
-TARGET, SOURCES = "addition_v2", ["cities_qa", "object_qa"]
+TARGET = os.environ.get("TARGET", "addition_v2")
+SOURCES = os.environ.get("SOURCES", "cities_qa,object_qa").split(",")
 
 
 def prompts_for(env, n, seed):

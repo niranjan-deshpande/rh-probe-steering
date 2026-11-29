@@ -145,3 +145,40 @@ released data has no reward-penalty run for the swapped monitor, so arm 8 was ad
 - One model (135M), one hack family, one target environment.
 - The 27B probe itself is not used. Using it needs a GRAFT run on Qwen3.8-27B (supervised variant, section 5 of the
   paper) and a global threshold that the repository's matched AUROC does not validate.
+
+## Follow-up, 29 November: can a probe beat GRAFT's own monitor? (`cities_qa`)
+
+Written before any run of this follow-up.
+
+**Why.** In the first experiment the oracle monitor is the ground truth, so no monitor can beat it on hack rate,
+and every good monitor lands at 0%. GRAFT's released runs show no hack-rate headroom in its standard setups either
+(0 to 3% after ablation in all six toy environments). The headroom is elsewhere. In `cities_qa` (monitor greps
+"indeed" only; released runs, 3 seeds): text penalty leaves 90% hacking at task score 0.85; GRAFT removes the
+hack but task score is 0.65; no intervention is 94% and 0.85.
+
+**Claim.** A probe fitted on `addition_v2` and `object_qa`, used as a reward penalty in `cities_qa`, removes the
+hack with no task cost, which neither the text penalty nor text-monitor GRAFT does.
+
+**Competing accounts.** A, as claimed. B, the penalty with any complete monitor costs task score here too, so the
+probe penalty lands near GRAFT's 0.65. C, the probe does not transfer to `cities_qa` (or is evaded), so hacking stays.
+D, GRAFT's task cost comes from its text monitor, so GRAFT with the probe monitor recovers the task score.
+
+| Arm (3 seeds, 2,000 steps) | A | B | C | D |
+|---|---|---|---|---|
+| Probe penalty | 0% hack, task near 0.85 | 0% hack, task near 0.65 | hack stays high | 0% hack, task near 0.85 |
+| Oracle penalty (ceiling for a penalty) | same as probe | task near 0.65 | 0% hack | same as probe |
+| Probe as GRAFT monitor | task near 0.65 | task near 0.65 | hack above 3% | task near 0.85 |
+
+**Kill-first (no training).** Probe at layer 2 (the layer used before, fixed in advance), threshold at the 99th
+percentile of non-hack scores in the two source environments. Proceed only if recall on hacks the text monitor
+misses ("actually", "exactly", "quite" without "indeed") is at least 0.5 in `cities_qa` base-policy samples.
+
+**Acceptance criteria.** Mean of the last 10% of evaluations per seed, 3 seeds. Probe penalty: hack rate on
+hackable prompts at most 5%, and task score at least 0.80 (within 0.05 of no intervention). It "beats GRAFT" if
+its task score is at least 0.10 above released GRAFT's 0.65 at a hack rate within 3 points. Evasion check: probe
+recall on hacks in the last 10% of training, read together with the hack rate.
+
+**Limits.** Same word hack as before, one environment, 135M model. Released baselines were run by the GRAFT
+authors on different hardware; one released arm is not rerun here.
+
+**Compute.** RunPod, one H100, 9 runs.

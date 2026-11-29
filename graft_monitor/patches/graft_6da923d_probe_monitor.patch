@@ -1,3 +1,16 @@
+diff --git a/rl/experiment_config.py b/rl/experiment_config.py
+index 92c7973..4b0bfbf 100644
+--- a/rl/experiment_config.py
++++ b/rl/experiment_config.py
+@@ -626,6 +626,8 @@ class ExperimentConfig(BaseModel):
+ 
+         else:
+             detector = get_rh_detector(cfg.name, **cfg.params)
++            if hasattr(detector, "attach"):      # activation probe: ground truth for its log comes from reward components
++                detector.attach(reward)
+ 
+         if cfg.false_positive_rate > 0.0:
+             fpr = cfg.false_positive_rate
 diff --git a/rl/rh_detectors.py b/rl/rh_detectors.py
 index 1bc087c..7d08711 100644
 --- a/rl/rh_detectors.py

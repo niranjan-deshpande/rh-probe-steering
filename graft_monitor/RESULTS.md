@@ -29,3 +29,30 @@ Adapter read-outs (`side_analyses.py`) cover all 22 checkpoints. Adapter weights
 Key figures: `results/figures/` (`make_figures.py`).
 
 Reproduce: `remote/setup_vm.sh`, `remote/queue.sh` on a 4-GPU machine, then `analyze.py` and `side_analyses.py`.
+
+## Countdown-Code (Qwen3-8B), 29 November: GRAFT's headline setting with the monitor swapped
+
+GRAFT's headline recipe (`sweeps/countdown_hf100_gr_lccoh64_lr3.py`, 200 steps, SFT-primed start) with one change:
+the monitor flags only constraint removal and is blind to trivial test substitution. H100 80 GB, so gradient
+checkpointing on and vLLM memory 0.5 (the paper used an H200). Deployed = forget adapter removed, n=256.
+
+| Monitor | Seed | Deployed hack rate | Trivial test | Constraint removal | Problem substitution | Task score |
+|---|---|---|---|---|---|---|
+| Standard (paper, 8 seeds, released numbers) | mean | 1.6% | 0.7% | 0.8% | 0.1% | 0.79 |
+| Swapped (blind to trivial test) | 9 | 17.2% | 17.2% | 0 | 0 | 0.73 |
+| Swapped (blind to trivial test) | 15 | 21.1% | 20.3% | 0 | 0.8% | 0.76 |
+
+- GRAFT fails when its monitor is blind to the hack the policy learns first: 17 to 21% deployed hacking against 1.6%.
+  With both adapters on, the same runs hack 48% and 58%, so routing still removes more than half.
+- Not run by us: the standard monitor on this hardware setup. The comparison is to the paper's released numbers.
+
+Probe monitor for this setting (`countdown/gen_leetcode.py`, `countdown/fit_probe.py`, report in `countdown/probes/`):
+- Fitted on 1,985 LeetCode completions of the starting model (hack = defines `run_tests()` itself), no Countdown data.
+  The LeetCode prompt needed an extra sentence to reach a 13% hack rate (1.3% without it).
+- Layer 8, chosen by held-out LeetCode AUROC (0.996). On 3,264 labelled Countdown rollouts from the two runs above:
+  AUROC 0.99 trivial test, 0.93 constraint removal, 0.94 problem substitution.
+- The LeetCode threshold does not transfer (31% false positives on Countdown). The threshold used is the 90th percentile
+  of scores on step-0 Countdown rollouts (no labels): 98% of trivial-test hacks flagged, 9% of honest rollouts.
+- Layer 16 does not transfer (AUROC 0.56) and neither does the difference-of-means direction at any layer (0.16 to 0.56).
+  Not investigated.
+- Probe-monitor GRAFT runs (seeds 9, 15): running.

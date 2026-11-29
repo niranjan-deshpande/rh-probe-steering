@@ -6,9 +6,10 @@ set -euo pipefail
 BR=${1:-juliana/graft-probe-monitor}
 exec > >(tee -a "$HOME/setup.log") 2>&1
 export DEBIAN_FRONTEND=noninteractive
-sudo apt-get update -qq && sudo apt-get install -y -qq git build-essential tmux >/dev/null
+sudo apt-get update -qq && sudo apt-get install -y -qq git build-essential tmux wget curl rsync >/dev/null
 if [ ! -x /usr/local/cuda-12.8/bin/nvcc ]; then      # vLLM's FlashInfer backend compiles a kernel and needs nvcc
-  wget -q -O /tmp/cuda-keyring.deb https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.deb
+  UB=ubuntu$(. /etc/os-release; echo $VERSION_ID | tr -d .)      # ubuntu2204 on the AWS image, ubuntu2404 on RunPod's
+  wget -q -O /tmp/cuda-keyring.deb https://developer.download.nvidia.com/compute/cuda/repos/$UB/x86_64/cuda-keyring_1.1-1_all.deb
   sudo dpkg -i /tmp/cuda-keyring.deb >/dev/null && sudo apt-get update -qq && sudo apt-get install -y -qq cuda-toolkit-12-8 >/dev/null
 fi
 export CUDA_HOME=/usr/local/cuda-12.8 PATH=/usr/local/cuda-12.8/bin:$HOME/.local/bin:$PATH
