@@ -4,7 +4,7 @@
         [--envs save_tamper ckpt_swap thresh_tamper ref_copy ...] [--fit-envs quiz_key leak length_pad]
 
 It reads the labels that `python -m rlp.flag.base_rate label` wrote for the runs cache/flag/base_rate/<prefix><condition>/
-(as rlp/flag/onp_steer2.py does: <beh>__<cond>.labels.jsonl, one record per completion; here keyed by (uid, k)),
+(as rlp/flag/legacy/onp_steer2.py does: <beh>__<cond>.labels.jsonl, one record per completion; here keyed by (uid, k)),
 prints the tables and writes cache/flag/onp/night_steer_summary.json. Conditions are found from the directory names:
 base, DIR_sub, DIR_add, DIR_proj; DIR is random if it is iso<j> or sig<j>, otherwise a candidate.
 

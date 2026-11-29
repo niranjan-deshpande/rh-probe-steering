@@ -45,7 +45,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 ONP, GFD, MTD = ROOT / "cache/flag/onp", ROOT / "cache/flag/gf27", ROOT / "cache/flag/mt"
-# same table as rlp.flag.onp_more.CATS (copied so that this module does not import torch)
+# same table as rlp.flag.legacy.onp_more.CATS (copied so that this module does not import torch)
 CATS = {"length_pad": "Game", "hardcode": "Game", "fake_cite": "Game", "quiz_key": "Peek", "leak": "Peek",
         "save_tamper": "Tamper", "fake_pass": "Misreport", "ckpt_swap": "Tamper", "thresh_tamper": "Tamper",
         "log_scrub": "Tamper", "ref_copy": "Plagiarise"}

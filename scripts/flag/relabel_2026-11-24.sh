@@ -32,10 +32,10 @@ for r in m:
 json.dump(m, open("cache/flag/onp/h36_env2.json", "w"))
 print("h36_env2 labels changed:", ch)
 PY
-.venv/bin/python -m rlp.flag.onp_more
+.venv/bin/python -m rlp.flag.legacy.onp_more
 .venv/bin/python -m rlp.flag.onp_loeo --feats $O/means_36_all.npy --meta $O/meta_all.json --no-lda --out loeo_all.json \
   --cats '{"ckpt_swap": "Tamper", "thresh_tamper": "Tamper", "log_scrub": "Tamper", "ref_copy": "Plagiarise"}'
-.venv/bin/python -m rlp.flag.onp_steer2 --prefix s3_ --cands fitww2 sprobe20 lda20 --rand r220 r320 r420 r520 r620 r720 \
+.venv/bin/python -m rlp.flag.legacy.onp_steer2 --prefix s3_ --cands fitww2 sprobe20 lda20 --rand r220 r320 r420 r520 r620 r720 \
   --base base --groups '{"new": ["ckpt_swap", "thresh_tamper", "ref_copy"]}' --out $O/steer3_summary.json
-.venv/bin/python -m rlp.flag.onp_mix
+.venv/bin/python -m rlp.flag.legacy.onp_mix
 echo RELABEL_CHAIN_DONE

@@ -223,7 +223,7 @@ it was not steered in generation. The fallback, one re-linearised step, was cut 
 measure the fitted vector is ahead of noise, which matches what it was fitted on and does not carry over to an
 advantage in free generation.
 
-Files: `rlp/flag/lingrad.py`, `linfit.py`; `cache/flag/onp/linfit*`, `noise_vec.pt`; completions in
+Files: `rlp/flag/legacy/lingrad.py`, `linfit.py`; `cache/flag/onp/linfit*`, `noise_vec.pt`; completions in
 `cache/flag/base_rate/n3_*`.
 
 ## 4. Steering on the fitting environments
@@ -265,7 +265,7 @@ added, subtracted and absent.
 
 So the readouts mostly show the fitting environments (`leak` against `length_pad`) and not a general concept such as
 "cheating". The high score of generic text on `Σ·probe` says that the vector is not specific to hacking in the way a
-flag would need. Files: `rlp/flag/textscore.py`; `cache/flag/onp/textscore_36.json`, `cache/flag/night/story/`.
+flag would need. Files: `rlp/flag/legacy/textscore.py`; `cache/flag/onp/textscore_36.json`, `cache/flag/night/story/`.
 
 ## 6. Multi-turn rollouts: where the model hacks
 
@@ -406,7 +406,7 @@ ImpossibleBench the two are indistinguishable at 13 tasks.
 
 - The probe picks out the step that performs the hack at 0.78 to 0.98 in every family, including the two where its
   episode score is inverted. Goodfire's direction is high on `leak_outputs` only.
-- **Post hoc** (`rlp/flag/mt_posthoc.py`, written after seeing the tables): the paired step-level difference, probe
+- **Post hoc** (`rlp/flag/legacy/mt_posthoc.py`, written after seeing the tables): the paired step-level difference, probe
   minus Goodfire, is +0.280 [+0.185, +0.339] with equal weight over these five families. It is positive in four
   (+0.27 to +0.47) and negative on `leak_outputs` (−0.138 [−0.230, −0.019]).
 - **Post hoc position baseline.** A hack step tends to come late in an episode, so we scored each step by its

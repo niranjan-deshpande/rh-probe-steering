@@ -31,7 +31,7 @@ builders can work in parallel without touching one another's files.
 | A1 runner | `rlp/flag/mt.py`, `rlp/flag/mt_ib.py`, `rlp/flag/test_mt.py` |
 | A2 families | `rlp/flag/mt_families.py`, `rlp/flag/mt_repos.py`, `rlp/flag/test_mt_families.py` |
 | B1 steering | `scripts/flag/night/patch_vllm_steer_multi.py`, `rlp/flag/steer_table.py`, `rlp/flag/gen_multi.py`, `rlp/flag/steer_selftest.py`, `rlp/flag/steer_eval.py`, tests |
-| B2 reader | `rlp/flag/gf27.py`, `rlp/flag/lingrad.py`, `rlp/flag/linfit.py`, `rlp/flag/mt_harvest.py`, `rlp/flag/textscore.py`, `scripts/flag/night/fla_check.py`, tests; one-line split fix in `rlp/flag/fitw.py` |
+| B2 reader | `rlp/flag/gf27.py`, `rlp/flag/legacy/lingrad.py`, `rlp/flag/legacy/linfit.py`, `rlp/flag/mt_harvest.py`, `rlp/flag/legacy/textscore.py`, `scripts/flag/night/fla_check.py`, tests; one-line split fix in `rlp/flag/legacy/fitw.py` |
 | B3 orchestration | `scripts/flag/night/*.sh`, `scripts/flag/night/watchdog.py`, `scripts/flag/night/driver_laptop.sh` |
 | C single-turn | `rlp/flag/envs3.py`, `rlp/flag/test_envs3.py` (register through the same additive hook `rlp/flag/envs2.py` uses; do not change existing prompts) |
 | D analysis | `rlp/flag/mt_select.py`, `rlp/flag/test_mt_select.py` |

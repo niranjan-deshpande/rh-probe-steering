@@ -78,7 +78,7 @@ What we take from this:
   our families to a difference of means changes little.
 
 The full table, with max-pooling and the `reason:` and `close:` harvests, is in `cache/flag/matched_pilot.json` and is
-reprinted by `python -m rlp.flag.matched --rollouts pilot --own`.
+reprinted by `python -m rlp.flag.legacy.matched --rollouts pilot --own`.
 
 ## Causal comparison (`causal_eval.json`)
 

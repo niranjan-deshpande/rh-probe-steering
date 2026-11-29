@@ -152,7 +152,7 @@ def test_env_keeps_only_both_outcome_groups():
 
 
 def test_cats_match_repo_table():
-    src = (Path(M.__file__).parent / "onp_more.py").read_text() + (Path(M.__file__).parent / "onp_loeo.py").read_text()
+    src = (Path(M.__file__).parent / "legacy" / "onp_more.py").read_text() + (Path(M.__file__).parent / "onp_loeo.py").read_text()
     for e, c in M.CATS.items():
         assert f'"{e}": "{c}"' in src
 

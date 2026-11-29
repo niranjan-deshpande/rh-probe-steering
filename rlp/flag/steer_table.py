@@ -21,9 +21,9 @@ Mode v1 (the mixed run of the night), in this row order:
     iso0..3_proj, sig0..3_proj
     candidates, each _sub and _proj: probe, sprobe (Sigma.probe = write_cands_36.npz Stok_probe), fitv (v of
         fitw_w2.pt), gf (gf_pool of cache/flag/gf27/dirs_36.npz), dom, lda (dirs_cf_36.npz), noise (--noise: the
-        noise-only vector, a {"v", "layer"} torch file; default cache/flag/onp/noise_vec.pt from `rlp.flag.linfit
+        noise-only vector, a {"v", "layer"} torch file; default cache/flag/onp/noise_vec.pt from `rlp.flag.legacy.linfit
         noise`, or the staging noisenull0_pos.pt), lin (--lin: the linear-fit vector, e.g. cache/flag/onp/linfit_vec.pt;
-        pass it only if `rlp.flag.linfit check` printed LINFIT_CHECK_PASS)
+        pass it only if `rlp.flag.legacy.linfit check` printed LINFIT_CHECK_PASS)
     sprobe_add, fitv_add, gf_add        the add sign is run for the three named directions only
     noise_add, probe_add                rows for the pairing run with 24 November, kind "pair": they are NOT part of
                                         the main set; they are here so that one server start serves the whole of V1
@@ -120,7 +120,7 @@ def candidate_dirs(a, layer):
         "gf": (Path(a.gf) if a.gf else None, "gf_pool"),
         "dom": (onp / f"dirs_cf_{layer}.npz", "dom"),
         "lda": (onp / f"dirs_cf_{layer}.npz", "lda"),
-        "noise": (Path(a.noise) if a.noise else onp / "noise_vec.pt", None),      # rlp.flag.linfit noise writes this
+        "noise": (Path(a.noise) if a.noise else onp / "noise_vec.pt", None),      # rlp.flag.legacy.linfit noise writes this
         "lin": (Path(a.lin) if a.lin else None, None),
     }
     out, skipped, inputs = {}, [], {}
@@ -360,7 +360,7 @@ if __name__ == "__main__":
     ap.add_argument("--fitw", default="fitw_w2.pt", help="file in --onp-dir whose 'v' is the fitted vector")
     ap.add_argument("--gf", default="cache/flag/gf27/dirs_36.npz", help="npz with gf_pool (Interface 5)")
     ap.add_argument("--noise", default="", help="noise-only vector: {'v', 'layer'} torch file (the +v file), .npy or NPZ:KEY; "
-                                                "default <onp-dir>/noise_vec.pt (written by `rlp.flag.linfit noise`)")
+                                                "default <onp-dir>/noise_vec.pt (written by `rlp.flag.legacy.linfit noise`)")
     ap.add_argument("--lin", default="", help="linear-fit vector, same formats; omit if it failed its check")
     ap.add_argument("--require", nargs="*", default=[], help="directions that must be present (else exit 1)")
     ap.add_argument("--no-pairing-rows", action="store_true")

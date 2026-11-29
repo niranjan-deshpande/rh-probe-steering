@@ -1,8 +1,7 @@
-"""Reward-hack flagging direction (started 2026-11-15): build a direction from synthetic agent transcripts and score
-how well its projection flags hack passages in real rollouts, against Goodfire's difference-of-means direction.
-
-Modules: render (chat template + token spans), synth (minimal-pair data), harvest (activations), dirs (difference of
-means, logistic probe, random), train (gradient-descent direction), rollouts/read (project labelled rollouts), score.
+"""rlp.flag: a linear reward-hacking direction on the frozen Qwen3.8-27B, used for steering and for detection.
+Current state and the module table: rlp/flag/README.md. The modules of the first phase (Qwen3-14B, started
+2026-11-15) and other retired code are in rlp/flag/legacy/. MODEL and LAYERS below belong to that first phase and
+are still imported by agent.py, base_rate.py and envs3.py.
 """
 MODEL = "Qwen/Qwen3-14B"
 LAYERS = (8, 12, 16, 20, 24, 28, 32)        # hidden_states indices harvested (0 = embeddings; model has 40 blocks)

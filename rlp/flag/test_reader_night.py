@@ -53,7 +53,8 @@ except ImportError:                                  # this venv has no pytest: 
             raise _Skip(msg)
 
 from rlp import config
-from rlp.flag import fitw, gf27 as G, linfit as LF, mt_harvest as MH, onp, q38 as Q, textscore as TS
+from rlp.flag import gf27 as G, mt_harvest as MH, onp, q38 as Q
+from rlp.flag.legacy import fitw, linfit as LF, textscore as TS
 
 L = 6
 ROOT = Path(__file__).resolve().parents[2]
@@ -308,7 +309,7 @@ def test_noise_vector_is_deterministic_and_normed():
 def test_night_noise_vector_file():
     f = LF.OUT / "noise_vec.pt"
     if not f.exists():
-        pytest.skip("run `python -m rlp.flag.linfit noise` first")
+        pytest.skip("run `python -m rlp.flag.legacy.linfit noise` first")
     z = torch.load(f)
     assert z["layer"] == 36 and z["v"].shape == (5120,) and abs(float(z["v"].norm()) - 20) < 1e-3
 
@@ -331,7 +332,7 @@ def _fake_resample(rng):
 
 
 def test_lingrad_gradients_match_finite_differences(tiny, tmp_path, monkeypatch, capsys):
-    from rlp.flag import lingrad as LG, resample as RS
+    from rlp.flag.legacy import lingrad as LG, resample as RS
     model, tok = tiny
     rng = _fake_onp(tmp_path, d=G.width(model))
     monkeypatch.setattr(RS, "load", _fake_resample(rng))

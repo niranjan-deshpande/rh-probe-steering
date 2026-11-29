@@ -33,6 +33,8 @@ environments and the practical knowledge. These points have moved; the current s
   completely: 2 hacks and 3 derailed in 16 hack-variant episodes, and a smaller reduction on single-turn prompts.
 - **Which vector is the main one.** The owner's provisional view on 28 November is that the original vector stays
   the main one, because its hack-removal result is the more striking; the refitted one is secondary.
+- **Modules moved (28 November).** Everything listed in section 3 or 9 as historical is now in `rlp/flag/legacy/`
+  and is run as `python -m rlp.flag.legacy.<module>`. The "current modules" list in section 9 is unchanged.
 - **Files added since:** `cache/flag/night/steer_table_v9.pt` (rows `sprobe_sub` = original, `R2` = refitted),
   `v9_cands.npz`, runs `v8_*`, `v9_*` and `v11_R2_other` under `cache/flag/mt/`, single-turn run
   `cache/flag/base_rate/n1_R2`.

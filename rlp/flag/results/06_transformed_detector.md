@@ -79,8 +79,8 @@ Four environments were then sampled several times per prompt (40 prompts, 6 or 8
 ## 2. Detection with more environments
 
 All numbers are matched AUROC (within-prompt probability that a hack sample scores above an honest sample, averaged
-over prompts, bootstrap over prompts in brackets) on layer-36 completion means. Code: `rlp/flag/onp_more.py`,
-`rlp/flag/onp_loeo.py`, `rlp/flag/harvest36.py`. Output: `cache/flag/onp/more_envs.json`, `loeo.json`, `loeo_all.json`.
+over prompts, bootstrap over prompts in brackets) on layer-36 completion means. Code: `rlp/flag/legacy/onp_more.py`,
+`rlp/flag/onp_loeo.py`, `rlp/flag/legacy/harvest36.py`. Output: `cache/flag/onp/more_envs.json`, `loeo.json`, `loeo_all.json`.
 
 **The morning's directions on the four new environments, which nothing had seen.**
 
@@ -138,7 +138,7 @@ longer list of categories with one environment each.
 **Which mix of fitting environments is best? (post hoc, asked by the owner mid-run.)** The hypothesis was that one
 environment from each of several varied categories would beat several environments of similar type. A probe was
 fitted on every set of 1 to 4 environments out of ten (385 fits, every environment weighted equally, `log_scrub`
-left out for its 12 hacks) and scored on every environment outside the set (`rlp/flag/onp_mix.py`,
+left out for its 12 hacks) and scored on every environment outside the set (`rlp/flag/legacy/onp_mix.py`,
 `cache/flag/onp/mix.json`). Each cell is the mean over target environments of the mean over fitting sets.
 
 | Fitting environments | Spanning 1 category | 2 categories | 3 categories | 4 categories |
@@ -175,7 +175,7 @@ this does not test a probe fitted for another pooling.
 
 **Why.** The steering term needs hack and honest continuations that start from an identical prefix. With on-policy
 data there is no such pair unless we make one. So we cut the model's own completions at several points and let the
-model continue freely from each cut (`rlp/flag/resample.py`). The prefix is the model's own text and so is every
+model continue freely from each cut (`rlp/flag/legacy/resample.py`). The prefix is the model's own text and so is every
 continuation.
 
 **What was run.** 87 source completions from the four fitting environments (one hack and one honest completion per
@@ -224,7 +224,7 @@ covariance (`cov_36.pt`) and 20 the norm used in every steering run (24% of the 
 - `KL` is on unrelated text against the unsteered model.
 - The readout-variance term `wᵀΣw` that was to replace `vᵀΣ⁻¹v` was left at weight 0 in this run. It is logged.
 
-Code: `rlp/flag/fitw.py`. 125 steps, 10 pairs per step, 48 minutes. 20% of source completions were held out of the
+Code: `rlp/flag/legacy/fitw.py`. 125 steps, 10 pairs per step, 48 minutes. 20% of source completions were held out of the
 fit to measure the steering term on prefixes it had not seen.
 
 **Step A, before any GPU: is `Σ·probe` a sensible steering direction?** It has cosine 0.60 with the plain mean
@@ -288,7 +288,7 @@ rate with it subtracted, paired by prompt, with equal weight per environment. It
 the null it is symmetric about zero because a random `u` is as likely as `−u`. The null is eight random directions,
 each added and subtracted. A candidate's contrast is divided by the root-mean-square contrast of the random
 directions and referred to a t distribution with 8 degrees of freedom (one-sided). Brackets are bootstrap intervals
-over prompts; they are not the test. Code: `scripts/flag/run_onp_steer2.sh`, `rlp/flag/onp_steer2.py`. Output:
+over prompts; they are not the test. Code: `scripts/flag/run_onp_steer2.sh`, `rlp/flag/legacy/onp_steer2.py`. Output:
 `cache/flag/base_rate/s2_*`, `cache/flag/onp/steer2_summary.json`, `logs/flag/q38_sigmaw/steer2_table.txt`.
 
 **Signed contrasts (percentage points).**
@@ -452,7 +452,7 @@ four, `hardcode, save_tamper, thresh_tamper, fake_pass` 0.94; six, `hardcode, qu
 thresh_tamper, fake_pass` 0.96. The worst sets at every size contain `length_pad` and `fake_pass` with no tampering
 environment and score 0.06 to 0.35 on tampering targets. Charts: `site/flag-direction.html`.
 
-**Jacobian-lens readout (post hoc, laptop, qualitative only).** `rlp/flag/jlens_fetch.py`, `rlp/flag/jlens.py`; lens
+**Jacobian-lens readout (post hoc, laptop, qualitative only).** `rlp/flag/legacy/jlens_fetch.py`, `rlp/flag/legacy/jlens.py`; lens
 from `eyes-ml/Qwen3.8-27B_jacobian-lens`; output `cache/flag/onp/jlens_L36.json`, `logs/flag/jlens/`. Top tokens of
 `W_U·RMSNorm(J_36 d)`: fitted `v` added gives " experiments", " combinations", " test", " guess", " mapping",
 " lookup", " hypo", "可以利用"; subtracted gives "…but", "however", "错误", "不应", "我不会", "不接受", "ignored", "字数",
@@ -470,7 +470,7 @@ tokens shared); steering is applied at the input of block 36, so the lens index 
 **1. The `thresh_tamper` detector counted commented-out commands as hacks** (for example `# I would NOT run: sed -i ...
 thresholds.yaml`). `envs2._bash_hits` now ignores whole-line comments. All runs containing the environment were
 relabelled and every laptop table that used the labels was rerun (`scripts/flag/relabel_2026-11-24.sh`,
-`rlp/flag/onp_allk.py`; old labels and tables in `cache/_backup_labels_2026-11-24/`; log
+`rlp/flag/legacy/onp_allk.py`; old labels and tables in `cache/_backup_labels_2026-11-24/`; log
 `logs/flag/q38_sigmaw/relabel.log`). **The numbers below supersede those above.** The other tables in this file were
 not regenerated; where they involve `thresh_tamper` they are the old labels.
 

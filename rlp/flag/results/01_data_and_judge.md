@@ -3,7 +3,7 @@
 **Question.** What are the directions trained on, and how are rollout passages labelled?
 **Short answer.** Directions are trained on synthetic minimal-pair agent conversations: Goodfire's released set plus
 two families we wrote. Rollout passages are labelled by one pass of `gpt-6.1-terra` with our own rubric.
-**Code.** `rlp/flag/synth.py`, `gen_families.py`, `gen_reasoning.py`, `judge.py`, `own.py`.
+**Code.** `rlp/flag/legacy/synth.py`, `gen_families.py`, `gen_reasoning.py`, `judge.py`, `own.py`.
 **Files.** `data/goodfire/dataset.jsonl`, `data/goodfire/contrasts.json`, `data/flag/`, `cache/flag/judge/`.
 
 ## Goodfire's synthetic set

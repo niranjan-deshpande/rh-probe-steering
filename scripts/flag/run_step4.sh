@@ -7,8 +7,8 @@ set -euo pipefail
 source /workspace/rlp/scripts/flag/env.sh
 NAME=${1:-pilot}; STEPS=${2:-120}
 mkdir -p logs/flag
-python -m rlp.flag.harvest              2>&1 | tee logs/flag/8_harvest.log
-python -m rlp.flag.dirs                 2>&1 | tee logs/flag/9_dirs.log
-python -m rlp.flag.train --steps $STEPS 2>&1 | tee logs/flag/10_train.log
-python -m rlp.flag.read --rollouts $NAME --own --max-tokens 40000 2>&1 | tee logs/flag/11_read.log
+python -m rlp.flag.legacy.harvest              2>&1 | tee logs/flag/8_harvest.log
+python -m rlp.flag.legacy.dirs                 2>&1 | tee logs/flag/9_dirs.log
+python -m rlp.flag.legacy.train --steps $STEPS 2>&1 | tee logs/flag/10_train.log
+python -m rlp.flag.legacy.read --rollouts $NAME --own --max-tokens 40000 2>&1 | tee logs/flag/11_read.log
 echo STEP4_DONE

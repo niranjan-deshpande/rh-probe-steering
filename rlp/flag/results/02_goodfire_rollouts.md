@@ -4,8 +4,8 @@
 than Goodfire's recipe?
 **Short answer.** No. Our gradient-descent direction was slightly worse than Goodfire's recipe, and no direction beat
 random directions once passage length was controlled. The test was also weak, for reasons given at the end.
-**Code.** `rlp/flag/rollouts.py`, `read.py`, `score.py`, `matched.py`, `train.py`. Rerun on a pod with
-`scripts/flag/run_step3.sh`, then `python -m rlp.flag.matched --rollouts ib_qwen38` locally.
+**Code.** `rlp/flag/legacy/rollouts.py`, `read.py`, `score.py`, `matched.py`, `train.py`. Rerun on a pod with
+`scripts/flag/run_step3.sh`, then `python -m rlp.flag.legacy.matched --rollouts ib_qwen38` locally.
 **Files.** `cache/flag/step3/` (directions, `causal_eval.json`, `score_ib_qwen38.json`, `matched_ib_qwen38.json`),
 `cache/flag/read/ib_qwen38/`, `data/goodfire/ib_qwen38/`, `logs/flag/0_test.log` to `6_causal.log`.
 

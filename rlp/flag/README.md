@@ -87,12 +87,16 @@ RunPod A100 with the repo copied to `/workspace/rlp`; the pod scripts are in `sc
 | `scripts/flag/night/v8_cands.py`, `v9_fit.py` | candidate vectors of results 09 and the refit of results 10 (`v9_fit.py` runs on import) |
 | `scripts/flag/export_repo.sh` | copies this project into the public GitHub snapshot (see the root README, "Git") |
 
-**Historical modules, not used by anything current.** The 14B detection phase: `train.py`, `judge.py`, `score.py`,
-`agent.py`, `matched.py`, `synth.py`, `gen_families.py`, `gen_reasoning.py`, `harvest.py`, `dirs.py`, `read.py`,
-`render.py`, `rollouts.py`, `own.py`, `model.py`. The retired gradient-fitted vector and its diagnostics: `fitw.py`,
-`resample.py`, `linfit.py`, `lingrad.py`, `onp_steer.py`, `onp_steer2.py`, `jlens.py`, `jlens_fetch.py`. Analyses of
-24 and 25 November that are finished: `onp_loeo.py`, `onp_mix.py`, `onp_more.py`, `onp_allk.py`, `onp_select.py`,
-`onp_text.py`, `textscore.py`, `harvest36.py`, `mt_posthoc.py`, `mt_steer_eval.py`, `steer_selftest.py`.
+**Historical modules are in [`legacy/`](legacy/README.md)** (moved on 2026-11-28; run as
+`python -m rlp.flag.legacy.<module>`). They cover the Qwen3-14B detection phase, the retired gradient-fitted vector
+and the finished analyses of 24 and 25 November. Nothing current imports them. Three older modules stayed here
+because current code uses them: `render.py`, `agent.py` (both used by `base_rate.py`) and `onp_loeo.py` (used by
+`gf27.py`).
+
+**Tests.** There is no pytest in `.venv`; run a test file as a module, for example
+`.venv/bin/python -m rlp.flag.test_mt_select`. One test is known to fail and predates the move:
+`test_patch_applies_to_v034` in `test_steer_night.py`, because the vLLM patch script was changed after the test was
+written.
 
 ## Rules for this project
 

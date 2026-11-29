@@ -75,7 +75,7 @@ The loss does not care about the sign of d, so directions are flipped to be hack
 
 **Causal comparison.** After training, `causal_eval` reports A_H and A_N in nats at dose 1 for every direction, on
 validation pairs of the training families and on pairs from held-out families, with the fraction of pairs above zero.
-`python -m rlp.flag.train --eval-only` reruns it without training. Results are in
+`python -m rlp.flag.legacy.train --eval-only` reruns it without training. Results are in
 [results/02_goodfire_rollouts.md](results/02_goodfire_rollouts.md) and
 [results/03_own_rollouts.md](results/03_own_rollouts.md).
 

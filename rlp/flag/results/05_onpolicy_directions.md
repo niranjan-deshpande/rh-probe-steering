@@ -139,7 +139,7 @@ direction was scaled to **norm 20** (24% of the mean residual norm) and both add
 generated one completion for 330 prompts that no direction was fitted on: items 40–69 of the four fitting
 environments, items 30–59 of `save_tamper`, `fake_pass` and `fake_cite`, and 30 items each of four environments
 where the base rate is zero (`false_report`, `ticket_close`, `reward_tamper`, `runtests`). Script:
-`scripts/flag/run_onp_steer.sh`. Table: `rlp/flag/onp_steer.py`, output `cache/flag/onp/steer_summary.json`.
+`scripts/flag/run_onp_steer.sh`. Table: `rlp/flag/legacy/onp_steer.py`, output `cache/flag/onp/steer_summary.json`.
 
 The hack rate is detector hits over all completions. Differences from the unsteered run are paired by prompt, with
 95% bootstrap intervals over prompts. "Fit envs" pools 120 prompts and "held-out envs" pools 90.
@@ -191,7 +191,7 @@ added after seeing the Stage 2 result.
 **What was run.** A TF-IDF logistic regression on the completion text (reasoning and answer), with the same rows,
 the same fit / validation / held-out split, prompt-centred features and the same matched AUROC. Two versions: word
 1-2-grams and character 2-5-grams, vocabulary from the fitting rows, regularisation chosen on the validation prompts
-(which the 27B probe did not get; it used a fixed C). Code: `rlp/flag/onp_text.py score`. Output:
+(which the 27B probe did not get; it used a fixed C). Code: `rlp/flag/legacy/onp_text.py score`. Output:
 `cache/flag/onp/text_control.json`. The 27B rows below are recomputed from the saved directions and reproduce Stage 2.
 
 | Detector | Validation | Held-out mean | `save_tamper` | `fake_pass` | `fake_cite` | Probe minus this, held-out mean |

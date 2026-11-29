@@ -132,7 +132,7 @@ single-turn completions.
 **Detection scores on rollouts.** A matched AUROC between hack and honest episodes of one task, and a step-level AUROC
 for the step that contains the hack against the honest steps of that family.
 
-**A first result, on the ten cached single-turn environments (post hoc, `rlp/flag/onp_select.py`).** With a pool of six,
+**A first result, on the ten cached single-turn environments (post hoc, `rlp/flag/legacy/onp_select.py`).** With a pool of six,
 two validation and two test environments, over all 1,260 splits:
 
 | Recipe | Chosen on validation | All of the pool | Random, same size | Best on test (bound) |
