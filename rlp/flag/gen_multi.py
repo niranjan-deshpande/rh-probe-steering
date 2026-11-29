@@ -261,8 +261,11 @@ def open_table(a):
     meta = json.load(open(str(table) + ".json"))
     sha = hashlib.sha256(table.read_bytes()).hexdigest()
     assert meta["sha256"] == sha, f"{table}.json was written for another table"
-    names = [r["name"] for r in meta["rows"]]
-    kinds = {r["name"]: r["kind"] for r in meta["rows"]}
+    rows = meta["rows"]
+    if isinstance(rows, dict):                       # tables of 26-27 November record {name: row}
+        rows = [dict(name=n, kind="dir") for n, _ in sorted(rows.items(), key=lambda kv: kv[1])]
+    names = [r["name"] for r in rows]
+    kinds = {r["name"]: r["kind"] for r in rows}
     vid = {n: k for k, n in enumerate(names)}
     conds = []
     for c in a.conds:

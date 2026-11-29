@@ -1,0 +1,11 @@
+# Inputs for the refit run of 27 November.
+cache/flag/night/steer_table_v8.pt
+cache/flag/mt/h9_v4_base
+cache/flag/mt/h9_v4_sprobe_benign
+cache/flag/mt/h9_v8_A_n10
+cache/flag/mt/h9_v8_A_n15
+cache/flag/mt/h9_v8_A_n5
+cache/flag/mt/h9_v8_sel_B
+cache/flag/mt/h9_v8_sel_C
+cache/flag/mt/h9_v8_sel_D
+cache/flag/mt/h9_v8_sel_E

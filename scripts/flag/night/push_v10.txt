@@ -1,0 +1,7 @@
+# Inputs to finish the R2 curve.
+cache/flag/night/steer_table_v9.pt
+cache/flag/night/steer_table_v9.pt.json
+cache/flag/night/v9_select.json
+cache/flag/mt/v9_R2_60
+cache/flag/mt/v9_R2_80
+cache/flag/mt/v9_R2_90

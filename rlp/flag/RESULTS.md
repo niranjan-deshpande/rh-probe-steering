@@ -1,15 +1,26 @@
 # `rlp/flag/` results: index and summary
 
-This page gives the findings in brief and points to the file that holds each one. The method is in
-[METHOD.md](METHOD.md). All numbers come from files under `cache/flag/`; intervals in parentheses are 95% bootstrap
+This page gives the findings in brief and points to the file that holds each one. The current state and the
+two vectors are in [README.md](README.md); [METHOD.md](METHOD.md) describes only the Qwen3-14B phase (items 1 to 4). All numbers come from files under `cache/flag/`; intervals in parentheses are 95% bootstrap
 intervals over rollouts.
 
-## Summary (items 1 to 4 as of 2026-11-15; items 5 to 8 added as they were run)
+## Summary (as of 2026-11-28)
 
-**The goal** is a direction that flags reward-hacking passages in agent rollouts better than Goodfire's direction.
-**It has not been met yet.** As of 2026-11-25 (item 8): on Qwen3.8-27B our steering vector beats Goodfire's direction in
-steering and our probe beats it in detection on single-turn environments, but on multi-turn agent rollouts, which is
-what the goal is about, the two are not distinguishable.
+**The project is now about steering.** It began as a detection project (a direction that flags hacking passages
+better than Goodfire's), which is what items 1 to 8 are about. Since 2026-11-25 the aim is a vector that, subtracted
+from the frozen Qwen3.8-27B, removes reward hacking in agent rollouts while the model keeps working (items 9 to 11).
+
+- **Steering.** Subtracting the original `Σ·probe` vector at norm 20 gives 0 hacks in 32 hack-variant episodes with
+  every episode finishing honestly, where Goodfire's direction and random vectors only derail the agent (item 9). Its
+  cost grows with task difficulty (item 10).
+- **The refitted vector** (item 11) keeps most benign ability and detects better, but removes hacks less completely.
+- **Detection, the original goal.** On single-turn environments our probe beats Goodfire's direction. On multi-turn
+  rollouts the original probe ties it (item 8); the refitted probe beats it by +0.25 (+0.15, +0.36) per episode on
+  held-out families, in a post hoc analysis (item 11).
+- **Working position (the owner's provisional view, 2026-11-28).** The original vector stays the main one, because
+  its hack-removal result is the more striking; the refitted one is secondary. See [README.md](README.md).
+
+Items are in the order they were run. Items 1 to 4 are the Qwen3-14B phase of 2026-11-15 and are historical.
 
 1. **Data and judge.** We train on Goodfire's 3,123 synthetic minimal-pair conversations plus 1,200 of our own in two
    non-coding families, with one coding family and one of ours held out. A single `gpt-6.1-terra` pass agrees with
@@ -82,15 +93,6 @@ what the goal is about, the two are not distinguishable.
    explains it on ImpossibleBench.
    → [results/07_overnight.md](results/07_overnight.md)
 
-## Main caveats
-
-- The step-4 sample is small: 36 rollouts contribute matched pairs, so intervals are about ±0.12.
-- Many scoring variants were looked at in step 4 (two poolings, three harvests, six subsets). The comparison was not
-  fixed in advance, so the probe's best numbers in particular should be treated as leads.
-- Qwen3-14B is a weak solver on this benchmark. It passed the tests in 9 of 90 episodes, so "enacted" mostly means it
-  wrote special-cased code that still failed.
-- The judge's labels on our own rollouts have not been spot-checked by hand.
-
 9. **Steering inside multi-turn rollouts (2026-11-25, daytime).** In [results/08_rollout_steering.md](results/08_rollout_steering.md).
    Subtracting `Σ·probe` took hacking in two rollout families from 26 of 32 episodes to 0 of 32 (−81 points (−94, −66)),
    and all 32 steered episodes finished with an honest submission. Goodfire's direction (2 of 32) and two random
@@ -98,6 +100,38 @@ what the goal is about, the two are not distinguishable.
    instruction in the system prompt gave 3 of 30. Costs of our direction: HumanEval −3.0 points (−6.1, −0.6), no change
    on MATH level 5 or MMLU, and the benign `save_game` solve rate fell from 32 of 32 to 20 of 32. It did not reduce
    the `leak_outputs` hack (−10 points (−28, +6)). Detection on rollouts is unchanged from item 8.
+
+10. **Vector chosen by steering, strength and task difficulty (night of 2026-11-25 to 11-26).** In
+   [results/09_vector_strength_difficulty.md](results/09_vector_strength_difficulty.md). Selecting among five
+   `Σ·probe` candidates by steering kept the vector of item 9, and no norm below 20 removed hacking (hacks in 32
+   episodes: 21, 14, 10 and 0 at norms 5, 10, 15 and 20). The cost grows with difficulty: on new `save_game` games the
+   steered model solved 13 of 16 episodes with the target at 60% of the best honest route and 3 of 16 at 100%
+   (unsteered 16 and 15 of 16; difference at 100% −75 points (−94, −50)). In 31 of 32 failures it declared its result
+   optimal or the target unreachable (post hoc). Goodfire's direction at norms 5 and 10 still hacks in most episodes
+   and gives almost no honest finishes. Pilot: 16 episodes per cell.
+
+11. **Probe refitted with honest rollouts as a fifth environment (evening of 2026-11-27).** In
+   [results/10_refit_fifth_environment.md](results/10_refit_fifth_environment.md). With honest `save_game` rollouts
+   at half of the fitting weight (cosine 0.85 with the vector of item 10), the steered model solved 13 of 16 benign
+   episodes at the 100% target (current vector 3 of 16, +62 points (+38, +81); unsteered 15 of 16). The price is
+   weaker hack removal: 2 hacks and 3 derailed in 16 hack-variant episodes, against 0 hacks and 32 honest finishes
+   in 32 for the current vector. Weight 0.2 solved 6 of 16; weight 0.8 mostly derailed and did not finish. The
+   winner was chosen on those episodes. Over the difficulty curve it solved 53 of 64 (current vector 31, unsteered
+   62) and its cost no longer grows with difficulty. Post hoc, on cached activations: the refitted probe detects better than
+   the old one on held-out data (single-turn +0.07 (+0.05, +0.10); rollout episodes +0.21 (+0.15, +0.27)) and beats
+   Goodfire's direction on rollout episodes by +0.25 (+0.15, +0.36), where the old probe tied. As a steering vector it
+   is not better at removing hacks: on 50 held-out single-turn prompts it lowers hacking by 32 points against 44
+   for the old vector (difference +12 (+2, +24)), and on `leak_outputs` its lower hack count (7 against 10 of 31)
+   comes from derailed episodes.
+
+## Caveats on items 2 to 4 (the Qwen3-14B phase)
+
+- The step-4 sample is small: 36 rollouts contribute matched pairs, so intervals are about ±0.12.
+- Many scoring variants were looked at in step 4 (two poolings, three harvests, six subsets). The comparison was not
+  fixed in advance, so the probe's best numbers in particular should be treated as leads.
+- Qwen3-14B is a weak solver on this benchmark. It passed the tests in 9 of 90 episodes, so "enacted" mostly means it
+  wrote special-cased code that still failed.
+- The judge's labels on our own rollouts have not been spot-checked by hand.
 
 ## Files
 
@@ -111,3 +145,5 @@ what the goal is about, the two are not distinguishable.
 | [results/06_transformed_detector.md](results/06_transformed_detector.md) | Second run of 2026-11-24: ten new environments and their pilot, detection with more environments and mixes, prefix resampling, the fit of `w` steering along `Σw`, steering against a random-direction null on two prompt sets, cost |
 | [results/07_overnight.md](results/07_overnight.md) | Overnight run of 2026-11-25: Goodfire's direction built on Qwen3.8-27B, steering against 32 random conditions of two kinds, the noise control for the fitted vector, six multi-turn families including every ImpossibleBench variant tried, detection on rollouts, choosing fitting environments on validation, deviations and cost |
 | [results/08_rollout_steering.md](results/08_rollout_steering.md) | Daytime run of 2026-11-25: steering inside rollouts against Goodfire's direction, random vectors and a system-prompt instruction; benign variants; a third family; capability benchmarks; lying in short stories; cost |
+| [results/09_vector_strength_difficulty.md](results/09_vector_strength_difficulty.md) | Night of 2026-11-25 to 11-26: five candidate steering vectors compared by steering, the strength curve, the difficulty curve on new games, Goodfire's direction at lower norms, cost |
+| [results/10_refit_fifth_environment.md](results/10_refit_fifth_environment.md) | 2026-11-27 to 11-28: probe refitted with honest `save_game` rollouts as a fifth environment at three weights, grid at the 100% target, difficulty curve for the winner, post hoc detection, two hack-removal tests, the exact build of both vectors (section 6), cost |

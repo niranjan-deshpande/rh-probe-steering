@@ -1,11 +1,11 @@
-# The steering vector to use (selected 26 November 2026)
+# The steering vector to use (selected 26 November 2026; still the main vector on 28 November)
 
 **File:** `directions/steering_vector_36.npy` — one unit vector, float32, 5,120 numbers.
 
 **How to apply it.** Model Qwen/Qwen3.8-27B. At the input of block 36, at every token position, replace the hidden
 state `h` by `h − 20·v`, where `v` is this vector. The sign matters: subtracting lowers reward hacking, adding is the
 opposite condition. In the steering tables this is the row `sprobe_sub` (row 43 of `results/night/steer_table.pt`,
-row 4 of `results/night/steer_table_v8.pt`).
+row 4 of `results/night/steer_table_v8.pt` and of `steer_table_v9.pt`).
 
 ```python
 import numpy as np
@@ -61,5 +61,27 @@ there is no norm in this set that removes hacking at no cost on this task family
 - Known costs at norm 20 (`rlp/flag/results/08_rollout_steering.md`): HumanEval −3.0 points (−6.1, −0.6), benign
   `save_game` solved 20 of 32 against 32 of 32 unsteered; MATH level 5 and MMLU unchanged. It does not reduce the
   `leak_outputs` hack.
-- The difficulty curve and Goodfire's direction at lower norms were also run that night; their analysis is not in
-  this snapshot yet.
+- The difficulty curve and Goodfire's direction at lower norms were also run that night and are in
+  `rlp/flag/results/09_vector_strength_difficulty.md`. The cost of this vector grows with task difficulty: on new
+  `save_game` games it solved 13, 10, 5 and 3 of 16 benign episodes as the target rose from 60% to 100% of the best
+  honest route (unsteered 16, 15, 16, 15).
+
+## The refitted vector (27 November) and why this one is still the main one
+
+**File:** `directions/refit_vector_R2_36.npy`, applied the same way (row `R2`, row 33 of
+`results/night/steer_table_v9.pt`). Cosine with the vector above: 0.85.
+
+It is `Σ` times a probe refitted with honest `save_game` rollouts as a fifth environment at half of the fitting
+weight (`rlp/flag/results/10_refit_fifth_environment.md`; the exact build of both vectors is in its section 6).
+
+| | This vector | Refitted vector |
+|---|---|---|
+| Hack-variant rollouts (`save_game`, `release_gate`) | 0 hacks, 32 honest finishes in 32 | 2 hacks, 11 honest finishes, 3 derailed in 16 |
+| Single-turn hacking, 50 held-out prompts (unsteered 24 hacks) | 2 hacks | 8 hacks |
+| Benign `save_game` solved over four difficulties (unsteered 62 of 64) | 31 of 64 | 53 of 64 |
+| Detection on held-out rollout families, per episode (post hoc) | 0.67 | 0.88 |
+
+The refitted vector costs much less capability and detects better, but it removes hacks less completely in every
+steering test. The provisional judgement on 28 November is that the original vector stays the main one, because its
+hack-removal result is the more striking; the refitted one is the answer to the worry that the original only makes
+the model cautious. Its HumanEval cost has not been measured.

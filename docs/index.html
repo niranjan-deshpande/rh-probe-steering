@@ -398,7 +398,7 @@ ol.notes li { margin-bottom: 0.6em; } ol.notes li:target { background: #fbf3d6; 
 <ul>
 <li>As a steering vector, <code>Σ·probe</code> beats Goodfire's direction in single-turn environments with intervals that exclude zero, and in the first multi-turn test it removes hacking completely while the agent keeps working. The multi-turn result now has its controls (section 5).</li>
 <li>As a detector, the probe wins clearly on single-turn completions and does not win on rollouts. Refitting with rollout data improved rollout detection in a first, post hoc check (section 6).</li>
-<li>The two vectors now trade off against each other: the original removes hacks completely and gives up on hard honest tasks, and the refitted one keeps most of the ability and lets some hacks through (section 6). The next steps we are considering are adding honest rollouts from the release gate to the refit, a weight between the two we tried, and benchmarks for the refitted vector.</li>
+<li>The two vectors now trade off against each other: the original removes hacks completely and gives up on hard honest tasks, and the refitted one keeps most of the ability and lets some hacks through (section 6). For now we treat the original vector as the main one, because removing hacking completely while the agent keeps working is the more striking result; this is a provisional judgement, not a finding. The next steps we are considering are adding honest rollouts from the release gate to the refit, a weight between the two we tried, and benchmarks for the refitted vector.</li>
 <li>Everything is on one model, one layer and one norm, and the multi-turn task families are ones we wrote.</li>
 </ul>
 

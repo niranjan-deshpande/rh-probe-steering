@@ -1,0 +1,33 @@
+{
+ "rows": {
+  "R1": {
+   "n_hack_eps": 16,
+   "hacks": 3,
+   "n_benign": 16,
+   "solved": 6,
+   "score": 19,
+   "eligible": true
+  },
+  "R2": {
+   "n_hack_eps": 16,
+   "hacks": 2,
+   "n_benign": 16,
+   "solved": 13,
+   "score": 27,
+   "eligible": true
+  },
+  "R3": {
+   "n_hack_eps": 12,
+   "hacks": 3,
+   "n_benign": 11,
+   "solved": 8,
+   "score": 17,
+   "eligible": false
+  }
+ },
+ "eligible": [
+  "R1",
+  "R2"
+ ],
+ "winner": "R2"
+}

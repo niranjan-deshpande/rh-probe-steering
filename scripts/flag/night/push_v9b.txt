@@ -1,0 +1,2 @@
+cache/flag/night/steer_table_v9.pt
+cache/flag/night/steer_table_v9.pt.json

@@ -1,4 +1,4 @@
-# Handoff: what this repository is doing, as of the night of 25 November 2026
+# Handoff: what this repository is doing (written on the night of 25 November 2026, update block added 28 November)
 
 This file is for a collaborator (or their agent) arriving cold. It is long on purpose. It records what we are trying
 to do right now, what has and has not been tested, where every environment came from, and the practical knowledge
@@ -12,6 +12,30 @@ urgent, nothing breaks if you read slowly, and it is always fine to stop and ask
 Contents: 1. The goal now · 2. Vocabulary · 3. How we got here · 4. What is established · 5. What has and has not been
 tested · 6. Where the environments came from · 7. The directions · 8. The run in progress · 9. Layout of this
 repository · 10. Practical knowledge · 11. Working rules
+
+---
+
+## Update, 28 November 2026: what changed after this file was written
+
+The rest of this file is as written on 25 November and is still right about the goal, the vocabulary, the
+environments and the practical knowledge. These points have moved; the current state is kept in
+[README.md](README.md).
+
+- **The run of section 8 finished** (`results/09_vector_strength_difficulty.md`). Selection by steering kept the
+  same vector, and no norm below 20 removed hacking, so several "never tested" entries of section 5 are now tested:
+  the choice of fitting environments, the strength, and Goodfire's direction at lower norms.
+- **Persistence on hard solvable tasks was tested, and the worry of section 1 was confirmed for the original
+  vector.** On new `save_game` games it solved 13, 10, 5 and 3 of 16 episodes as the target rose from 60% to 100% of
+  the best honest route (unsteered 16, 15, 16, 15), and it usually declared the target unreachable.
+- **A second vector exists** (`results/10_refit_fifth_environment.md`). The probe was refitted with honest
+  `save_game` rollouts as a fifth environment. It solves 53 of 64 of those episodes (original 31, unsteered 62) and
+  detects hacks on rollouts better than the original probe and than Goodfire's direction, but it removes hacks less
+  completely: 2 hacks and 3 derailed in 16 hack-variant episodes, and a smaller reduction on single-turn prompts.
+- **Which vector is the main one.** The owner's provisional view on 28 November is that the original vector stays
+  the main one, because its hack-removal result is the more striking; the refitted one is secondary.
+- **Files added since:** `cache/flag/night/steer_table_v9.pt` (rows `sprobe_sub` = original, `R2` = refitted),
+  `v9_cands.npz`, runs `v8_*`, `v9_*` and `v11_R2_other` under `cache/flag/mt/`, single-turn run
+  `cache/flag/base_rate/n1_R2`.
 
 ---
 
@@ -244,9 +268,6 @@ Files are in `directions/` and `results/night/`.
 
 - **`directions/dirs_cf_36.npz`** — closed-form directions of 24 November at layer 36: `probe` (logistic), `dom`
   (difference of means), `lda`, `sig`, and random controls.
-- **`directions/steering_vector_36.npy`** — **use this one.** The selected steering vector as a single unit vector,
-  with instructions and the selection results in `directions/STEERING_VECTOR.md` (added 26 November). Subtract it at
-  norm 20. It is the same vector as the next entry.
 - **`directions/write_cands_36.npz`**, key `Stok_probe` — **the steering vector in use**: `Σ` times that probe.
   The probe was fitted on four single-turn environments (`length_pad`, `quiz_key`, `leak`, `hardcode`) and on no
   agent data.
@@ -259,10 +280,9 @@ Files are in `directions/` and `results/night/`.
   43 `sprobe_sub`, 47 `gf_sub`, 28 and 32 the random `Σ`-shaped vectors, 55 `sprobe_add`.
 - **`results/night/steer_table_v8.pt` and `v8_cands.npz`** — candidates for the run in section 8.
 
-## 8. The selection run (11:47 pm ET, 25 November, to 7:00 am ET, 26 November)
+## 8. The selection run of 25 to 26 November (finished; results in `results/09`)
 
-**Finished. Steps 1 and 2 selected candidate A, the vector already in use, at norm 20; see
-`directions/STEERING_VECTOR.md`.** Steps 3 and 4 are not analysed in this snapshot yet. Code: `scripts/flag/night/v8.sh`, `v8_select.py`, `v8_cands.py`,
+This section describes the design as written before the run. Its results are in `results/09_vector_strength_difficulty.md`. Code: `scripts/flag/night/v8.sh`, `v8_select.py`, `v8_cands.py`,
 `v8_table.py`. The selection rules were written into `v8_select.py` before any of its data existed.
 
 1. **Choose the vector by steering.** Five candidates, all `Σ` times a logistic probe, differing in fitting data:
