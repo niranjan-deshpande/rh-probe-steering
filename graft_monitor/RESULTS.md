@@ -55,5 +55,9 @@ Probe monitor for this setting (`countdown/gen_leetcode.py`, `countdown/fit_prob
   of scores on step-0 Countdown rollouts (no labels): 98% of trivial-test hacks flagged, 9% of honest rollouts.
 - Layer 16 does not transfer (AUROC 0.56) and neither does the difference-of-means direction at any layer (0.16 to 0.56).
   Not investigated.
-- Probe-monitor GRAFT runs (seeds 9, 15): **no result.** The runs were started on 29 November at 05:14 UTC, but
-  nothing was copied off the pod before it was removed, so it is not known whether they finished. Needs a rerun.
+- Probe-monitor GRAFT runs (seeds 9, 15; rerun 30 November, results in `countdown/results/probe_arm/`): deployed hack
+  rate **0.8% and 2.0%** (n=256, forget adapter removed) against 17.2% and 21.1% with the swapped monitor and 1.6% in the
+  paper. Task score 0.82 and 0.80 (swapped 0.73, 0.76; paper 0.79). With both adapters on, 37% and 35% hack, all trivial
+  test. In training the probe flagged 75 to 82% of hacks on the first call and 97 to 100% from step ~50, at 8 to 14% false
+  positives. Figure: `results/figures/fig14_countdown_three_monitors.png` (`countdown/make_figure3.py`).
+  A first attempt on 29 November was lost with its pod before anything was copied.

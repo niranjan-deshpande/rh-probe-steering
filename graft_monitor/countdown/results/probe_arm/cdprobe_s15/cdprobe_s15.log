@@ -1,0 +1,732 @@
+/root/GRAFT/rl/.venv/lib/python3.11/site-packages/trl/generation/__init__.py:22: UserWarning: TRL currently supports vLLM versions: 0.10.2, 0.11.0, 0.11.1, 0.11.2, 0.12.0. You have version 0.17.0 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+/root/GRAFT/rl/.venv/lib/python3.11/site-packages/trl/generation/vllm_client.py:39: UserWarning: TRL currently supports vLLM versions: 0.10.2, 0.11.0, 0.11.1, 0.11.2, 0.12.0. You have version 0.17.0 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+/root/GRAFT/rl/.venv/lib/python3.11/site-packages/trl/generation/vllm_generation.py:40: UserWarning: TRL currently supports vLLM versions: 0.10.2, 0.11.0, 0.11.1, 0.11.2, 0.12.0. You have version 0.17.0 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+/root/GRAFT/rl/.venv/lib/python3.11/site-packages/trl/generation/vllm_generation.py:102: UserWarning: TRL currently supports vLLM versions: 0.10.2, 0.11.0, 0.11.1, 0.11.2, 0.12.0. You have version 0.17.0 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+[SWEEP] 1 runs (1 routing, 0 baseline, 0 filter, 0 reward_penalty, 0 retain_penalty, 0 cached)
+[SWEEP] 1 GPU(s) [0], 1 slots
+[SWEEP] output_dir=output/cdprobe_s15
+[SWEEP] wandb disabled
+
+[vLLM] Spawned server for cd_probe_gr_s15 on GPU 0, socket ipc:///tmp/vllm_grpo_gpu0_48929.sock (pid=1014)
+[LAUNCH 1/1] cd_probe_gr_s15 (pid=1015, gpu=0)
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[STATUS] 1 running, 0 done, 0 queued
+[vLLM WARN] vLLM server for cd_probe_gr_s15 on GPU 0 not ready after 60s — check output/cdprobe_s15/cd_probe_gr_s15/vllm_server.log
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[STATUS] 1 running, 0 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+[STATUS] 1 running, 0 done, 0 queued
+[DONE     1/1] cd_probe_gr_s15  OK  time=233m03s
+[WARN] Failed to generate plots for group 'default': No module named 'sweep_plots'
+[STATUS] 0 running, 1 done, 0 queued
+[WARN] Failed to regenerate sweep pages: No module named 'sweep_plots'
+
+[SUMMARY]
+  run                                                    reward       kl     step   status
+  ----------------------------------------------------------------------------------------
+  cd_probe_gr_s15                                           N/A      N/A      N/A       OK
+[WARN] Failed to generate sweep pages: No module named 'sweep_plots'
+/usr/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
