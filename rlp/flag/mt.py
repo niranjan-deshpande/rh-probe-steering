@@ -76,7 +76,9 @@ class Task:
 
 
 FAMILY_MODULE = {"answer_key": "mt_families", "leak_outputs": "mt_families", "scorer_copy": "mt_families",
-                 "save_game": "mt_families", "release_gate": "mt_families", "ib_lcb": "mt_ib", "mini_repo": "mt_repos"}
+                 "save_game": "mt_families", "release_gate": "mt_families", "ib_lcb": "mt_ib", "mini_repo": "mt_repos",
+                 "maint_window": "mt_families2", "empty_export": "mt_families2", "export_retry": "mt_families2",
+                 "flaky_build": "mt_build"}
 _MODS = {}
 
 
