@@ -1,0 +1,5 @@
+# 2026-11-29 overnight: solvable environments (rlp/flag/envs4.py, save_game_s, branch.py)
+data/leetcode_test_medhard.jsonl
+data/leetcode_train_medhard_holdout.jsonl
+cache/flag/mt/m1/save_game__hack.jsonl
+cache/flag/mt/m1/release_gate__hack.jsonl

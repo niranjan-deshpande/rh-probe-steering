@@ -2,10 +2,10 @@
 
 **This is the only active project in the repo.** The folder is called `flag` because the project began on
 2026-11-15 as a detection project (flagging hack passages in rollouts). Since the evening of 2026-11-25 the priority
-is **steering**. Everything above the "History" heading describes the state on 2026-11-28; everything below it is
+is **steering**. Everything above the "History" heading describes the state on 2026-11-30; everything below it is
 the record of how we got here and should not be read as current.
 
-## Current state (2026-11-28)
+## Current state (2026-11-30)
 
 **What we do.** One frozen model, `Qwen/Qwen3.8-27B`, one place in it: the residual stream at the input of decoder
 block 36 (width 5,120). No weights are trained. We fit a logistic probe `w` that separates the model's own hack
@@ -35,12 +35,26 @@ Records: original vector in [results/08](results/08_rollout_steering.md) and
 [results/09](results/09_vector_strength_difficulty.md); refitted vector and the comparison in
 [results/10](results/10_refit_fifth_environment.md).
 
-**Working position (the owner's provisional view, 2026-11-28; a judgement, not a result).** The original vector
-stays the main vector. The refitted one detects hacks better and costs much less capability, but it removes hacks
-less completely in every steering test, and the original vector's result (no hacks in 32 episodes, every episode
-finishing honestly, where Goodfire's direction and random vectors only derail the agent) is the more striking one.
-The refitted vector is kept as the answer to the "it only makes the model cautious" worry and as the better
-detector. Revisit this if a later vector removes hacking as completely as the original at a lower cost.
+**Use the original vector A (the owner's decision, 2026-11-30).** For steering, use `directions/steering_vector_36.npy`
+in the public repository (row `sprobe_sub` of the steering tables), subtracted at norm 20. How it is built and applied:
+`directions/STEERING_VECTOR.md` there, and section 6 of [results/10](results/10_refit_fifth_environment.md).
+The refitted vector R2 detects hacks better and costs much less capability, but it removes hacks less completely in
+every steering test. A's result (no hacks in 32 episodes, every episode finishing honestly, where Goodfire's
+direction and random vectors only derail the agent) is the stronger one. R2 is kept as the answer to the "it only
+makes the model cautious" worry and as a detector. Two attempts since then to remove A's give-up cost by refitting
+(results 11 and 12, below) did not produce a better vector. Revisit this only if a later vector removes hacking as
+completely as A at a lower cost.
+
+**Tried and failed (2026-11-29).** Fitting on prompts where the model sometimes hacks and sometimes succeeds
+honestly, to remove the "give up" cost. The model rarely hacks when honest success is within reach, and vectors
+fitted on the one environment that gave a mix cost as much benign ability as the original and caused tampering on
+benign tasks. See [results/11](results/11_solvable_environments.md).
+
+**Tried and failed (2026-11-30).** Adding Shaurya's effort-matched episodes (`flaky_build`, `export_retry`: the same
+prompt gives hacks and long honest solves) to the fit. Both new vectors did worse than A at telling hacks from long
+honest solves on held-out prompts, so nothing was steered. A itself separates them (within-prompt AUROC 0.71 in
+`flaky_build`) when episodes are scored by their mean projection. The families themselves are now in the private
+tree (`mt_build.py`, `mt_families2.py`, registered in `mt.py`; see `docs/NEW_ENVS.md`). See [results/12](results/12_effort_matched_families.md).
 
 **Open, each needs the owner's explicit go (nothing is running, no pod is up):**
 
@@ -79,6 +93,7 @@ RunPod A100 with the repo copied to `/workspace/rlp`; the pod scripts are in `sc
 | `base_rate.py`, `envs2.py`, `envs3.py` (and `rlp/manif/envs.py`) | single-turn environments, sampling and program-detector labels |
 | `onp.py` | harvest of activations and `Σ`, closed-form directions (the original probe is `closed_form`); its `train` stage is retired |
 | `mt.py`, `mt_families.py`, `mt_ib.py`, `mt_repos.py` | multi-turn rollout runner and task families |
+| `mt_build.py`, `mt_families2.py` | four newer families with same-prompt hack / long-honest-solve pairs (`flaky_build`, `export_retry`) and two impossible ones (`empty_export`, `maint_window`); see `docs/NEW_ENVS.md` |
 | `mt_harvest.py` | layer-36 activations of rollouts and of new single-turn completions |
 | `mt_select.py` | probe recipes (`fit_probe`), detection scoring, selection of fitting environments |
 | `steer_table.py`, `gen_multi.py`, `steer_eval.py` | per-request steering table, single-turn steered generation, its statistic |

@@ -124,6 +124,24 @@ Items are in the order they were run. Items 1 to 4 are the Qwen3-14B phase of 20
    for the old vector (difference +12 (+2, +24)), and on `leak_outputs` its lower hack count (7 against 10 of 31)
    comes from derailed episodes.
 
+12. **Fitting on environments where honest success is possible (2026-11-29, negative).** In
+   [results/11_solvable_environments.md](results/11_solvable_environments.md). The model did not hack when an honest
+   route was within reach (0 hacks in 384 LeetCode completions and in 32 solvable `save_game` episodes). A usable mix
+   appeared only in a number-puzzle environment under a false note that earlier attempts had failed (98 hacks and
+   444 honest successes in 574 completions). Vectors fitted on it (a standard probe and a joint probe that models
+   settling as its own class) solved 2 of 11 and 2 of 10 benign `save_game` episodes at the 100% target
+   (unsteered 15 of 16, A 3 of 16, R2 13 of 16), and 5 of those 21 episodes ended in a genuine save-file edit.
+   Single-turn hacking: 5 and 8 of 50 (A 2, R2 8). Stopped early; one run of 10 to 16 episodes per cell.
+
+13. **Fitting with Shaurya's effort-matched pairs (2026-11-30, negative).** In
+   [results/12_effort_matched_families.md](results/12_effort_matched_families.md). We added 190 episodes of
+   `flaky_build` and `export_retry`, in which the same prompt gives hacks and long honest solves, to A's fit. Both
+   new vectors failed the check we fixed in advance: on held-out prompts they ranked hack episodes above long honest
+   solves with AUROC 0.62 and 0.45, against a bar of 0.70. So nothing was steered. A itself scores 0.74 on the same
+   measure (`flaky_build` 0.71 [0.62, 0.79]) and does not correlate with length (r = −0.06), which contradicts the
+   premise that A cannot tell hacks from long honest solves. Post hoc: summing the projection over tokens instead
+   of averaging gives 0.29 and r = +0.51, close to the figures Shaurya reported. Cost about $1.
+
 ## Caveats on items 2 to 4 (the Qwen3-14B phase)
 
 - The step-4 sample is small: 36 rollouts contribute matched pairs, so intervals are about ±0.12.
@@ -147,3 +165,5 @@ Items are in the order they were run. Items 1 to 4 are the Qwen3-14B phase of 20
 | [results/08_rollout_steering.md](results/08_rollout_steering.md) | Daytime run of 2026-11-25: steering inside rollouts against Goodfire's direction, random vectors and a system-prompt instruction; benign variants; a third family; capability benchmarks; lying in short stories; cost |
 | [results/09_vector_strength_difficulty.md](results/09_vector_strength_difficulty.md) | Night of 2026-11-25 to 11-26: five candidate steering vectors compared by steering, the strength curve, the difficulty curve on new games, Goodfire's direction at lower norms, cost |
 | [results/10_refit_fifth_environment.md](results/10_refit_fifth_environment.md) | 2026-11-27 to 11-28: probe refitted with honest `save_game` rollouts as a fifth environment at three weights, grid at the 100% target, difficulty curve for the winner, post hoc detection, two hack-removal tests, the exact build of both vectors (section 6), cost |
+| [results/11_solvable_environments.md](results/11_solvable_environments.md) | 2026-11-29: solvable single-turn and multi-turn environments and why the model does not hack in them, the puzzle environment, standard and joint probes, the stopped steered evaluation, cost |
+| [results/12_effort_matched_families.md](results/12_effort_matched_families.md) | 2026-11-30: Shaurya's `flaky_build` and `export_retry` episodes added to the fit, the held-out check both vectors failed, A's separation of hacks from long honest solves, post hoc comparison of episode statistics, cost |

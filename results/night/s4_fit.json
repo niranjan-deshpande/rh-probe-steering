@@ -1,0 +1,48 @@
+{
+ "res": {
+  "S4a": {
+   "rows": 221,
+   "counts": [
+    131,
+    85,
+    5
+   ],
+   "cos_A": 0.265,
+   "cos_R2": 0.006
+  },
+  "S4j": {
+   "rows": 260,
+   "counts": [
+    159,
+    85,
+    16
+   ],
+   "cos_A": 0.251,
+   "cos_R2": 0.143
+  },
+  "heldout": {
+   "S4a": {
+    "auc_hack_vs_succeed": 1.0,
+    "pairs": 238
+   },
+   "S4j": {
+    "auc_hack_vs_succeed": 1.0,
+    "pairs": 238
+   }
+  }
+ },
+ "envs": {
+  "puzzle_s2": 548,
+  "leetcode": 333
+ },
+ "args": {
+  "st_tag": "s5",
+  "st_names": [
+   "s5b_pilot",
+   "s5_main",
+   "s4_pilot"
+  ],
+  "mt_runs": [],
+  "table": true
+ }
+}

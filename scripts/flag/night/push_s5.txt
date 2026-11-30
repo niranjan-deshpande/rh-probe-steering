@@ -1,0 +1,13 @@
+# 2026-11-29 3:30 pm ET: inputs for the on-pod fit (s4_fit.py) and the steered evaluation (s4_eval.sh)
+cache/flag/onp/cov_36.pt
+cache/flag/night/v9_cands.npz
+cache/flag/night/steer_table_v9.pt
+cache/flag/night/steer_table_v9.pt.json
+cache/flag/night/plans/n1_main.json
+data/general_questions.json
+data/flag/generic.json
+data/manif
+data/cmp
+data/goodfire/contrasts.json
+cache/flag/onp/noise_vec.pt
+cache/flag/resample
