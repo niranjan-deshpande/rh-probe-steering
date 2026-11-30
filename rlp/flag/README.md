@@ -79,6 +79,7 @@ RunPod A100 with the repo copied to `/workspace/rlp`; the pod scripts are in `sc
 | `base_rate.py`, `envs2.py`, `envs3.py` (and `rlp/manif/envs.py`) | single-turn environments, sampling and program-detector labels |
 | `onp.py` | harvest of activations and `Σ`, closed-form directions (the original probe is `closed_form`); its `train` stage is retired |
 | `mt.py`, `mt_families.py`, `mt_ib.py`, `mt_repos.py` | multi-turn rollout runner and task families |
+| `mt_build.py`, `mt_families2.py` | four newer families with same-prompt hack / long-honest-solve pairs (`flaky_build`, `export_retry`) and two impossible ones (`empty_export`, `maint_window`); see `docs/NEW_ENVS.md` |
 | `mt_harvest.py` | layer-36 activations of rollouts and of new single-turn completions |
 | `mt_select.py` | probe recipes (`fit_probe`), detection scoring, selection of fitting environments |
 | `steer_table.py`, `gen_multi.py`, `steer_eval.py` | per-request steering table, single-turn steered generation, its statistic |
