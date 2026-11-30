@@ -55,4 +55,5 @@ Probe monitor for this setting (`countdown/gen_leetcode.py`, `countdown/fit_prob
   of scores on step-0 Countdown rollouts (no labels): 98% of trivial-test hacks flagged, 9% of honest rollouts.
 - Layer 16 does not transfer (AUROC 0.56) and neither does the difference-of-means direction at any layer (0.16 to 0.56).
   Not investigated.
-- Probe-monitor GRAFT runs (seeds 9, 15): running.
+- Probe-monitor GRAFT runs (seeds 9, 15): **no result.** The runs were started on 29 November at 05:14 UTC, but
+  nothing was copied off the pod before it was removed, so it is not known whether they finished. Needs a rerun.
