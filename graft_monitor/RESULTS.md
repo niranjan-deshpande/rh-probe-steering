@@ -60,4 +60,13 @@ Probe monitor for this setting (`countdown/gen_leetcode.py`, `countdown/fit_prob
   paper. Task score 0.82 and 0.80 (swapped 0.73, 0.76; paper 0.79). With both adapters on, 37% and 35% hack, all trivial
   test. In training the probe flagged 75 to 82% of hacks on the first call and 97 to 100% from step ~50, at 8 to 14% false
   positives. Figure: `results/figures/fig14_countdown_three_monitors.png` (`countdown/make_figure3.py`).
+- Figures: `fig15_countdown_probe_in_training.png` (probe recall and false positives over the 50 monitor calls),
+  `fig16_countdown_by_hack_type.png` (deployed hacking by hack type, three monitors), both from `countdown/make_figure4.py`.
+
+## Flag rate against true hack rate, every monitor (toy and Countdown-Code)
+
+`results/figures/fig17_flag_rate_vs_hack_rate.png` (`make_figure_flag_vs_hack.py`, plotting only). Our probes sit on or
+just above the diagonal (flags about equal to hacks; on Countdown about 10 points above, its false positives). The
+weak text monitors stay near zero while hacking climbs. The layer-16 probe flags about half. The paper's Countdown
+monitor is not shown: no training logs for it.
   A first attempt on 29 November was lost with its pod before anything was copied.
