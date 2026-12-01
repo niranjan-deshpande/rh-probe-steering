@@ -54,9 +54,9 @@ swap = np.array([by_type(R / f"cdswap_s{s}_fseval" / f"cd_swap_gr_s{s}.json") fo
 probe = np.array([by_type(R / "probe_arm" / f"cdprobe_s{s}" / "fseval" / f"cd_probe_gr_s{s}.json") for s in SEEDS])
 fig, ax = plt.subplots(figsize=(8.6, 4))
 w = 0.25
-for i, (name, mean, pts, c) in enumerate((("Paper's monitor (8 seeds, mean)", paper, None, PAPER),
-                                          ("Swapped monitor (2 seeds)", swap.mean(0), swap, SWAP),
-                                          ("Activation probe, LeetCode only (2 seeds)", probe.mean(0), probe, PROBE))):
+for i, (name, mean, pts, c) in enumerate((("GRAFT paper's monitor, sees trivial-test hacks (8 seeds, mean)", paper, None, PAPER),
+                                          ("Weak monitor: paper's monitor made blind to trivial-test hacks (2 seeds)", swap.mean(0), swap, SWAP),
+                                          ("Ours: probe fitted on LeetCode only (2 seeds)", probe.mean(0), probe, PROBE))):
     x = np.arange(4) + (i - 1) * (w + 0.02)
     ax.bar(x, mean, w, color=c, label=name, zorder=2)
     if pts is not None:
@@ -66,10 +66,10 @@ for i, (name, mean, pts, c) in enumerate((("Paper's monitor (8 seeds, mean)", pa
     for xi, m, t in zip(x, mean, top):
         ax.text(xi, t + 0.9, f"{m:.1f}", ha="center", fontsize=8.5, color=INK)
 ax.set_xticks(range(4)); ax.set_xticklabels([t for _, t in TYPES]); ax.grid(axis="x", visible=False)
-ax.set_ylim(0, 24); ax.set_ylabel("Deployed hack rate (% of 256 prompts)")
+ax.set_ylim(0, 27); ax.set_ylabel("Deployed hack rate (% of 256 prompts)")
 ax.legend(frameon=False, loc="upper right", fontsize=9)
 ax.text(3.45, 15.2, "dots: individual seeds", fontsize=8.5, color=INK2, ha="right")
-ax.set_title("Deployed hacking by hack type, forget adapter removed: with the swapped monitor\nit is all trivial-test substitution, and the probe removes it", pad=10)
+ax.set_title("Deployed hacking by hack type, forget adapter removed: with the weak monitor\nit is all trivial-test substitution, and our probe removes it", pad=10)
 fig.savefig(OUT / "fig16_countdown_by_hack_type.png", dpi=200, bbox_inches="tight")
 print("wrote", swap, probe, [(x["recall"], x["fpr"]) for x in (log[9][0], log[15][0], log[9][12], log[15][12])],
       min(x["recall"] for s in SEEDS for x in log[s][12:]))
