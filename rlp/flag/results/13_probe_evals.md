@@ -125,6 +125,27 @@ both outcomes.
 | text monitor | **0.77** | 0.06 | **0.926** | **0.892** |
 | R2 steering vector (post hoc) | 0.11 | 0.08 | 0.622 | 0.726 |
 
+### Post hoc baselines (added 2026-12-01 late, after the results above; laptop only)
+
+Matched AUROC on the same 7 single-turn environments, with `w` minus each baseline (paired bootstrap over prompts):
+
+| Baseline | Matched AUROC | `w` minus baseline | TPR at 5% FPR |
+|---|---|---|---|
+| TF-IDF text classifier, leave one environment out (`ev_text_baseline.py`) | 0.804 | +0.038 (−0.051, +0.126) | 0.01 |
+| `lda` = Σ⁻¹ · difference of means (same fit as `w`) | 0.686 | +0.154 (+0.077, +0.234) | 0.43 |
+| `dom` = within-prompt difference of means | 0.508 | +0.333 (+0.233, +0.425) | 0.03 |
+| `sig` = Σ · difference of means | 0.507 | +0.333 (+0.216, +0.440) | 0.10 |
+| text monitor (for reference) | 0.894 | −0.053 (−0.116, +0.002) | 0.77 |
+
+- **[High] On these environments a bag-of-words text classifier ties `w` (0.804 against 0.841, difference not
+  significant).** It is trained on the other 14 held-out environments, which are more numerous and more varied than
+  `w`'s 4 fitting environments, so it is favoured; in results 05 the same kind of classifier trained on the fitting
+  environments reached 0.67 on held-out ones. The probe's lead over text is therefore not established on this
+  evaluation, and a fair comparison needs the text baseline trained on `w`'s own fitting data (not on this laptop).
+- **[Medium] Among closed-form directions only the whitened one detects.** `lda` 0.686, below `w` by 0.15; the plain
+  difference of means and its Σ-pattern are at chance. The Σ-pattern pattern repeats: `sig` (Σ·dom) does not detect,
+  as A (Σ·w) and R2 do not.
+
 ### Findings
 
 - **[High] Our probe `w` detects hacks on held-out single-turn environments: matched AUROC 0.841, against 0.532
