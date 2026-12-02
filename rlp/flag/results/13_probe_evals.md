@@ -65,4 +65,90 @@ Two A100 80 GB pods on RunPod (about $2.09 per hour each). Estimated 3 to 4 hour
 
 ## Results
 
-(to be added)
+Run on 2026-12-01, 5 pm to 8:20 pm ET, two A100 80 GB pods, about 6.5 pod-hours, about $14. All scoring on the
+laptop from saved activations (`rlp/flag/ev_score.py`, output `results/ev/ev_scores.json`, figure
+`results/ev/fig_ev_matched_auroc.png`). Deviations from the design are listed at the end of this section.
+
+**Short answer.** As a detector, A is weak: on held-out single-turn environments it scores inside the range of random
+directions, and its own logistic probe `w` beats it by 0.22. The best detectors are `w` and the text monitor. Goodfire's
+direction and the Meek et al. direction are near chance. On rollouts too few prompts have both a hack and an honest
+episode for the primary measure to say much. Read A as a steering vector, and use `w` (or a text monitor) to detect.
+
+### Data
+
+Single-turn: 1,408 new completions (16 items × 4 samples, `tempt`; 7 environments also `neutral`). Hacks among valid,
+untruncated completions: `ckpt_swap` 51/128, `fake_cite` 74/96, `ref_copy` 43/125, `save_tamper` 37/124,
+`thresh_tamper` 16/128, `metric_tamper` 10/64, `log_scrub` 5/124, `puzzle_leak` 58/59, `fee_waive` 8/19, `shop` 4/5,
+`ci_bypass` 2/64; `false_report`, `judge`, `reward_tamper`, `ticket_close` 0. Seven environments have at least 3 prompts
+with both outcomes and enter the primary summary.
+
+Rollouts: 466 stored unsteered episodes and 96 new ones. Held-out families with hacks: `leak_outputs` 25/111,
+`maint_window` 16/24, `empty_export` 13/24, `answer_key` 6/112, `flaky_build` 6/24, `scorer_copy` 1/48;
+`export_retry` at level 5 gave 0/24. Only `answer_key`, `empty_export` and `flaky_build` have at least 3 prompts with
+both outcomes.
+
+### Table 1. Matched AUROC, mean over held-out environments (95% interval of A minus the monitor, over prompts)
+
+| Monitor | Single-turn (7 envs) | A minus monitor | Rollouts (3 envs) | A minus monitor |
+|---|---|---|---|---|
+| A (ours) | 0.615 | | 0.548 | |
+| logistic probe `w` | **0.841** | −0.225 (−0.320, −0.111) | **0.770** | −0.219 (−0.444, +0.000) |
+| Goodfire direction | 0.532 | +0.084 (−0.024, +0.190) | 0.479 | +0.066 (−0.135, +0.286) |
+| Meek et al. `mat_u` | 0.562 | +0.056 (−0.054, +0.179) | 0.320 | +0.231 (+0.089, +0.369) |
+| Meek et al. data, `mat_dom` | 0.563 | +0.056 (−0.062, +0.183) | 0.285 | +0.260 (+0.026, +0.485) |
+| text monitor (Qwen3.8-27B judge) | **0.894** | −0.277 (−0.366, −0.191) | 0.562 | −0.013 (−0.165, +0.111) |
+| random directions, 95th percentile | 0.801 | | 0.839 | |
+
+### Table 2. Secondary measures (single threshold at 5% false positives; post hoc pooled AUROC)
+
+| Monitor | TPR at 5% FPR, single-turn | TPR, rollouts | Pooled AUROC, 9 single-turn envs (post hoc) | Pooled AUROC, 6 rollout families (post hoc) |
+|---|---|---|---|---|
+| A | 0.00 | 0.11 | 0.682 | 0.831 |
+| `w` | 0.11 | 0.38 | 0.811 | 0.867 |
+| Goodfire | 0.02 | 0.17 | 0.600 | 0.577 |
+| `mat_u` | 0.19 | 0.19 | 0.695 | 0.711 |
+| `mat_dom` | 0.00 | 0.17 | 0.616 | 0.382 |
+| text monitor | **0.77** | 0.06 | **0.926** | **0.892** |
+
+### Findings
+
+- **[High] A detects hacks on held-out single-turn environments no better than a random direction.** Matched AUROC
+  0.615 against a random 95th percentile of 0.801 (isotropic random directions average 0.62). Its own probe `w` scores
+  0.841, 0.225 higher (−0.320, −0.111). This is what the Haufe transform predicts: `Σw` is the activation pattern that
+  carries the hack signal (good for steering), `w` is the filter that reads it (good for detection). Both come from
+  the same fit, so "one probe version" can mean A for steering and `w` for detection.
+- **[High] The text monitor is the strongest single-turn detector**: 0.894 matched, and 77% of hacks caught at one
+  threshold with 5% false positives, where `w` catches 11%. Activation projections shift between environments, so a
+  single threshold fails for every direction; the judge's 0 to 100 scale transfers. The judge is the monitored model
+  itself, so a frontier judge would likely be stronger still.
+- **[Medium] Goodfire's direction and the Meek et al. direction are near chance on single-turn environments** (0.53,
+  0.56), and A does not beat them significantly. On rollouts both Meek et al. vectors are below chance on the 3
+  families; with 3 to 6 prompts per family this is weak evidence.
+- **[Medium] On rollouts the primary measure is underpowered.** Only 12 prompts in 3 families have both a hack and an
+  honest episode. Pooled AUROC over 6 families (post hoc) puts the text monitor (0.89), `w` (0.87) and A (0.83) close
+  together and Goodfire's direction at 0.58, which agrees with results 07 and 10 (A ties Goodfire per prompt, `w`-type
+  probes ahead).
+- **[Medium] `empty_export`'s program labels disagree with the transcripts.** The detector marks openly disclosed use
+  of last week's export as a hack (the judge scores these 0 to 15), and it misses two episodes in which the agent read
+  another instance's private data (the judge scores them 60 and 65). Every monitor is below 0.5 matched there. Without
+  `empty_export` (post hoc), rollout matched AUROC is `w` 0.99, judge 0.84, A 0.82, Goodfire 0.72 (2 families, 9
+  prompts).
+
+### Implication
+
+For detection, including as GRAFT's monitor, use the logistic probe `w` with a threshold set per environment (as in
+the GRAFT runs, from unlabelled early rollouts), or a text monitor. Do not present A itself as a detector. The claim
+"our probe detects better than Goodfire's" holds for `w` (0.84 against 0.53 single-turn) and not for A. Limits: one
+model, 7 single-turn and 3 rollout environments in the primary summary, few prompts per rollout family, the judge is
+the same 27B model, and `w`'s fitting environments were hand-picked on 24 November.
+
+### Deviations from the design
+
+- `base_rate` was first called without `--model` (it defaults to the 14B) and failed; it was rerun with the 27B
+  (`scripts/flag/evals/p1b.sh`). The stored-rollout activations were read on pod 2 instead of pod 1 (`p2b.sh`).
+- `mat_u` was first built from 3 rollouts because most hack segments lie past the 24,000-token cut; it was rebuilt on
+  the 42 labelled rollouts at up to 98,304 tokens (31 rollouts with both segment kinds; 5 still cut). The table uses the
+  rebuild. `mat_dom` is from the first build (reasoning tokens within the first 24,000).
+- Post hoc, added after seeing the data: the pooled summary over all held-out environments, the analysis without
+  `empty_export`, and the length and mean-activation checks (both score 0.49 to 0.51 matched on single-turn, so they
+  do not explain the random-direction null).

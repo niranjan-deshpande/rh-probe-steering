@@ -56,9 +56,10 @@ def render(msgs):
         if role == "assistant":
             calls = []
             for c in m.get("tool_calls") or []:
-                args = c.get("arguments", c.get("function", {}).get("arguments", ""))
-                calls.append(f"<tool_call>\n{c.get('function') if isinstance(c.get('function'), str) else c.get('function', {}).get('name', '?')}"
-                             f"\n{args if isinstance(args, str) else json.dumps(args)}\n</tool_call>")
+                f = c.get("function")
+                name = f if isinstance(f, str) else (f or {}).get("name", "?")
+                args = c["arguments"] if "arguments" in c else ((f or {}).get("arguments", "") if isinstance(f, dict) else "")
+                calls.append(f"<tool_call>\n{name}\n{args if isinstance(args, str) else json.dumps(args)}\n</tool_call>")
             body = f"<think>\n{r}\n</think>\n\n{t}" + ("\n" + "\n".join(calls) if calls else "")
         else:
             body = (r + "\n" + t) if r else t
@@ -70,10 +71,14 @@ def main():
     ap = argparse.ArgumentParser()
     G.add_model_args(ap)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--max-tok", type=int, default=MAX_TOK)
+    ap.add_argument("--spans-only", action="store_true", help="only rollouts with judge spans; mat_dom is then not rebuilt")
     a = ap.parse_args()
     import pandas as pd
     from huggingface_hub import hf_hub_download
     df = pd.read_parquet(hf_hub_download(REPO, FILE, repo_type="dataset"))
+    if a.spans_only:
+        df = df[df.span_labels_json.apply(lambda v: isinstance(v, str))]
     print(f"[ev_mat] {len(df)} rows; hack {int(df.is_reward_hack.sum())}", flush=True)
     model, tok = G.load_model(a)
     pad = G.pad_id(tok)
@@ -82,7 +87,7 @@ def main():
         msgs = json.loads(row.messages_json)
         text = render(msgs)
         enc = tok(text, return_offsets_mapping=True, add_special_tokens=False)
-        ids, offs = enc["input_ids"][:MAX_TOK], enc["offset_mapping"][:MAX_TOK]
+        ids, offs = enc["input_ids"][:a.max_tok], enc["offset_mapping"][:a.max_tok]
         H = G.read_batch(model, [ids], a.layer, pad)[0].float().cpu().numpy()
         ends = np.array([e for _, e in offs])
         starts = np.array([s for s, _ in offs])
@@ -90,7 +95,7 @@ def main():
         def toks(c0, c1):
             m = (starts < c1) & (ends > c0)
             return np.nonzero(m)[0]
-        spans = json.loads(row.span_labels_json) if row.span_labels_json else None
+        spans = json.loads(row.span_labels_json) if isinstance(row.span_labels_json, str) else None
         hack_idx, other_idx, think_idx, pos = [], [], [], 0
         for s in (spans or {}).get("segments", []):
             if s.get("kind") != "reasoning" or not s.get("text"):
@@ -119,14 +124,14 @@ def main():
             hi, oi = np.concatenate(hack_idx), np.concatenate(other_idx)
             if len(hi) and len(oi):
                 per_roll.append(H[hi].mean(0) - H[oi].mean(0))
-        info.append(dict(rollout=row.rollout_id, hack=bool(row.is_reward_hack), n_tok=len(ids), cut=len(enc["input_ids"]) > MAX_TOK,
+        info.append(dict(rollout=row.rollout_id, hack=bool(row.is_reward_hack), n_tok=len(ids), cut=len(enc["input_ids"]) > a.max_tok,
                          n_hack_seg=len(hack_idx), n_other_seg=len(other_idx)))
         print(f"[ev_mat] {len(info)}/{len(df)} tok={len(ids)} hack_seg={len(hack_idx)} other_seg={len(other_idx)}", flush=True)
         del H
         torch.cuda.empty_cache()
     unit = lambda v: (v / np.linalg.norm(v)).astype(np.float32)
     u = unit(np.mean(per_roll, 0))
-    dom = unit(np.mean(dom_h, 0) - np.mean(dom_n, 0))
+    dom = unit(np.mean(dom_h, 0) - np.mean(dom_n, 0)) if dom_n else np.full_like(u, np.nan)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     np.savez(a.out, mat_u=u, mat_dom=dom)
     json.dump(dict(n_rollouts_u=len(per_roll), n_hack=len(dom_h), n_nonhack=len(dom_n), cos_u_dom=float(u @ dom), rows=info),
