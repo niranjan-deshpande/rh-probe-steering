@@ -1,0 +1,40 @@
+{
+  "sha256": "31b4e1def43dd4cbae2571a117aa705619517da2a42b1f571b888ccd4bda211b",
+  "layer": 36,
+  "rows": {
+    "base": 0,
+    "A_sub": 1,
+    "A_emo_cal": 2,
+    "dc_cal_sub": 3,
+    "dc_sig_sub": 4,
+    "stub_sig_sub": 5,
+    "dc_cal_add": 6
+  },
+  "add_norm": [
+    0.0,
+    20.0,
+    9.03,
+    8.0,
+    20.0,
+    20.0,
+    8.0
+  ],
+  "mahal_norm": {
+    "base": 0.0,
+    "A_sub": 24.808,
+    "A_emo_cal": 24.799,
+    "dc_cal_sub": 22.101,
+    "dc_sig_sub": 5.644,
+    "stub_sig_sub": 4.908,
+    "dc_cal_add": 22.101
+  },
+  "cos_with_A": {
+    "base": 0.0,
+    "A_sub": -1.0,
+    "A_emo_cal": -0.1031,
+    "dc_cal_sub": 0.0145,
+    "dc_sig_sub": 0.1099,
+    "stub_sig_sub": 0.0551,
+    "dc_cal_add": -0.0145
+  }
+}

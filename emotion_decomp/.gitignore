@@ -1,0 +1,8 @@
+# Ephemeral pod state & large raw activation/rollout artifacts
+pod_info.json
+pod_ssh.json
+cachecheck.py
+extra_mt/
+results/basis_36.npz
+results/logs/
+results/mt/

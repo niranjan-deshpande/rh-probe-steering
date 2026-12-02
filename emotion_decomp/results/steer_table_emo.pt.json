@@ -1,0 +1,33 @@
+{
+  "sha256": "cfb351fe2c848a71bf1199d04cfad212175e652c87d0d925989fdba04df4c61b",
+  "layer": 36,
+  "rows": {
+    "base": 0,
+    "A_sub": 1,
+    "A_emo_sub": 2,
+    "A_perp_sub": 3,
+    "emo_direct_sub": 4,
+    "emo_direct_sig_sub": 5,
+    "A_emo_nat_sub": 6,
+    "A_perp_nat_sub": 7
+  },
+  "add_norm": [
+    0.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    2.062,
+    19.893
+  ],
+  "mahal_at_20": {
+    "A": 24.808,
+    "A_emo": 54.925,
+    "A_perp": 25.304,
+    "emo_direct": 55.251,
+    "emo_direct_sig": 5.644
+  },
+  "norm_par": 0.1031,
+  "norm_perp": 0.9947
+}
