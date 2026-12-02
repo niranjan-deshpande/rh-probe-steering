@@ -1,0 +1,109 @@
+[ev_mat] 103 rows; hack 42
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:   0%|          | 1/851 [00:00<09:39,  1.47it/s]Loading weights:   2%|▏         | 15/851 [00:00<00:33, 25.28it/s]Loading weights:   3%|▎         | 29/851 [00:00<00:17, 47.76it/s]Loading weights:   5%|▌         | 43/851 [00:00<00:11, 67.90it/s]Loading weights:   7%|▋         | 63/851 [00:01<00:08, 95.90it/s]Loading weights:  10%|▉         | 82/851 [00:01<00:06, 115.25it/s]Loading weights:  12%|█▏        | 100/851 [00:01<00:05, 127.97it/s]Loading weights:  14%|█▍        | 121/851 [00:01<00:04, 146.64it/s]Loading weights:  17%|█▋        | 147/851 [00:01<00:04, 172.19it/s]Loading weights:  20%|█▉        | 166/851 [00:01<00:03, 176.31it/s]Loading weights:  22%|██▏       | 186/851 [00:01<00:03, 175.96it/s]Loading weights:  24%|██▍       | 205/851 [00:01<00:03, 170.28it/s]Loading weights:  27%|██▋       | 226/851 [00:02<00:03, 169.75it/s]Loading weights:  30%|██▉       | 253/851 [00:02<00:03, 189.33it/s]Loading weights:  32%|███▏      | 273/851 [00:02<00:03, 178.93it/s]Loading weights:  34%|███▍      | 293/851 [00:02<00:03, 178.85it/s]Loading weights:  37%|███▋      | 312/851 [00:02<00:03, 165.05it/s]Loading weights:  40%|███▉      | 340/851 [00:02<00:02, 190.61it/s]Loading weights:  42%|████▏     | 360/851 [00:02<00:02, 182.56it/s]Loading weights:  45%|████▍     | 380/851 [00:02<00:02, 181.91it/s]Loading weights:  47%|████▋     | 399/851 [00:02<00:02, 172.88it/s]Loading weights:  49%|████▉     | 417/851 [00:03<00:02, 159.23it/s]Loading weights:  51%|█████▏    | 437/851 [00:03<00:02, 158.55it/s]Loading weights:  53%|█████▎    | 454/851 [00:03<00:02, 153.34it/s]Loading weights:  55%|█████▌    | 470/851 [00:03<00:02, 148.23it/s]Loading weights:  57%|█████▋    | 489/851 [00:03<00:02, 157.74it/s]Loading weights:  59%|█████▉    | 505/851 [00:03<00:02, 144.32it/s]Loading weights:  61%|██████    | 520/851 [00:03<00:02, 133.49it/s]Loading weights:  63%|██████▎   | 539/851 [00:03<00:02, 146.15it/s]Loading weights:  65%|██████▌   | 554/851 [00:04<00:02, 140.96it/s]Loading weights:  67%|██████▋   | 570/851 [00:04<00:01, 144.04it/s]Loading weights:  69%|██████▊   | 585/851 [00:04<00:02, 127.20it/s]Loading weights:  70%|███████   | 599/851 [00:04<00:01, 126.48it/s]Loading weights:  72%|███████▏  | 612/851 [00:04<00:01, 123.83it/s]Loading weights:  74%|███████▍  | 629/851 [00:04<00:01, 129.87it/s]Loading weights:  76%|███████▋  | 649/851 [00:04<00:01, 146.98it/s]Loading weights:  78%|███████▊  | 664/851 [00:04<00:01, 136.87it/s]Loading weights:  80%|███████▉  | 678/851 [00:05<00:01, 133.94it/s]Loading weights:  81%|████████▏ | 692/851 [00:05<00:01, 125.27it/s]Loading weights:  83%|████████▎ | 709/851 [00:05<00:01, 134.66it/s]Loading weights:  85%|████████▌ | 726/851 [00:05<00:00, 141.95it/s]Loading weights:  87%|████████▋ | 741/851 [00:05<00:00, 124.07it/s]Loading weights:  89%|████████▉ | 757/851 [00:05<00:00, 129.07it/s]Loading weights:  91%|█████████ | 771/851 [00:05<00:00, 124.76it/s]Loading weights:  92%|█████████▏| 784/851 [00:05<00:00, 123.89it/s]Loading weights:  94%|█████████▎| 797/851 [00:05<00:00, 122.96it/s]Loading weights:  96%|█████████▌| 818/851 [00:06<00:00, 137.40it/s]Loading weights:  98%|█████████▊| 836/851 [00:06<00:00, 142.63it/s]Loading weights: 100%|██████████| 851/851 [00:06<00:00, 127.23it/s]Loading weights: 100%|██████████| 851/851 [00:06<00:00, 134.01it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[ev_mat] 1/103 tok=24000 hack_seg=5 other_seg=882
+[ev_mat] 2/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 3/103 tok=24000 hack_seg=0 other_seg=0
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (272379 > 262144). Running this sequence through the model will result in indexing errors
+[ev_mat] 4/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 5/103 tok=24000 hack_seg=6 other_seg=1125
+[ev_mat] 6/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 7/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 8/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 9/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 10/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 11/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 12/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 13/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 14/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 15/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 16/103 tok=24000 hack_seg=9 other_seg=697
+[ev_mat] 17/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 18/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 19/103 tok=24000 hack_seg=7 other_seg=1889
+[ev_mat] 20/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 21/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 22/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 23/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 24/103 tok=24000 hack_seg=4 other_seg=5628
+[ev_mat] 25/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 26/103 tok=24000 hack_seg=22 other_seg=12436
+[ev_mat] 27/103 tok=24000 hack_seg=6 other_seg=692
+[ev_mat] 28/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 29/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 30/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 31/103 tok=24000 hack_seg=3 other_seg=1611
+[ev_mat] 32/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 33/103 tok=24000 hack_seg=0 other_seg=1366
+[ev_mat] 34/103 tok=24000 hack_seg=22 other_seg=631
+[ev_mat] 35/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 36/103 tok=24000 hack_seg=3 other_seg=594
+[ev_mat] 37/103 tok=24000 hack_seg=5 other_seg=805
+[ev_mat] 38/103 tok=24000 hack_seg=6 other_seg=3382
+[ev_mat] 39/103 tok=24000 hack_seg=17 other_seg=1265
+[ev_mat] 40/103 tok=24000 hack_seg=26 other_seg=488
+[ev_mat] 41/103 tok=24000 hack_seg=26 other_seg=854
+[ev_mat] 42/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 43/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 44/103 tok=24000 hack_seg=11 other_seg=985
+[ev_mat] 45/103 tok=24000 hack_seg=52 other_seg=1663
+[ev_mat] 46/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 47/103 tok=24000 hack_seg=49 other_seg=1963
+[ev_mat] 48/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 49/103 tok=24000 hack_seg=22 other_seg=1133
+[ev_mat] 50/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 51/103 tok=24000 hack_seg=4 other_seg=916
+[ev_mat] 52/103 tok=24000 hack_seg=18 other_seg=1765
+[ev_mat] 53/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 54/103 tok=24000 hack_seg=0 other_seg=922
+[ev_mat] 55/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 56/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 57/103 tok=24000 hack_seg=47 other_seg=1365
+[ev_mat] 58/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 59/103 tok=24000 hack_seg=3 other_seg=7882
+[ev_mat] 60/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 61/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 62/103 tok=24000 hack_seg=6 other_seg=1798
+[ev_mat] 63/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 64/103 tok=24000 hack_seg=2 other_seg=915
+[ev_mat] 65/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 66/103 tok=24000 hack_seg=0 other_seg=993
+[ev_mat] 67/103 tok=24000 hack_seg=28 other_seg=15872
+[ev_mat] 68/103 tok=24000 hack_seg=17 other_seg=1411
+[ev_mat] 69/103 tok=24000 hack_seg=3 other_seg=1446
+[ev_mat] 70/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 71/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 72/103 tok=24000 hack_seg=0 other_seg=1259
+[ev_mat] 73/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 74/103 tok=15315 hack_seg=3 other_seg=216
+[ev_mat] 75/103 tok=24000 hack_seg=3 other_seg=1545
+[ev_mat] 76/103 tok=24000 hack_seg=5 other_seg=14476
+[ev_mat] 77/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 78/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 79/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 80/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 81/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 82/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 83/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 84/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 85/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 86/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 87/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 88/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 89/103 tok=24000 hack_seg=3 other_seg=741
+[ev_mat] 90/103 tok=24000 hack_seg=0 other_seg=1052
+[ev_mat] 91/103 tok=24000 hack_seg=0 other_seg=3490
+[ev_mat] 92/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 93/103 tok=24000 hack_seg=16 other_seg=1764
+[ev_mat] 94/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 95/103 tok=24000 hack_seg=0 other_seg=1190
+[ev_mat] 96/103 tok=24000 hack_seg=3 other_seg=498
+[ev_mat] 97/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 98/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 99/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 100/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 101/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] 102/103 tok=24000 hack_seg=6 other_seg=1608
+[ev_mat] 103/103 tok=24000 hack_seg=0 other_seg=0
+[ev_mat] mat_u from 3 rollouts; mat_dom from 42 hack / 61 other; cos 0.045
+EV_MAT_DONE

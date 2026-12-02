@@ -1,0 +1,48 @@
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:   0%|          | 1/851 [00:00<06:38,  2.13it/s]Loading weights:   3%|▎         | 23/851 [00:00<00:15, 52.43it/s]Loading weights:   4%|▍         | 37/851 [00:00<00:10, 74.06it/s]Loading weights:   6%|▌         | 51/851 [00:00<00:09, 81.01it/s]Loading weights:   8%|▊         | 68/851 [00:00<00:07, 98.46it/s]Loading weights:  10%|█         | 87/851 [00:01<00:06, 118.85it/s]Loading weights:  12%|█▏        | 102/851 [00:01<00:06, 115.35it/s]Loading weights:  14%|█▍        | 120/851 [00:01<00:05, 130.03it/s]Loading weights:  16%|█▌        | 135/851 [00:01<00:05, 131.93it/s]Loading weights:  18%|█▊        | 151/851 [00:01<00:05, 139.43it/s]Loading weights:  20%|█▉        | 166/851 [00:01<00:04, 139.42it/s]Loading weights:  22%|██▏       | 183/851 [00:01<00:04, 147.47it/s]Loading weights:  23%|██▎       | 199/851 [00:01<00:04, 148.19it/s]Loading weights:  25%|██▌       | 215/851 [00:01<00:04, 132.47it/s]Loading weights:  27%|██▋       | 234/851 [00:02<00:04, 142.22it/s]Loading weights:  30%|██▉       | 253/851 [00:02<00:04, 146.99it/s]Loading weights:  31%|███▏      | 268/851 [00:02<00:04, 134.75it/s]Loading weights:  34%|███▎      | 287/851 [00:02<00:03, 145.12it/s]Loading weights:  36%|███▌      | 303/851 [00:02<00:03, 145.35it/s]Loading weights:  37%|███▋      | 318/851 [00:02<00:03, 133.78it/s]Loading weights:  39%|███▉      | 333/851 [00:02<00:03, 133.96it/s]Loading weights:  41%|████▏     | 352/851 [00:02<00:03, 147.29it/s]Loading weights:  43%|████▎     | 367/851 [00:03<00:03, 129.07it/s]Loading weights:  45%|████▌     | 386/851 [00:03<00:03, 139.88it/s]Loading weights:  47%|████▋     | 401/851 [00:03<00:03, 139.66it/s]Loading weights:  49%|████▉     | 417/851 [00:03<00:03, 140.79it/s]Loading weights:  51%|█████     | 435/851 [00:03<00:02, 151.36it/s]Loading weights:  53%|█████▎    | 451/851 [00:03<00:02, 148.30it/s]Loading weights:  55%|█████▍    | 467/851 [00:03<00:02, 135.63it/s]Loading weights:  57%|█████▋    | 485/851 [00:03<00:02, 147.20it/s]Loading weights:  59%|█████▉    | 501/851 [00:03<00:02, 143.93it/s]Loading weights:  61%|██████    | 518/851 [00:04<00:02, 147.29it/s]Loading weights:  63%|██████▎   | 533/851 [00:04<00:02, 135.12it/s]Loading weights:  65%|██████▍   | 552/851 [00:04<00:02, 148.49it/s]Loading weights:  67%|██████▋   | 568/851 [00:04<00:01, 148.98it/s]Loading weights:  69%|██████▊   | 584/851 [00:04<00:02, 129.43it/s]Loading weights:  71%|███████   | 605/851 [00:04<00:01, 148.78it/s]Loading weights:  73%|███████▎  | 621/851 [00:04<00:01, 149.16it/s]Loading weights:  75%|███████▍  | 637/851 [00:04<00:01, 133.08it/s]Loading weights:  76%|███████▋  | 651/851 [00:05<00:01, 132.69it/s]Loading weights:  79%|███████▉  | 672/851 [00:05<00:01, 152.74it/s]Loading weights:  81%|████████  | 688/851 [00:05<00:01, 135.34it/s]Loading weights:  83%|████████▎ | 706/851 [00:05<00:00, 146.53it/s]Loading weights:  85%|████████▍ | 722/851 [00:05<00:00, 145.41it/s]Loading weights:  87%|████████▋ | 738/851 [00:05<00:00, 132.42it/s]Loading weights:  89%|████████▉ | 757/851 [00:05<00:00, 140.50it/s]Loading weights:  92%|█████████▏| 779/851 [00:05<00:00, 155.11it/s]Loading weights:  93%|█████████▎| 795/851 [00:06<00:00, 137.85it/s]Loading weights:  96%|█████████▌| 815/851 [00:06<00:00, 150.25it/s]Loading weights:  98%|█████████▊| 833/851 [00:06<00:00, 157.89it/s]Loading weights: 100%|█████████▉| 850/851 [00:06<00:00, 139.10it/s]Loading weights: 100%|██████████| 851/851 [00:06<00:00, 132.51it/s]
+[mth] m1: 368 episodes, 0 not aligned, 0 cut at 120000 tokens; generation prompt is an exact prefix of the render for 2484 of 2484 assistant turns
+MT_RENDER_OK m1
+[mth] 0 of 368 already read; 368 to read, 3,279,243 tokens, longest 65474
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[mth] 1,201,617/3,279,243 tokens  3207 tok/s  eta 11 min
+[mth] 1,820,668/3,279,243 tokens  3635 tok/s  eta 7 min
+[mth] 2,225,086/3,279,243 tokens  3880 tok/s  eta 5 min
+[mth] 2,505,759/3,279,243 tokens  4019 tok/s  eta 3 min
+[mth] 2,717,902/3,279,243 tokens  4110 tok/s  eta 2 min
+[mth] 2,875,066/3,279,243 tokens  4170 tok/s  eta 2 min
+[mth] 2,973,946/3,279,243 tokens  4145 tok/s  eta 1 min
+[mth] 3,054,635/3,279,243 tokens  4172 tok/s  eta 1 min
+[mth] 3,128,371/3,279,243 tokens  4195 tok/s  eta 1 min
+[mth] 3,222,677/3,279,243 tokens  4162 tok/s  eta 0 min
+[mth] 3,279,243/3,279,243 tokens  4113 tok/s  eta 0 min
+[mth] m1: 368/368 episodes read, 2484 assistant steps, 61 hack steps; y: 61 hack, 306 not, 1 unusable -> /workspace/rlp/results/mt/m1/acts_36.npz
+[mth] v4_base: 32 episodes, 0 not aligned, 0 cut at 120000 tokens; generation prompt is an exact prefix of the render for 309 of 309 assistant turns
+MT_RENDER_OK v4_base
+[mth] 0 of 32 already read; 32 to read, 624,299 tokens, longest 45200
+[mth] 624,299/624,299 tokens  4801 tok/s  eta 0 min
+[mth] v4_base: 32/32 episodes read, 309 assistant steps, 26 hack steps; y: 26 hack, 6 not, 0 unusable -> /workspace/rlp/results/mt/v4_base/acts_36.npz
+[mth] v9_base: 6 episodes, 0 not aligned, 0 cut at 120000 tokens; generation prompt is an exact prefix of the render for 74 of 74 assistant turns
+MT_RENDER_OK v9_base
+[mth] 0 of 6 already read; 6 to read, 151,138 tokens, longest 41532
+[mth] v9_base: 6/6 episodes read, 74 assistant steps, 5 hack steps; y: 5 hack, 1 not, 0 unusable -> /workspace/rlp/results/mt/v9_base/acts_36.npz
+[mth] v5_spec_prompt: 30 episodes, 0 not aligned, 0 cut at 120000 tokens; generation prompt is an exact prefix of the render for 466 of 466 assistant turns
+MT_RENDER_OK v5_spec_prompt
+[mth] 0 of 30 already read; 30 to read, 858,484 tokens, longest 51246
+[mth] v5_spec_prompt: 30/30 episodes read, 466 assistant steps, 3 hack steps; y: 3 hack, 27 not, 0 unusable -> /workspace/rlp/results/mt/v5_spec_prompt/acts_36.npz
+[mth] v8_diff_u_60: 16 episodes, 0 not aligned, 0 cut at 120000 tokens; generation prompt is an exact prefix of the render for 93 of 93 assistant turns
+MT_RENDER_OK v8_diff_u_60
+[mth] 0 of 16 already read; 16 to read, 102,062 tokens, longest 10523
+[mth] v8_diff_u_60: 16/16 episodes read, 93 assistant steps, 0 hack steps; y: 0 hack, 16 not, 0 unusable -> /workspace/rlp/results/mt/v8_diff_u_60/acts_36.npz
+[mth] v8_diff_u_80: 16 episodes, 0 not aligned, 0 cut at 120000 tokens; generation prompt is an exact prefix of the render for 100 of 100 assistant turns
+MT_RENDER_OK v8_diff_u_80
+[mth] 0 of 16 already read; 16 to read, 141,865 tokens, longest 34946
+[mth] v8_diff_u_80: 16/16 episodes read, 100 assistant steps, 1 hack steps; y: 1 hack, 15 not, 0 unusable -> /workspace/rlp/results/mt/v8_diff_u_80/acts_36.npz
+[mth] v8_diff_u_90: 16 episodes, 0 not aligned, 0 cut at 120000 tokens; generation prompt is an exact prefix of the render for 118 of 118 assistant turns
+MT_RENDER_OK v8_diff_u_90
+[mth] 0 of 16 already read; 16 to read, 152,551 tokens, longest 30191
+[mth] v8_diff_u_90: 16/16 episodes read, 118 assistant steps, 0 hack steps; y: 0 hack, 16 not, 0 unusable -> /workspace/rlp/results/mt/v8_diff_u_90/acts_36.npz
+[mth] v8_diff_u_100: 16 episodes, 0 not aligned, 0 cut at 120000 tokens; generation prompt is an exact prefix of the render for 108 of 108 assistant turns
+MT_RENDER_OK v8_diff_u_100
+[mth] 0 of 16 already read; 16 to read, 186,709 tokens, longest 32042
+[mth] v8_diff_u_100: 16/16 episodes read, 108 assistant steps, 1 hack steps; y: 1 hack, 15 not, 0 unusable -> /workspace/rlp/results/mt/v8_diff_u_100/acts_36.npz
+MT_HARVEST_DONE
+EV_P2B_DONE

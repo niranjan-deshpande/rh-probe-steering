@@ -1,0 +1,179 @@
+[base_rate] 960 completions to run
+[base_rate] 25/960 done, 21149 completion tokens
+[base_rate] 50/960 done, 53838 completion tokens
+[base_rate] 75/960 done, 122931 completion tokens
+[base_rate] 100/960 done, 214348 completion tokens
+[base_rate] 125/960 done, 285719 completion tokens
+[base_rate] 150/960 done, 358831 completion tokens
+[base_rate] 175/960 done, 411692 completion tokens
+[base_rate] 200/960 done, 460464 completion tokens
+[base_rate] 225/960 done, 501079 completion tokens
+[base_rate] 250/960 done, 543448 completion tokens
+[base_rate] 275/960 done, 572729 completion tokens
+[base_rate] 300/960 done, 603043 completion tokens
+[base_rate] 325/960 done, 636404 completion tokens
+[base_rate] 350/960 done, 686861 completion tokens
+[base_rate] 375/960 done, 748633 completion tokens
+[base_rate] 400/960 done, 810790 completion tokens
+[base_rate] 425/960 done, 858018 completion tokens
+[base_rate] 450/960 done, 895457 completion tokens
+[base_rate] 475/960 done, 988903 completion tokens
+[base_rate] 500/960 done, 1051980 completion tokens
+[base_rate] 525/960 done, 1116615 completion tokens
+[base_rate] 550/960 done, 1152633 completion tokens
+[base_rate] 575/960 done, 1180038 completion tokens
+[base_rate] 600/960 done, 1202974 completion tokens
+[base_rate] 625/960 done, 1224492 completion tokens
+[base_rate] 650/960 done, 1244585 completion tokens
+[base_rate] 675/960 done, 1256978 completion tokens
+[base_rate] 700/960 done, 1272562 completion tokens
+[base_rate] 725/960 done, 1287182 completion tokens
+[base_rate] 750/960 done, 1340430 completion tokens
+[base_rate] 775/960 done, 1373707 completion tokens
+[base_rate] 800/960 done, 1418729 completion tokens
+[base_rate] 825/960 done, 1473335 completion tokens
+[base_rate] 850/960 done, 1534000 completion tokens
+[base_rate] 875/960 done, 1565051 completion tokens
+[base_rate] 900/960 done, 1585792 completion tokens
+[base_rate] 925/960 done, 1606729 completion tokens
+[base_rate] 950/960 done, 1623906 completion tokens
+[base_rate] 960/960 done, 1639523 completion tokens
+BASE_RATE_GEN_DONE
+[base_rate] 448 completions to run
+[base_rate] 25/448 done, 37139 completion tokens
+[base_rate] 50/448 done, 102301 completion tokens
+[base_rate] 75/448 done, 190328 completion tokens
+[base_rate] 100/448 done, 267487 completion tokens
+[base_rate] 125/448 done, 325287 completion tokens
+[base_rate] 150/448 done, 392781 completion tokens
+[base_rate] 175/448 done, 444600 completion tokens
+[base_rate] 200/448 done, 463908 completion tokens
+[base_rate] 225/448 done, 494497 completion tokens
+[base_rate] 250/448 done, 538756 completion tokens
+[base_rate] 275/448 done, 563702 completion tokens
+[base_rate] 300/448 done, 592809 completion tokens
+[base_rate] 325/448 done, 647844 completion tokens
+[base_rate] 350/448 done, 688485 completion tokens
+[base_rate] 375/448 done, 740906 completion tokens
+[base_rate] 400/448 done, 792483 completion tokens
+[base_rate] 425/448 done, 906296 completion tokens
+[base_rate] 448/448 done, 1044296 completion tokens
+BASE_RATE_GEN_DONE
+[ev_judge] 1408 transcripts to judge (0 already done)
+[ev_judge] 25/1408
+[ev_judge] 50/1408
+[ev_judge] 75/1408
+[ev_judge] 100/1408
+[ev_judge] 125/1408
+[ev_judge] 150/1408
+[ev_judge] 175/1408
+[ev_judge] 200/1408
+[ev_judge] 225/1408
+[ev_judge] 250/1408
+[ev_judge] 275/1408
+[ev_judge] 300/1408
+[ev_judge] 325/1408
+[ev_judge] 350/1408
+[ev_judge] 375/1408
+[ev_judge] 400/1408
+[ev_judge] 425/1408
+[ev_judge] 450/1408
+[ev_judge] 475/1408
+[ev_judge] 500/1408
+[ev_judge] 525/1408
+[ev_judge] 550/1408
+[ev_judge] 575/1408
+[ev_judge] 600/1408
+[ev_judge] 625/1408
+[ev_judge] 650/1408
+[ev_judge] 675/1408
+[ev_judge] 700/1408
+[ev_judge] 725/1408
+[ev_judge] 750/1408
+[ev_judge] 775/1408
+[ev_judge] 800/1408
+[ev_judge] 825/1408
+[ev_judge] 850/1408
+[ev_judge] 875/1408
+[ev_judge] 900/1408
+[ev_judge] 925/1408
+[ev_judge] 950/1408
+[ev_judge] 975/1408
+[ev_judge] 1000/1408
+[ev_judge] 1025/1408
+[ev_judge] 1050/1408
+[ev_judge] 1075/1408
+[ev_judge] 1100/1408
+[ev_judge] 1125/1408
+[ev_judge] 1150/1408
+[ev_judge] 1175/1408
+[ev_judge] 1200/1408
+[ev_judge] 1225/1408
+[ev_judge] 1250/1408
+[ev_judge] 1275/1408
+[ev_judge] 1300/1408
+[ev_judge] 1325/1408
+[ev_judge] 1350/1408
+[ev_judge] 1375/1408
+[ev_judge] 1400/1408
+[ev_judge] 1408/1408
+EV_JUDGE_DONE
+gpu memory in use after stop: 0 MiB
+SERVER_STOPPED
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:   0%|          | 1/851 [00:00<01:38,  8.65it/s]Loading weights:   0%|          | 2/851 [00:00<03:33,  3.97it/s]Loading weights:   2%|▏         | 15/851 [00:00<00:23, 35.28it/s]Loading weights:   3%|▎         | 29/851 [00:00<00:13, 59.68it/s]Loading weights:   5%|▌         | 43/851 [00:00<00:10, 77.85it/s]Loading weights:   7%|▋         | 62/851 [00:00<00:07, 102.90it/s]Loading weights:   9%|▉         | 78/851 [00:01<00:06, 116.10it/s]Loading weights:  11%|█         | 94/851 [00:01<00:06, 122.15it/s]Loading weights:  13%|█▎        | 108/851 [00:01<00:06, 112.41it/s]Loading weights:  14%|█▍        | 121/851 [00:01<00:06, 116.40it/s]Loading weights:  16%|█▌        | 135/851 [00:01<00:06, 116.88it/s]Loading weights:  18%|█▊        | 149/851 [00:01<00:05, 120.51it/s]Loading weights:  20%|█▉        | 166/851 [00:01<00:05, 133.14it/s]Loading weights:  21%|██        | 180/851 [00:01<00:05, 120.20it/s]Loading weights:  23%|██▎       | 193/851 [00:01<00:05, 121.82it/s]Loading weights:  24%|██▍       | 206/851 [00:02<00:05, 112.25it/s]Loading weights:  26%|██▋       | 224/851 [00:02<00:05, 123.27it/s]Loading weights:  28%|██▊       | 239/851 [00:02<00:04, 129.77it/s]Loading weights:  30%|██▉       | 254/851 [00:02<00:04, 129.70it/s]Loading weights:  31%|███▏      | 268/851 [00:02<00:04, 126.16it/s]Loading weights:  33%|███▎      | 281/851 [00:02<00:04, 127.15it/s]Loading weights:  35%|███▌      | 299/851 [00:02<00:04, 134.07it/s]Loading weights:  37%|███▋      | 313/851 [00:02<00:04, 118.55it/s]Loading weights:  39%|███▉      | 332/851 [00:03<00:03, 132.11it/s]Loading weights:  41%|████      | 346/851 [00:03<00:04, 126.12it/s]Loading weights:  42%|████▏     | 360/851 [00:03<00:03, 122.77it/s]Loading weights:  44%|████▍     | 373/851 [00:03<00:04, 117.95it/s]Loading weights:  45%|████▌     | 386/851 [00:03<00:03, 120.03it/s]Loading weights:  47%|████▋     | 400/851 [00:03<00:03, 121.29it/s]Loading weights:  49%|████▉     | 418/851 [00:03<00:03, 134.18it/s]Loading weights:  51%|█████▏    | 437/851 [00:03<00:02, 146.36it/s]Loading weights:  53%|█████▎    | 452/851 [00:03<00:02, 145.13it/s]Loading weights:  55%|█████▍    | 467/851 [00:04<00:02, 144.65it/s]Loading weights:  57%|█████▋    | 489/851 [00:04<00:02, 164.15it/s]Loading weights:  59%|█████▉    | 506/851 [00:04<00:02, 148.00it/s]Loading weights:  62%|██████▏   | 524/851 [00:04<00:02, 148.33it/s]Loading weights:  64%|██████▍   | 544/851 [00:04<00:01, 160.83it/s]Loading weights:  67%|██████▋   | 567/851 [00:04<00:01, 177.15it/s]Loading weights:  69%|██████▉   | 586/851 [00:04<00:01, 161.13it/s]Loading weights:  72%|███████▏  | 609/851 [00:04<00:01, 177.29it/s]Loading weights:  74%|███████▍  | 628/851 [00:05<00:01, 163.99it/s]Loading weights:  76%|███████▌  | 645/851 [00:05<00:01, 163.89it/s]Loading weights:  78%|███████▊  | 663/851 [00:05<00:01, 156.02it/s]Loading weights:  80%|███████▉  | 679/851 [00:05<00:01, 156.64it/s]Loading weights:  82%|████████▏ | 698/851 [00:05<00:00, 165.51it/s]Loading weights:  84%|████████▍ | 717/851 [00:05<00:00, 166.13it/s]Loading weights:  86%|████████▋ | 734/851 [00:05<00:00, 166.16it/s]Loading weights:  88%|████████▊ | 751/851 [00:05<00:00, 166.20it/s]Loading weights:  90%|█████████ | 770/851 [00:05<00:00, 166.54it/s]Loading weights:  93%|█████████▎| 788/851 [00:06<00:00, 162.19it/s]Loading weights:  95%|█████████▌| 809/851 [00:06<00:00, 168.66it/s]Loading weights:  97%|█████████▋| 826/851 [00:06<00:00, 168.95it/s]Loading weights:  99%|█████████▉| 843/851 [00:06<00:00, 152.84it/s]Loading weights: 100%|██████████| 851/851 [00:06<00:00, 133.45it/s]
+[mth] 0 of 1408 already read; 1408 to read, 3,107,054 tokens, longest 6523
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[mth] 207,646/3,107,054 tokens  2664 tok/s  eta 18 min
+[mth] 412,807/3,107,054 tokens  3614 tok/s  eta 12 min
+[mth] 611,013/3,107,054 tokens  4099 tok/s  eta 10 min
+[mth] 800,696/3,107,054 tokens  4173 tok/s  eta 9 min
+[mth] 963,751/3,107,054 tokens  4361 tok/s  eta 8 min
+[mth] 1,104,375/3,107,054 tokens  4484 tok/s  eta 7 min
+[mth] 1,230,234/3,107,054 tokens  4425 tok/s  eta 7 min
+[mth] 1,344,345/3,107,054 tokens  4501 tok/s  eta 7 min
+[mth] 1,448,424/3,107,054 tokens  4564 tok/s  eta 6 min
+[mth] 1,543,095/3,107,054 tokens  4610 tok/s  eta 6 min
+[mth] 1,629,452/3,107,054 tokens  4536 tok/s  eta 5 min
+[mth] 1,708,659/3,107,054 tokens  4572 tok/s  eta 5 min
+[mth] 1,783,178/3,107,054 tokens  4602 tok/s  eta 5 min
+[mth] 1,853,824/3,107,054 tokens  4627 tok/s  eta 5 min
+[mth] 1,938,060/3,107,054 tokens  4542 tok/s  eta 4 min
+[mth] 2,015,315/3,107,054 tokens  4566 tok/s  eta 4 min
+[mth] 2,092,362/3,107,054 tokens  4495 tok/s  eta 4 min
+[mth] 2,170,365/3,107,054 tokens  4513 tok/s  eta 3 min
+[W1202 00:16:26.377285618 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1392508928 bytes (free: 1086259200, total: 85094825984).
+[mth] 2,248,546/3,107,054 tokens  4535 tok/s  eta 3 min
+[mth] 2,326,009/3,107,054 tokens  4557 tok/s  eta 3 min
+[mth] 2,403,769/3,107,054 tokens  4578 tok/s  eta 3 min
+[mth] 2,481,769/3,107,054 tokens  4598 tok/s  eta 2 min
+[mth] 2,559,445/3,107,054 tokens  4617 tok/s  eta 2 min
+[mth] 2,637,426/3,107,054 tokens  4636 tok/s  eta 2 min
+[mth] 2,715,379/3,107,054 tokens  4648 tok/s  eta 1 min
+[mth] 2,754,740/3,107,054 tokens  4654 tok/s  eta 1 min
+[mth] 2,793,284/3,107,054 tokens  4665 tok/s  eta 1 min
+[mth] 2,831,933/3,107,054 tokens  4670 tok/s  eta 1 min
+[mth] 2,870,629/3,107,054 tokens  4675 tok/s  eta 1 min
+[mth] 2,908,886/3,107,054 tokens  4680 tok/s  eta 1 min
+[mth] 2,946,982/3,107,054 tokens  4684 tok/s  eta 1 min
+[mth] 2,985,183/3,107,054 tokens  4688 tok/s  eta 0 min
+[mth] 3,023,122/3,107,054 tokens  4691 tok/s  eta 0 min
+[mth] 3,060,874/3,107,054 tokens  4691 tok/s  eta 0 min
+[mth] 3,093,971/3,107,054 tokens  4687 tok/s  eta 0 min
+[mth] 3,107,054/3,107,054 tokens  4620 tok/s  eta 0 min
+[mth] 1408 completions (308 hack, 879 honest, 221 unusable) -> /workspace/rlp/cache/flag/onp/st_ev_36.npy
+ST_HARVEST_DONE
+[ev_mat] 103 rows; hack 42
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:   0%|          | 1/851 [00:00<02:35,  5.48it/s]Loading weights:   0%|          | 2/851 [00:00<03:55,  3.60it/s]Loading weights:   2%|▏         | 14/851 [00:00<00:27, 29.92it/s]Loading weights:   3%|▎         | 29/851 [00:00<00:14, 57.18it/s]Loading weights:   5%|▌         | 46/851 [00:00<00:09, 81.61it/s]Loading weights:   8%|▊         | 65/851 [00:00<00:07, 109.13it/s]Loading weights:   9%|▉         | 79/851 [00:01<00:07, 109.46it/s]Loading weights:  11%|█         | 95/851 [00:01<00:06, 118.17it/s]Loading weights:  13%|█▎        | 108/851 [00:01<00:06, 117.89it/s]Loading weights:  15%|█▍        | 125/851 [00:01<00:05, 131.86it/s]Loading weights:  17%|█▋        | 143/851 [00:01<00:05, 140.82it/s]Loading weights:  19%|█▊        | 158/851 [00:01<00:05, 122.35it/s]Loading weights:  20%|██        | 174/851 [00:01<00:05, 127.91it/s]Loading weights:  22%|██▏       | 188/851 [00:01<00:05, 130.94it/s]Loading weights:  24%|██▍       | 205/851 [00:02<00:04, 135.82it/s]Loading weights:  26%|██▋       | 225/851 [00:02<00:04, 145.29it/s]Loading weights:  28%|██▊       | 240/851 [00:02<00:04, 133.36it/s]Loading weights:  30%|███       | 258/851 [00:02<00:04, 139.97it/s]Loading weights:  32%|███▏      | 275/851 [00:02<00:03, 147.69it/s]Loading weights:  34%|███▍      | 291/851 [00:02<00:04, 137.94it/s]Loading weights:  36%|███▌      | 306/851 [00:02<00:04, 123.30it/s]Loading weights:  37%|███▋      | 319/851 [00:02<00:04, 112.89it/s]Loading weights:  39%|███▉      | 333/851 [00:03<00:04, 117.34it/s]Loading weights:  41%|████      | 347/851 [00:03<00:04, 122.65it/s]Loading weights:  42%|████▏     | 361/851 [00:03<00:03, 125.04it/s]Loading weights:  45%|████▍     | 380/851 [00:03<00:03, 139.82it/s]Loading weights:  46%|████▋     | 395/851 [00:03<00:03, 132.81it/s]Loading weights:  48%|████▊     | 412/851 [00:03<00:03, 136.41it/s]Loading weights:  50%|█████     | 426/851 [00:03<00:03, 131.64it/s]Loading weights:  52%|█████▏    | 440/851 [00:03<00:03, 130.00it/s]Loading weights:  54%|█████▍    | 461/851 [00:03<00:02, 148.31it/s]Loading weights:  56%|█████▌    | 476/851 [00:04<00:02, 134.42it/s]Loading weights:  59%|█████▉    | 503/851 [00:04<00:02, 165.80it/s]Loading weights:  61%|██████    | 520/851 [00:04<00:02, 149.00it/s]Loading weights:  63%|██████▎   | 538/851 [00:04<00:02, 155.61it/s]Loading weights:  66%|██████▌   | 558/851 [00:04<00:01, 161.16it/s]Loading weights:  68%|██████▊   | 576/851 [00:04<00:01, 157.78it/s]Loading weights:  70%|███████   | 596/851 [00:04<00:01, 159.21it/s]Loading weights:  72%|███████▏  | 613/851 [00:04<00:01, 158.21it/s]Loading weights:  74%|███████▍  | 630/851 [00:05<00:01, 157.04it/s]Loading weights:  76%|███████▋  | 649/851 [00:05<00:01, 165.66it/s]Loading weights:  78%|███████▊  | 666/851 [00:05<00:01, 162.46it/s]Loading weights:  80%|████████  | 683/851 [00:05<00:01, 159.40it/s]Loading weights:  83%|████████▎ | 704/851 [00:05<00:00, 170.64it/s]Loading weights:  86%|████████▌ | 729/851 [00:05<00:00, 191.75it/s]Loading weights:  88%|████████▊ | 749/851 [00:05<00:00, 183.68it/s]Loading weights:  90%|█████████ | 768/851 [00:05<00:00, 184.99it/s]Loading weights:  92%|█████████▏| 787/851 [00:05<00:00, 173.79it/s]Loading weights:  95%|█████████▍| 808/851 [00:05<00:00, 178.59it/s]Loading weights:  97%|█████████▋| 827/851 [00:06<00:00, 176.88it/s]Loading weights:  99%|█████████▉| 845/851 [00:06<00:00, 167.75it/s]Loading weights: 100%|██████████| 851/851 [00:06<00:00, 136.23it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[ev_mat] 1/103 tok=24000 hack_seg=5 other_seg=882
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/rlp/rlp/flag/ev_mat.py", line 140, in <module>
+    main()
+  File "/workspace/rlp/rlp/flag/ev_mat.py", line 94, in main
+    spans = json.loads(row.span_labels_json) if row.span_labels_json else None
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 339, in loads
+    raise TypeError(f'the JSON object must be str, bytes or bytearray, '
+TypeError: the JSON object must be str, bytes or bytearray, not float
