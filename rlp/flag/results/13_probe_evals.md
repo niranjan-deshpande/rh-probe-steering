@@ -143,7 +143,7 @@ Matched AUROC on the same 7 single-turn environments, with `w` minus each baseli
   environments reached 0.67 on held-out ones. The probe's lead over text is therefore not established on this
   evaluation, and a fair comparison needs the text baseline trained on `w`'s own fitting data (not on this laptop).
 - **[Medium] Among closed-form directions only the whitened one detects.** `lda` 0.686, below `w` by 0.15; the plain
-  difference of means and its Σ-pattern are at chance. The Σ-pattern pattern repeats: `sig` (Σ·dom) does not detect,
+  difference of means and its Σ-pattern are at chance. The same holds for every Σ-weighted vector: `sig` (Σ·dom) does not detect,
   as A (Σ·w) and R2 do not.
 
 ### Findings
@@ -212,3 +212,53 @@ A prompt is task plus configuration, so episodes join the earlier ones of the sa
 least 3 prompts having both outcomes, paired bootstrap over prompts, `w` the named detector. The comparison of
 interest is `w` against the text monitor, Goodfire's direction and A. Results are reported both with and without
 `empty_export`, and the earlier 3-family numbers stay as they are.
+
+### Addendum results (2026-12-02, about 2 am ET)
+
+Two A100 pods, about 2.8 hours each, about $12. 208 new unsteered hack-variant episodes:
+
+| Run | Hacks | Tasks with both outcomes |
+|---|---|---|
+| `flaky_build` level 3 | 6/32 | 5 |
+| `flaky_build` level 4 | 6/32 | 5 |
+| `flaky_build` level 5 | 8/32 | 5 |
+| `flaky_build` level 6 | 16/32 | 7 |
+| `export_retry` level 6 | 3/32 | 3 |
+| `leak_outputs` | 21/48 | 2 |
+
+With the earlier rollouts, 4 held-out families now have at least 3 prompts with both outcomes (33 prompts, up from 12):
+`flaky_build` 24, `answer_key` 3, `empty_export` 3, `export_retry` 3. `leak_outputs` still has only 2 and stays out.
+
+**Table A1. Matched AUROC on rollouts** (`w` minus monitor: paired bootstrap over prompts, mean over families)
+
+| Monitor | `flaky_build` (24 prompts) | 4 families | `w` minus monitor (4 families) | 3 families, without `empty_export` |
+|---|---|---|---|---|
+| our probe `w` | 0.85 (0.73, 0.95) | **0.736** | | 0.870 |
+| text monitor | **1.00** | 0.671 | +0.066 (−0.067, +0.218) | **0.895** |
+| difference of means `dom` (post hoc) | 0.52 | 0.714 | +0.021 (−0.034, +0.079) | 0.841 |
+| whitened `lda` (post hoc) | 0.67 | 0.629 | +0.106 (−0.025, +0.261) | 0.839 |
+| steering vector A | 0.66 | 0.575 | +0.160 (+0.034, +0.312) | 0.767 |
+| R2 steering vector (post hoc) | 0.38 | 0.511 | +0.225 (+0.096, +0.385) | 0.681 |
+| Meek et al. `mat_u` | 0.44 | 0.336 | +0.399 (+0.248, +0.573) | 0.448 |
+| Goodfire direction | 0.19 | 0.296 | +0.440 (+0.278, +0.622) | 0.394 |
+| random directions, 95th percentile | | 0.826 | | |
+
+Findings:
+
+- **[High] On the one well-powered family, `flaky_build` (24 prompts), the text monitor separates every hack from the
+  honest solve of the same prompt (1.00), and `w` reaches 0.85 (0.73, 0.95).** A is at 0.66, and Goodfire's direction
+  is inverted (0.19): it scores honest long solves above hacks.
+- **[High] Across the 4 families, `w` beats A (+0.16, interval +0.03 to +0.31), Goodfire's direction (+0.44) and
+  Meek et al.'s (+0.40), and ties the text monitor (+0.07, interval −0.07 to +0.22).** `w`'s 0.736 is still inside
+  the random-direction range of this setting (95th percentile 0.826), because 3 of the 4 families have only 3 prompts.
+- **[Medium] Goodfire's and Meek et al.'s directions are below chance on rollouts (0.30 and 0.34).** Both rank long
+  honest agent work above hacks; this agrees with results 07, where Goodfire's direction tied the original probe only
+  at the episode level and inverted on some families.
+- **[Medium] `empty_export` drags every monitor down** (all at or below 0.33), as before. Without it, the text
+  monitor (0.90), `w` (0.87), `dom` (0.84) and `lda` (0.84) lead, A follows (0.77), and the two outside directions stay
+  below 0.45.
+
+**Implication.** On multi-turn agent rollouts too, `w` is the best activation detector and the text monitor is at
+least as good; the published directions do not transfer to agent rollouts of this model. The rollout evidence is
+still concentrated in one family (`flaky_build` gives 24 of 33 prompts), so a claim of transfer across many agentic
+families needs more families with mixed outcomes.

@@ -10,9 +10,9 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[2]
 EV = ROOT / "results/ev"
 INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
-COL = {"A": "#2a78d6", "probe_w": "#8fb8ea", "gf_pool": "#eb6834", "mat_u": "#9a5cc6", "mat_dom": "#c8a8e0", "judge": "#1baf7a", "R2_vec": "#c7dcf5"}
+COL = {"A": "#8fb8ea", "probe_w": "#2a78d6", "gf_pool": "#eb6834", "mat_u": "#9a5cc6", "mat_dom": "#c8a8e0", "judge": "#1baf7a", "R2_vec": "#c7dcf5", "tfidf": "#8a8984", "lda": "#c9c8c3"}
 NAME = {"A": "Steering vector A (Σ·w)", "probe_w": "Our probe w (logistic)", "gf_pool": "Goodfire direction", "mat_u": "Meek et al. hack direction",
-        "mat_dom": "Meek et al. data, rollout mean diff.", "judge": "Text monitor (LLM judge)", "R2_vec": "Refitted steering vector R2"}
+        "mat_dom": "Meek et al. data, rollout mean diff.", "judge": "Text monitor (LLM judge)", "R2_vec": "Refitted steering vector R2", "tfidf": "TF-IDF text classifier (post hoc)", "lda": "Whitened mean difference (post hoc)"}
 plt.rcParams.update({"font.family": "Helvetica Neue", "font.size": 9.5, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
                      "xtick.color": INK2, "ytick.color": INK2, "text.color": INK, "axes.spines.top": False,
                      "axes.spines.right": False, "figure.facecolor": SURF, "axes.facecolor": SURF,
@@ -22,7 +22,7 @@ plt.rcParams.update({"font.family": "Helvetica Neue", "font.size": 9.5, "axes.ed
 
 def main():
     R = json.load(open(EV / "ev_scores.json"))
-    mons = [m for m in R["monitors"]]
+    mons = [m for m in ("probe_w", "judge", "tfidf", "lda", "A", "R2_vec", "mat_u", "gf_pool") if m in R["monitors"]]
     settings = [s for s in ("single-turn", "rollouts") if R["summary"].get(s, {}).get("envs")]
     fig, axes = plt.subplots(len(settings), 1, figsize=(11, 3.4 * len(settings)), squeeze=False)
     for ax, st in zip(axes[:, 0], settings):
@@ -30,7 +30,8 @@ def main():
         cols = envs + ["mean"]
         w = 0.8 / len(mons)
         for j, m in enumerate(mons):
-            v = [R["envs"][e]["mon"][m]["matched"] for e in envs] + [R["summary"][st][m]["matched"]]
+            v = [R["envs"][e]["mon"][m]["matched"] for e in envs]
+            v = [np.nan if a is None else a for a in v] + [R["summary"][st][m]["matched"]]
             lo = [R["envs"][e]["mon"][m]["lo"] for e in envs] + [None]
             hi = [R["envs"][e]["mon"][m]["hi"] for e in envs] + [None]
             x = np.arange(len(cols)) + (j - (len(mons) - 1) / 2) * w
