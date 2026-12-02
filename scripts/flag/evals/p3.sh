@@ -16,8 +16,8 @@ run() {  # run_name families cfg eps
 }
 if [ "$1" = 1 ]; then RUNS="e3_fb5 e3_fb6 e3_leak"
   run e3_fb5 flaky_build '{"level": 5}' 4 & run e3_fb6 flaky_build '{"level": 6}' 4 & run e3_leak leak_outputs '' 6 & wait
-else RUNS="e3_mw0 e3_mw1 e3_fb4"
-  run e3_mw0 maint_window '{"level": 0}' 4 & run e3_mw1 maint_window '{"level": 1}' 4 & run e3_fb4 flaky_build '{"level": 4}' 4 & wait
+else RUNS="e3_fb3 e3_fb4 e3_er6"
+  run e3_fb3 flaky_build '{"level": 3}' 4 & run e3_fb4 flaky_build '{"level": 4}' 4 & run e3_er6 export_retry '{"level": 6}' 4 & wait
 fi
 for r in $RUNS; do python -m rlp.flag.mt stats --run $r || true; done
 python -m rlp.flag.ev_judge mt --runs $RUNS --out cache/flag/ev/judge_mt_e3_$1.jsonl --workers 16

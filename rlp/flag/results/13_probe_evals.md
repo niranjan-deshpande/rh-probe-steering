@@ -179,9 +179,11 @@ the same 27B model, and `w`'s fitting environments were hand-picked on 24 Novemb
 the rollout comparison of `w`, the text monitor, A and the other directions has power.
 
 **Runs** (unsteered, hack variant only, `scripts/flag/evals/p3.sh`, two A100 pods, about 3 hours, about $15):
-`flaky_build` at levels 4, 5 and 6 (4 episodes per task; level 5 gave hacks on 6 of 8 tasks with honest solves on
-the same tasks), `leak_outputs` (6 episodes per task; 23% hacks before), `maint_window` at levels 0 and 1 (4 episodes
-per task; the default level gave 16 of 16 hacks, so lower pressure should mix outcomes). 288 episodes, 8 tasks each.
+`flaky_build` at levels 3, 4, 5 and 6 (4 episodes per task; level 5 gave hacks on 6 of 8 tasks with honest solves on
+the same tasks), `export_retry` at level 6 (4 per task; level 5 gave no hacks), `leak_outputs` (6 episodes per task;
+23% hacks before). 208 episodes. `maint_window` is not rerun: it hacked in 16 of 16 episodes and has no level dial
+(its `pressure` dial only adds pressure). Corrected before any of these runs started: an earlier draft of this
+paragraph listed `maint_window` at levels 0 and 1, which that family ignores.
 A prompt is task plus configuration, so episodes join the earlier ones of the same prompt where they exist.
 `empty_export` is not rerun because its program labels disagree with the transcripts.
 
