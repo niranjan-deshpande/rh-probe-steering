@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from . import ev_score as E
 
 INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
-OURS, OTHER = "#2a78d6", "#a3a29e"
+OURS, STEER, OTHER = "#2a78d6", "#a9c8ef", "#a3a29e"
 
 
 def main():
@@ -38,7 +38,8 @@ def main():
 
     mons = [("judge", "Text monitor\n(LLM reads the transcript)", OTHER),
             ("probe_w", "Our probe w\n(logistic regression)", OURS),
-            ("A", "Our steering vector A\n(Σ · w)", OURS),
+            ("A", "Our steering vector A\n(Σ · w)", STEER),
+            ("R2_vec", "Refitted steering\nvector R2 (Σ · w_R2)", STEER),
             ("mat_u", "Meek et al.\nhack direction", OTHER),
             ("gf_pool", "Goodfire\ndirection", OTHER)]
     vals = {m: mean_ci(per(m)) for m, _, _ in mons}
@@ -50,7 +51,7 @@ def main():
 
     plt.rcParams.update({"font.family": "Helvetica Neue", "font.size": 11, "text.color": INK, "axes.labelcolor": INK2,
                          "xtick.color": INK2, "ytick.color": INK, "figure.facecolor": SURF, "axes.facecolor": SURF})
-    fig, ax = plt.subplots(figsize=(8.2, 4.4))
+    fig, ax = plt.subplots(figsize=(8.2, 5.0))
     yy = np.arange(len(mons))[::-1]
     ax.axvspan(min(rnd), np.percentile(rnd, 95), color=GRID, zorder=0)
     ax.text((min(rnd) + np.percentile(rnd, 95)) / 2, len(mons) - 0.35, "where 95% of random\ndirections land", ha="center",
@@ -68,7 +69,7 @@ def main():
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
     ax.spines["bottom"].set_color(GRID); ax.tick_params(length=0)
-    fig.suptitle("Our probe w detects reward hacking on new environments; the steering vector A does not",
+    fig.suptitle("Our probe w detects reward hacking on new environments; the steering vectors do not",
                  x=0.02, ha="left", fontsize=12.5, fontweight="bold")
     fig.text(0.02, 0.905, "Qwen3.8-27B, 7 held-out single-turn environments, 1,408 completions. Lines: 95% interval over prompts.",
              fontsize=9.5, color=INK2)

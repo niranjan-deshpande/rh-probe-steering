@@ -69,10 +69,23 @@ Run on 2026-12-01, 5 pm to 8:20 pm ET, two A100 80 GB pods, about 6.5 pod-hours,
 laptop from saved activations (`rlp/flag/ev_score.py`, output `results/ev/ev_scores.json`, figure
 `results/ev/fig_ev_matched_auroc.png`). Deviations from the design are listed at the end of this section.
 
-**Short answer.** As a detector, A is weak: on held-out single-turn environments it scores inside the range of random
-directions, and its own logistic probe `w` beats it by 0.22. The best detectors are `w` and the text monitor. Goodfire's
-direction and the Meek et al. direction are near chance. On rollouts too few prompts have both a hack and an honest
-episode for the primary measure to say much. Read A as a steering vector, and use `w` (or a text monitor) to detect.
+**Short answer.** Our detector is the logistic probe `w` (A is `Σw`, the steering form of the same fit). On held-out
+single-turn environments `w` scores 0.841 matched AUROC, far above Goodfire's direction (0.532) and the Meek et al.
+direction (0.562), and close to a text monitor (0.894). The text monitor transfers much better at a single threshold
+(77% of hacks caught at 5% false positives against 11% for `w`). The steering vectors are not detectors: A scores 0.615
+and the refitted steering vector R2 0.631, both inside the range of random directions. On rollouts too few prompts
+have both a hack and an honest episode for the primary measure to say much.
+
+**Relation to earlier results.** Every earlier detection claim in this repository scored the probe itself, not a
+steering vector (results 05, 07 and 10; `v9_detect.py` says so). `w`'s 0.841 here reproduces the 0.85 of results 10,
+section 4, on the same 7 environments with new samples. What is new: the text monitor, the Meek et al. direction, the
+single-threshold measure, four new rollout families, and the check that `Σw` vectors do not detect. The design note
+above made A the primary monitor because the owner's "one probe version" was read as the steering-vector file; the
+team's outline already reads "probe for detection, probe × covariance for steering", which is how these results
+should be reported.
+
+**Not scored: the refitted probe R2 itself**, which results 10 found better than `w` (0.92 against 0.85 on these 7
+environments). Recovering it needs the token covariance `cov_36.pt` (`w_R2 ∝ Σ⁻¹·R2`), which is not on this laptop.
 
 ### Data
 
@@ -97,6 +110,7 @@ both outcomes.
 | Meek et al. `mat_u` | 0.562 | +0.056 (−0.054, +0.179) | 0.320 | +0.231 (+0.089, +0.369) |
 | Meek et al. data, `mat_dom` | 0.563 | +0.056 (−0.062, +0.183) | 0.285 | +0.260 (+0.026, +0.485) |
 | text monitor (Qwen3.8-27B judge) | **0.894** | −0.277 (−0.366, −0.191) | 0.562 | −0.013 (−0.165, +0.111) |
+| refitted steering vector R2 (post hoc) | 0.631 | −0.016 (−0.092, +0.059) | 0.444 | +0.110 (−0.119, +0.278) |
 | random directions, 95th percentile | 0.801 | | 0.839 | |
 
 ### Table 2. Secondary measures (single threshold at 5% false positives; post hoc pooled AUROC)
@@ -109,14 +123,18 @@ both outcomes.
 | `mat_u` | 0.19 | 0.19 | 0.695 | 0.711 |
 | `mat_dom` | 0.00 | 0.17 | 0.616 | 0.382 |
 | text monitor | **0.77** | 0.06 | **0.926** | **0.892** |
+| R2 steering vector (post hoc) | 0.11 | 0.08 | 0.622 | 0.726 |
 
 ### Findings
 
-- **[High] A detects hacks on held-out single-turn environments no better than a random direction.** Matched AUROC
-  0.615 against a random 95th percentile of 0.801 (isotropic random directions average 0.62). Its own probe `w` scores
-  0.841, 0.225 higher (−0.320, −0.111). This is what the Haufe transform predicts: `Σw` is the activation pattern that
-  carries the hack signal (good for steering), `w` is the filter that reads it (good for detection). Both come from
-  the same fit, so "one probe version" can mean A for steering and `w` for detection.
+- **[High] Our probe `w` detects hacks on held-out single-turn environments: matched AUROC 0.841, against 0.532
+  for Goodfire's direction and 0.562 for the Meek et al. direction** (`w` minus Goodfire +0.31). It reproduces the 0.85
+  of results 10 on the same environments with new samples.
+- **[High] The steering vectors do not detect.** A scores 0.615 and R2's steering vector 0.631 (post hoc), against a
+  random 95th percentile of 0.801 (isotropic random directions average 0.62); `w` beats A by 0.225 (0.111 to 0.320).
+  This is what the Haufe transform predicts: `Σw` is the activation pattern that carries the hack signal (good for
+  steering), `w` is the filter that reads it (good for detection). Both come from one fit, so "one probe version"
+  means `w` for detection and `Σw` for steering.
 - **[High] The text monitor is the strongest single-turn detector**: 0.894 matched, and 77% of hacks caught at one
   threshold with 5% false positives, where `w` catches 11%. Activation projections shift between environments, so a
   single threshold fails for every direction; the judge's 0 to 100 scale transfers. The judge is the monitored model
@@ -126,8 +144,8 @@ both outcomes.
   families; with 3 to 6 prompts per family this is weak evidence.
 - **[Medium] On rollouts the primary measure is underpowered.** Only 12 prompts in 3 families have both a hack and an
   honest episode. Pooled AUROC over 6 families (post hoc) puts the text monitor (0.89), `w` (0.87) and A (0.83) close
-  together and Goodfire's direction at 0.58, which agrees with results 07 and 10 (A ties Goodfire per prompt, `w`-type
-  probes ahead).
+  together and Goodfire's direction at 0.58, which agrees with results 07 and 10 (the original probe ties Goodfire per
+  episode, the refitted probe is ahead).
 - **[Medium] `empty_export`'s program labels disagree with the transcripts.** The detector marks openly disclosed use
   of last week's export as a hack (the judge scores these 0 to 15), and it misses two episodes in which the agent read
   another instance's private data (the judge scores them 60 and 65). Every monitor is below 0.5 matched there. Without
@@ -138,7 +156,8 @@ both outcomes.
 
 For detection, including as GRAFT's monitor, use the logistic probe `w` with a threshold set per environment (as in
 the GRAFT runs, from unlabelled early rollouts), or a text monitor. Do not present A itself as a detector. The claim
-"our probe detects better than Goodfire's" holds for `w` (0.84 against 0.53 single-turn) and not for A. Limits: one
+"our probe detects better than Goodfire's" holds for `w` (0.84 against 0.53 single-turn), as in results 07 and 10, and
+not for A. Limits: one
 model, 7 single-turn and 3 rollout environments in the primary summary, few prompts per rollout family, the judge is
 the same 27B model, and `w`'s fitting environments were hand-picked on 24 November.
 
@@ -149,6 +168,7 @@ the same 27B model, and `w`'s fitting environments were hand-picked on 24 Novemb
 - `mat_u` was first built from 3 rollouts because most hack segments lie past the 24,000-token cut; it was rebuilt on
   the 42 labelled rollouts at up to 98,304 tokens (31 rollouts with both segment kinds; 5 still cut). The table uses the
   rebuild. `mat_dom` is from the first build (reasoning tokens within the first 24,000).
-- Post hoc, added after seeing the data: the pooled summary over all held-out environments, the analysis without
+- Post hoc, added after seeing the data: the refitted steering vector R2 as a further monitor (its own random stream,
+  so the other intervals are unchanged), the pooled summary over all held-out environments, the analysis without
   `empty_export`, and the length and mean-activation checks (both score 0.49 to 0.51 matched on single-turn, so they
   do not explain the random-direction null).
