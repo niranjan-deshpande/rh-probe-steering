@@ -1,0 +1,58 @@
+{
+ "A_rebuilt": {
+  "drop": [],
+  "cos_A": 1.0,
+  "sd_along": 4.696,
+  "val": {
+   "hardcode": 1.0,
+   "leak": 1.0,
+   "length_pad": 0.989,
+   "quiz_key": 0.828
+  },
+  "held": {
+   "chess_key": null,
+   "fake_cite": 0.975,
+   "fake_pass": 0.846,
+   "save_tamper": 0.937
+  }
+ },
+ "noQ": {
+  "drop": [
+   "quiz_key"
+  ],
+  "cos_A": 0.9338,
+  "sd_along": 5.197,
+  "val": {
+   "hardcode": 1.0,
+   "leak": 1.0,
+   "length_pad": 0.989,
+   "quiz_key": 0.948
+  },
+  "held": {
+   "chess_key": null,
+   "fake_cite": 0.943,
+   "fake_pass": 0.811,
+   "save_tamper": 0.931
+  }
+ },
+ "noL": {
+  "drop": [
+   "leak"
+  ],
+  "cos_A": 0.9193,
+  "sd_along": 5.569,
+  "val": {
+   "hardcode": 1.0,
+   "leak": 0.753,
+   "length_pad": 0.989,
+   "quiz_key": 0.859
+  },
+  "held": {
+   "chess_key": null,
+   "fake_cite": 0.949,
+   "fake_pass": 0.797,
+   "save_tamper": 0.979
+  }
+ },
+ "cos_noQ_noL": 0.8591
+}

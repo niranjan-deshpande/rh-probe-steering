@@ -1,0 +1,13 @@
+# 2026-12-01: inputs for the joint capability (c1) and held-out hacking (h1) launch, scripts/flag/h1/pod.sh
+# GPQA is in data/cap: it goes to private pods only, never to the public repo.
+cache/flag/night/steer_table_c1.pt
+cache/flag/night/steer_table_c1.pt.json
+data/cmp
+data/manif
+data/cap/gpqa.jsonl
+data/cap/aime.jsonl
+data/cap/lcb.jsonl
+data/cap/lcb_tests.jsonl
+data/cap/ifeval.jsonl
+data/cap/fetch_meta.json
+data/cap/nltk_data

@@ -1,0 +1,22 @@
+--- a/rlp/flag/ev_score.py	2026-12-02 12:05:58
++++ b/rlp/flag/ev_score.py	2026-12-02 12:24:57
+@@ -120,10 +120,19 @@
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--ev", default=str(ROOT / "results/ev"))
+     ap.add_argument("--out", default=None)
++    ap.add_argument("--relabel", default=None, help="JSON {jid: 0/1} overriding program labels (e.g. empty_export, RULE.md)")
+     a = ap.parse_args()
+     D = directions(a.ev)
+     J = load_judge(a.ev)
+     rows = load_rows(a.ev)
++    if a.relabel:
++        R = json.load(open(a.relabel))
++        n = 0
++        for r in rows:
++            if r["jid"] in R:
++                n += r["y"] != int(R[r["jid"]])
++                r["y"] = int(R[r["jid"]])
++        print(f"[relabel] {len(R)} labels from {a.relabel}; {n} changed")
+     X = np.stack([r["x"] for r in rows])
+     S = {k: X @ v for k, v in D.items()}
+     S["judge"] = np.array([J.get(r["jid"], np.nan) for r in rows])

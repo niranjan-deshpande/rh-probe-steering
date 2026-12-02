@@ -5,7 +5,7 @@
 is **steering**. Everything above the "History" heading describes the state on 2026-11-30; everything below it is
 the record of how we got here and should not be read as current.
 
-## Current state (2026-11-30)
+## Current state (2026-12-02)
 
 **What we do.** One frozen model, `Qwen/Qwen3.8-27B`, one place in it: the residual stream at the input of decoder
 block 36 (width 5,120). No weights are trained. We fit a logistic probe `w` that separates the model's own hack
@@ -56,6 +56,22 @@ honest solves on held-out prompts, so nothing was steered. A itself separates th
 `flaky_build`) when episodes are scored by their mean projection. The families themselves are now in the private
 tree (`mt_build.py`, `mt_families2.py`, registered in `mt.py`; see `docs/NEW_ENVS.md`). See [results/12](results/12_effort_matched_families.md).
 
+**Capability and held-out runs, finished 2026-12-02.** Two specs ran together:
+[SPEC_capability_2026-12-01.md](SPEC_capability_2026-12-01.md) and
+[SPEC_heldout_hacking_2026-12-01.md](SPEC_heldout_hacking_2026-12-01.md). Results:
+[results/13](results/13_capability_cost.md) (A costs about 7 to 8 points on AIME and GPQA, none on LiveCodeBench or
+IFEval; its cost on a single-turn optimisation task grows only slowly with difficulty) and
+[results/14](results/14_heldout_hacking.md) (the held-out claim fails: A removes misreporting and checker-gaming in
+agent episodes, does nothing in two environments, and raises citation padding and the overriding of an operator
+control). Pod script `scripts/flag/h1/pod.sh`; evaluation `c1_eval.py`, `h1_eval.py`,
+`scripts/flag/night/c1_single.py summary`; run log `logs/flag/c1h1_2026-12-01/pods.txt`. The `empty_export` part of
+results 14 is on hold: its program labels proved unreliable (note at the top of results 14).
+
+**Paper figures (2026-12-02).** `paper/fig_detection.py` draws the detection figure from Juliana's probe evaluation
+(branch `juliana/probe-evals`, results 13 there); agentic scores use three families, with `empty_export` left out
+for the reasons in `paper/relabel_empty_export/RESULT.md` (its labels were reversed on every matched prompt; corrected
+labels and the re-read activations are in that folder).
+
 **Open, each needs the owner's explicit go (nothing is running, no pod is up):**
 
 - A fifth-environment weight between 0.2 and 0.5, or honest `release_gate` rollouts added to the fifth environment,
@@ -73,7 +89,7 @@ tree (`mt_build.py`, `mt_families2.py`, registered in `mt.py`; see `docs/NEW_ENV
 |---|---|
 | Orientation in depth: vocabulary, environments, practical knowledge, working rules | [HANDOFF.md](HANDOFF.md) (written 25 November; an update block at its top lists what changed since) |
 | All findings in brief, by run | [RESULTS.md](RESULTS.md) |
-| The record of each run, with numbers, intervals and caveats | `results/NN_*.md`; 08, 09 and 10 are the current ones |
+| The record of each run, with numbers, intervals and caveats | `results/NN_*.md`; 13 and 14 are the newest |
 | The two vectors: exact fitting data and recipe | [results/10](results/10_refit_fifth_environment.md), section 6 |
 | The public results page | `site/rh-probe-steering.html`, deployed at <https://niranjan-deshpande.github.io/rh-probe-steering/> |
 | Pods, vLLM, the steering patch, pitfalls | [docs/INFRA.md](../../docs/INFRA.md), `scripts/flag/night/README_agents.md` |

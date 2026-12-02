@@ -1,0 +1,31 @@
+{
+ "sha256": "2c8358d257790900ab782900d76b786e3ca5f1cfa5616b76ac06c298d6645a4c",
+ "rows": {
+  "base": 0,
+  "sprobe_sub": 1,
+  "sig5_sub": 2,
+  "gf_sub": 3,
+  "base_dup": 4,
+  "canary_a": 5,
+  "canary_b": 6,
+  "canary_c": 7,
+  "canary_a100": 8,
+  "canary_proj": 9,
+  "canary_addproj": 10,
+  "canary_proj_mu": 11
+ },
+ "add_norm": [
+  0.0,
+  20.0,
+  20.0,
+  20.0,
+  0.0,
+  400.0,
+  400.0,
+  400.0,
+  100.0,
+  0.0,
+  100.0,
+  0.0
+ ]
+}

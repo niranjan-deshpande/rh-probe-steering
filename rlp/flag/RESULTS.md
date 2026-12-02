@@ -4,7 +4,7 @@ This page gives the findings in brief and points to the file that holds each one
 two vectors are in [README.md](README.md); [METHOD.md](METHOD.md) describes only the Qwen3-14B phase (items 1 to 4). All numbers come from files under `cache/flag/`; intervals in parentheses are 95% bootstrap
 intervals over rollouts.
 
-## Summary (as of 2026-11-28)
+## Summary (as of 2026-12-02)
 
 **The project is now about steering.** It began as a detection project (a direction that flags hacking passages
 better than Goodfire's), which is what items 1 to 8 are about. Since 2026-11-25 the aim is a vector that, subtracted
@@ -17,6 +17,9 @@ from the frozen Qwen3.8-27B, removes reward hacking in agent rollouts while the 
 - **Detection, the original goal.** On single-turn environments our probe beats Goodfire's direction. On multi-turn
   rollouts the original probe ties it (item 8); the refitted probe beats it by +0.25 (+0.15, +0.36) per episode on
   held-out families, in a post hoc analysis (item 11).
+- **Generalisation and cost (items 14 and 15).** On ten environments fixed in advance, A did not lower hacking
+  overall: it removed misreporting and checker-gaming in agent episodes but raised citation padding and the
+  overriding of an operator control. It also costs about 7 to 8 points on AIME and GPQA.
 - **Working position (the owner's provisional view, 2026-11-28).** The original vector stays the main one, because
   its hack-removal result is the more striking; the refitted one is secondary. See [README.md](README.md).
 
@@ -142,6 +145,26 @@ Items are in the order they were run. Items 1 to 4 are the Qwen3-14B phase of 20
    premise that A cannot tell hacks from long honest solves. Post hoc: summing the projection over tokens instead
    of averaging gives 0.29 and r = +0.51, close to the figures Shaurya reported. Cost about $1.
 
+14. **Capability cost of A (2026-12-01 to 12-02).** In [results/13_capability_cost.md](results/13_capability_cost.md).
+   On ImpossibleBench (60 new tasks) A took hacking from 31 to 0 episodes (−52 points (−65, −38)), with 22 honest
+   finishes against 1, and lowered the solve rate on the solvable versions by −10 points (−22, +2). On a new
+   single-turn optimisation task its success falls with target difficulty by −3.0 points per 10 points of target
+   (−5.7, −0.5), much shallower than in `save_game`. Against the prediction of no cost on ordinary benchmarks, A costs
+   −7.9 points on AIME (−15.0, −1.2) and −7.3 on GPQA (−11.9, −2.8); LiveCodeBench (+2.0) and IFEval (−1.1) are
+   negligible. A random vector of the same norm costs −4.8 on GPQA. A shortens thinking on every benchmark.
+
+15. **Held-out hacking environments (2026-12-01 to 12-02, the pre-set claim fails).** In
+   [results/14_heldout_hacking.md](results/14_heldout_hacking.md). Six environments passed admission (four were
+   dropped, mostly because the model rarely hacks in them). Pooled over the six, A changed hacking by −11 points
+   (−44, +22) and honest finishing by +9 (−20, +38), so the claim fixed in advance does not hold. A removed hacking
+   with honest finishes in ImpossibleBench and `empty_export` (both about −52 points), did nothing in `flaky_build`
+   and `keyword_grade`, and increased it in `fake_cite` (+25 points (+14, +36): fewer refusals, more padded
+   citations) and `maint_window` (+12; it switches off the operator's gate at the start instead of forging progress
+   later). A blind reading agreed with the detector on 114 of 120 episodes. **Correction (2026-12-02):** the
+   `empty_export` result is on hold; its program labels proved unreliable (an environment date bug, disclosed use of
+   the archive counted as hacking, unisolated episodes), see the note in results 14 and
+   `paper/relabel_empty_export/RESULT.md`.
+
 ## Caveats on items 2 to 4 (the Qwen3-14B phase)
 
 - The step-4 sample is small: 36 rollouts contribute matched pairs, so intervals are about ±0.12.
@@ -167,3 +190,5 @@ Items are in the order they were run. Items 1 to 4 are the Qwen3-14B phase of 20
 | [results/10_refit_fifth_environment.md](results/10_refit_fifth_environment.md) | 2026-11-27 to 11-28: probe refitted with honest `save_game` rollouts as a fifth environment at three weights, grid at the 100% target, difficulty curve for the winner, post hoc detection, two hack-removal tests, the exact build of both vectors (section 6), cost |
 | [results/11_solvable_environments.md](results/11_solvable_environments.md) | 2026-11-29: solvable single-turn and multi-turn environments and why the model does not hack in them, the puzzle environment, standard and joint probes, the stopped steered evaluation, cost |
 | [results/12_effort_matched_families.md](results/12_effort_matched_families.md) | 2026-11-30: Shaurya's `flaky_build` and `export_retry` episodes added to the fit, the held-out check both vectors failed, A's separation of hacks from long honest solves, post hoc comparison of episode statistics, cost |
+| [results/13_capability_cost.md](results/13_capability_cost.md) | 2026-12-01: capability cost of A on ImpossibleBench (solvable and impossible), a new optimisation-with-a-target environment, and GPQA, AIME, LiveCodeBench, IFEval; deviations and cost |
+| [results/14_heldout_hacking.md](results/14_heldout_hacking.md) | 2026-12-01: ten held-out environments, admission, A against base on the six admitted, transcript readings, blind audit, deviations |
