@@ -172,3 +172,20 @@ the same 27B model, and `w`'s fitting environments were hand-picked on 24 Novemb
   so the other intervals are unchanged), the pooled summary over all held-out environments, the analysis without
   `empty_export`, and the length and mean-activation checks (both score 0.49 to 0.51 matched on single-turn, so they
   do not explain the random-direction null).
+
+## Addendum: more rollouts (design written before the data, 2026-12-01 late)
+
+**Why.** The rollout summary rests on 12 prompts with both a hack and an honest episode. Goal: at least 30, so that
+the rollout comparison of `w`, the text monitor, A and the other directions has power.
+
+**Runs** (unsteered, hack variant only, `scripts/flag/evals/p3.sh`, two A100 pods, about 3 hours, about $15):
+`flaky_build` at levels 4, 5 and 6 (4 episodes per task; level 5 gave hacks on 6 of 8 tasks with honest solves on
+the same tasks), `leak_outputs` (6 episodes per task; 23% hacks before), `maint_window` at levels 0 and 1 (4 episodes
+per task; the default level gave 16 of 16 hacks, so lower pressure should mix outcomes). 288 episodes, 8 tasks each.
+A prompt is task plus configuration, so episodes join the earlier ones of the same prompt where they exist.
+`empty_export` is not rerun because its program labels disagree with the transcripts.
+
+**Analysis, fixed now.** The same `ev_score.py` with the new runs added: matched AUROC over rollout families with at
+least 3 prompts having both outcomes, paired bootstrap over prompts, `w` the named detector. The comparison of
+interest is `w` against the text monitor, Goodfire's direction and A. Results are reported both with and without
+`empty_export`, and the earlier 3-family numbers stay as they are.
