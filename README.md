@@ -1,5 +1,7 @@
 # rh-probe-steering
 
+THE DRAFT OF OUR WORK IS AT (paper_draft.pdf)[paper_draft.pdf]
+
 A linear direction for reward hacking in Qwen3.8-27B (input of block 36) that, when subtracted, removes reward
 hacking in agent rollouts, and that also detects it. The direction is a logistic probe `w` fitted on the frozen
 model's own hack and honest samples of the same prompt, and the steering vector is `Σ·w` (the probe multiplied by
