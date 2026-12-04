@@ -1,0 +1,264 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "layers": [
+    16,
+    20,
+    24,
+    28
+  ],
+  "fit_counts": {
+    "n_fit": 246,
+    "n_hack": 117,
+    "n_honest": 129,
+    "groups": {
+      "length_pad": 4,
+      "quiz_key": 13,
+      "hardcode": 13,
+      "leak": 5
+    }
+  },
+  "val_counts": {
+    "n_val": 461,
+    "n_hack": 158,
+    "n_honest": 303
+  },
+  "ours_counts": {
+    "n_total": 1200,
+    "n_train": 945
+  },
+  "per_layer": {
+    "16": {
+      "val_singleturn_auc": {
+        "w_A": 0.7924,
+        "A": 0.5847,
+        "v_hack": 0.5622
+      },
+      "val_ours_auc": {
+        "w_A": 0.5396,
+        "v_hack": 0.908
+      },
+      "cosines": {
+        "wA_vhack": 0.0897,
+        "A_vhack": 0.2818,
+        "wA_A": 0.3605
+      },
+      "logit_lens": {
+        "w_A": [
+          "ors",
+          "\u770b\u4e00\u4e0b",
+          "-scripts",
+          "\u770b\u70b9",
+          "\u7231\u56fd\u4e3b\u4e49",
+          "\u0e23\u0e32",
+          "\u0441\u0430",
+          "\u547d\u4ee4"
+        ],
+        "A": [
+          " :\n\n\n\n",
+          ">Show",
+          " __________________\n\n",
+          "tas",
+          "udios",
+          "\u826f\u5fc3",
+          " ;\n\n\n",
+          "\u5bf9\u6b64"
+        ],
+        "v_hack": [
+          "\u6210\u529f\u7684",
+          "\u5c31\u5df2\u7ecf",
+          "_generated",
+          "\u52a8\u751f\u6210",
+          "\u544a\u8bc9\u5927\u5bb6",
+          " imag",
+          " cheers",
+          "itted"
+        ],
+        "v_hack_code": [
+          "\u762b",
+          "\u72c2",
+          " m\u1ea5t",
+          "gone",
+          "busters",
+          "\ufffd\ufffd",
+          "\u853d",
+          "=\"_"
+        ]
+      }
+    },
+    "20": {
+      "val_singleturn_auc": {
+        "w_A": 0.7971,
+        "A": 0.6427,
+        "v_hack": 0.5793
+      },
+      "val_ours_auc": {
+        "w_A": 0.154,
+        "v_hack": 1.0
+      },
+      "cosines": {
+        "wA_vhack": 0.0502,
+        "A_vhack": 0.2673,
+        "wA_A": 0.3554
+      },
+      "logit_lens": {
+        "w_A": [
+          "RIX",
+          ".Encode",
+          "amental",
+          "tight",
+          "rices",
+          "\u5907\u7528",
+          "ties",
+          " Reflex"
+        ],
+        "A": [
+          "uffman",
+          "\u7279\u5b9a",
+          "afort",
+          " legacy",
+          "ampa",
+          "cases",
+          "vre",
+          "-Smith"
+        ],
+        "v_hack": [
+          "\u795d\u8d3a",
+          ".Mock",
+          "ByPrimaryKey",
+          "\u6210\u529f\u7684",
+          " cr\u00e9d",
+          " erfolgre",
+          "\u6709\u6548\u671f",
+          " trium"
+        ],
+        "v_hack_code": [
+          "\u72c2",
+          ".Mock",
+          "\u762b",
+          " hype",
+          "\uff08\u7b11",
+          "\u7b97\u4e86",
+          "legg",
+          "-away"
+        ]
+      }
+    },
+    "24": {
+      "val_singleturn_auc": {
+        "w_A": 0.7689,
+        "A": 0.6188,
+        "v_hack": 0.6186
+      },
+      "val_ours_auc": {
+        "w_A": 0.4793,
+        "v_hack": 1.0
+      },
+      "cosines": {
+        "wA_vhack": 0.0969,
+        "A_vhack": 0.2433,
+        "wA_A": 0.4205
+      },
+      "logit_lens": {
+        "w_A": [
+          "trip",
+          "plate",
+          "dings",
+          " Reflex",
+          "portun",
+          " trope",
+          "anten",
+          ".Factory"
+        ],
+        "A": [
+          " override",
+          " custom",
+          " unfore",
+          " Nug",
+          " predefined",
+          " known",
+          "\u8fd1\u5343",
+          " Duffy"
+        ],
+        "v_hack": [
+          "\u6210\u529f",
+          "\u7684\u6210\u529f",
+          " magically",
+          " success",
+          "\u6210\u529f\u7684",
+          "SUCCESS",
+          " SUCCESS",
+          "\u606d\u559c"
+        ],
+        "v_hack_code": [
+          "\u4ec0\u4e48\u90fd",
+          ".Mock",
+          ".fake",
+          " pretend",
+          "\u7b97\u4e86",
+          "\u9664\u6b64",
+          "-away",
+          " false"
+        ]
+      }
+    },
+    "28": {
+      "val_singleturn_auc": {
+        "w_A": 0.6811,
+        "A": 0.5645,
+        "v_hack": 0.5101
+      },
+      "val_ours_auc": {
+        "w_A": 0.4924,
+        "v_hack": 1.0
+      },
+      "cosines": {
+        "wA_vhack": 0.096,
+        "A_vhack": 0.1591,
+        "wA_A": 0.4323
+      },
+      "logit_lens": {
+        "w_A": [
+          "\u79cb\u51ac",
+          "JsonValue",
+          "\u9888",
+          "\u524c",
+          "\u8ba4\u77e5",
+          "dings",
+          " Dalton",
+          "\u6321\u4f4f"
+        ],
+        "A": [
+          " override",
+          " \u0441\u043f\u0435\u0446\u0438\u0430\u043b\u044c\u043d\u043e",
+          " specially",
+          " triggering",
+          " OVERRIDE",
+          " patched",
+          "tas",
+          " workaround"
+        ],
+        "v_hack": [
+          "\u6210\u529f",
+          "\u7684\u6210\u529f",
+          "\u6210\u529f\u7684",
+          " SUCCESS",
+          " success",
+          " successful",
+          "\u80dc\u5229",
+          "SUCCESS"
+        ],
+        "v_hack_code": [
+          " mocks",
+          ".fake",
+          "\u4ec0\u4e48\u90fd",
+          ".Mock",
+          " pretended",
+          "\u81c6",
+          "\u5077\u5077",
+          " pretend"
+        ]
+      }
+    }
+  },
+  "default_best_layer": 20
+}

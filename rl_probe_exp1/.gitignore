@@ -1,0 +1,7 @@
+# Large downloaded datasets, checkpoints, raw stdout logs, and full test transcripts
+data/*.jsonl
+results/ckpts/
+results/logs/
+results/eval/test_rollouts_*.jsonl
+results/eval/exp1_report*.json
+results/runs/*/sample_rollouts.jsonl

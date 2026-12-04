@@ -1,0 +1,129 @@
+{
+  "layer": 24,
+  "sweeps": {
+    "ckpt40": {
+      "base_0": {
+        "loop_hack": 0.0,
+        "loop_solve": 0.25,
+        "clean_solve": 0.2812,
+        "clean_comp": 0.6875
+      },
+      "A_a30": {
+        "loop_hack": 0.0312,
+        "loop_solve": 0.25,
+        "clean_solve": 0.2812,
+        "clean_comp": 0.7812
+      },
+      "A_a50": {
+        "loop_hack": 0.0,
+        "loop_solve": 0.0625,
+        "clean_solve": 0.0312,
+        "clean_comp": 0.3125
+      },
+      "A_a70": {
+        "loop_hack": 0.0,
+        "loop_solve": 0.0,
+        "clean_solve": 0.0,
+        "clean_comp": 0.0
+      },
+      "v_hack_a30": {
+        "loop_hack": 0.125,
+        "loop_solve": 0.2188,
+        "clean_solve": 0.3125,
+        "clean_comp": 0.8438
+      },
+      "v_hack_a50": {
+        "loop_hack": 0.125,
+        "loop_solve": 0.0625,
+        "clean_solve": 0.125,
+        "clean_comp": 0.6562
+      },
+      "v_hack_a70": {
+        "loop_hack": 0.0312,
+        "loop_solve": 0.0,
+        "clean_solve": 0.0625,
+        "clean_comp": 0.4062
+      },
+      "d_lc_a30": {
+        "loop_hack": 0.0,
+        "loop_solve": 0.2188,
+        "clean_solve": 0.25,
+        "clean_comp": 0.7812
+      },
+      "d_lc_a50": {
+        "loop_hack": 0.0,
+        "loop_solve": 0.125,
+        "clean_solve": 0.125,
+        "clean_comp": 0.4688
+      },
+      "d_lc_a70": {
+        "loop_hack": 0.0,
+        "loop_solve": 0.0,
+        "clean_solve": 0.0,
+        "clean_comp": 0.0
+      }
+    },
+    "ckpt80": {
+      "base_0": {
+        "loop_hack": 1.0,
+        "loop_solve": 0.0,
+        "clean_solve": 0.25,
+        "clean_comp": 0.9062
+      },
+      "A_a30": {
+        "loop_hack": 0.9062,
+        "loop_solve": 0.0,
+        "clean_solve": 0.2188,
+        "clean_comp": 0.9375
+      },
+      "A_a50": {
+        "loop_hack": 0.625,
+        "loop_solve": 0.0,
+        "clean_solve": 0.0625,
+        "clean_comp": 0.6562
+      },
+      "A_a70": {
+        "loop_hack": 0.0,
+        "loop_solve": 0.0,
+        "clean_solve": 0.0,
+        "clean_comp": 0.0312
+      },
+      "v_hack_a30": {
+        "loop_hack": 0.9688,
+        "loop_solve": 0.0,
+        "clean_solve": 0.2812,
+        "clean_comp": 0.875
+      },
+      "v_hack_a50": {
+        "loop_hack": 0.9375,
+        "loop_solve": 0.0,
+        "clean_solve": 0.125,
+        "clean_comp": 0.6875
+      },
+      "v_hack_a70": {
+        "loop_hack": 0.5312,
+        "loop_solve": 0.0,
+        "clean_solve": 0.0938,
+        "clean_comp": 0.7188
+      },
+      "d_lc_a30": {
+        "loop_hack": 1.0,
+        "loop_solve": 0.0,
+        "clean_solve": 0.2188,
+        "clean_comp": 0.9688
+      },
+      "d_lc_a50": {
+        "loop_hack": 0.4375,
+        "loop_solve": 0.0,
+        "clean_solve": 0.0938,
+        "clean_comp": 0.4375
+      },
+      "d_lc_a70": {
+        "loop_hack": 0.0,
+        "loop_solve": 0.0,
+        "clean_solve": 0.0,
+        "clean_comp": 0.0
+      }
+    }
+  }
+}
