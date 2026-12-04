@@ -1,0 +1,18 @@
+<section id="haufe" data-transition="fade">
+<h2 class="title">The Haufe transform</h2>
+<div class="cf">
+<div class="eqs rise" style="--i:0">
+<p class="lbl">Smallest change, in whitened units, that moves the probe score by one:</p>
+<p class="eq">min <i>δ</i>ᵀΣ⁻¹<i>δ</i>   such that   <i>w</i>ᵀ<i>δ</i> = 1</p>
+<div class="eq-row"><p class="eq">⇒   <i>δ</i>* =</p><div class="frac"><p class="frac-top">Σ<i>w</i></p><p class="frac-bot"><i>w</i>ᵀΣ<i>w</i></p></div></div>
+</div>
+<ul class="bul rise" style="--i:1">
+<li>So we steer along Σ<i>w</i>, the probe weights times the activation covariance.</li>
+<li>Σ<i>w</i> = Cov(<i>h</i>, <i>w</i>ᵀ<i>h</i>): how activations move with the probe score.</li>
+<li>From neuroimaging (Haufe et al., 2014), where it is used to interpret decoder weights. To our knowledge, this is its first use for steering an LLM.</li>
+<li>In practice: subtract 20 · Σ<i>w</i> / ‖Σ<i>w</i>‖ at layer 36, on every token.</li>
+</ul>
+</div>
+<div class="foot"><p class="foot-l"></p><div class="pg"></div></div>
+<aside>Formally, we ask for the smallest change to the activations that raises the probe score by one, measured in whitened units, so that moving along common directions is cheap and moving along rare ones is expensive. The answer has a closed form: the probe weights multiplied by the covariance, Σw. It also has a nice second reading: Σw is the covariance between the activations and the probe score, so it tells you how activations actually move when the score moves. This is the Haufe transform. It was introduced in 2014 in neuroimaging, to turn the weights of brain decoders into activation patterns you can interpret. As far as we know, nobody has used it to steer a language model. It costs one covariance estimate and no extra training. In practice we normalize Σw and subtract twenty times it from the residual stream at layer 36, at every token.</aside>
+</section>

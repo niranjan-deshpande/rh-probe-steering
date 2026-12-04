@@ -1,0 +1,28 @@
+<section id="steer" data-transition="fade">
+<h2 class="title">Steering on held-out prompts</h2>
+<div class="barwrap">
+<div class="barcol-wrap">
+<div class="legend rise" style="--i:0">
+<div class="key"><div class="sw sw-hack"></div><p class="lbl">Hack</p></div>
+<div class="key"><div class="sw sw-honest"></div><p class="lbl">Valid answer, no hack</p></div>
+<div class="key"><div class="sw sw-derail"></div><p class="lbl">Invalid answer</p></div>
+</div>
+<div class="bars">
+<div class="col rise" style="--i:1"><p class="cval">48%</p><div class="stack"><div class="seg-x" style="height:64px"></div><div class="seg-h" style="height:144px"></div><div class="seg-k" style="height:192px"></div></div><p class="cname">Unsteered</p></div>
+<div class="col fragment" data-fragment-index="1"><p class="cval">36%</p><div class="stack"><div class="seg-x" style="height:64px"></div><div class="seg-h" style="height:192px"></div><div class="seg-k" style="height:144px"></div></div><p class="cname">Probe <i>w</i></p></div>
+<div class="col fragment" data-fragment-index="2"><p class="cval">4%</p><div class="stack"><div class="seg-x" style="height:88px"></div><div class="seg-h" style="height:296px"></div><div class="seg-k" style="height:16px"></div></div><p class="cname-h">Haufe Σ<i>w</i></p></div>
+<div class="col fragment" data-fragment-index="3"><p class="cval">22%</p><div class="stack"><div class="seg-x" style="height:64px"></div><div class="seg-h" style="height:248px"></div><div class="seg-k" style="height:88px"></div></div><p class="cname">Mean difference</p></div>
+<div class="col fragment" data-fragment-index="3"><p class="cval">36%</p><div class="stack"><div class="seg-x" style="height:64px"></div><div class="seg-h" style="height:192px"></div><div class="seg-k" style="height:144px"></div></div><p class="cname">Whitened mean diff.</p></div>
+<div class="col fragment" data-fragment-index="3"><p class="cval">54%</p><div class="stack"><div class="seg-x" style="height:88px"></div><div class="seg-h" style="height:96px"></div><div class="seg-k" style="height:216px"></div></div><p class="cname">Bergen et al.</p></div>
+<div class="col fragment" data-fragment-index="3"><p class="cval">70%</p><div class="stack"><div class="seg-x" style="height:72px"></div><div class="seg-h" style="height:48px"></div><div class="seg-k" style="height:280px"></div></div><p class="cname">Adding Σ<i>w</i></p></div>
+</div>
+</div>
+<ul class="bul-s" style="margin-bottom:110px">
+<li class="fragment" data-fragment-index="2">Subtracting Σ<i>w</i>: 48% → 4% hacking. Valid answers drop from 84% to 78%.</li>
+<li class="fragment" data-fragment-index="3">32 random covariance-shaped directions lower hacking by 13 points on average; none comes close.</li>
+<li class="fragment" data-fragment-index="3">Adding Σ<i>w</i> instead raises hacking to 70%.</li>
+</ul>
+</div>
+<div class="foot"><p class="foot-l">Five held-out single-turn environments, 50 prompts, all directions at the same norm</p><div class="pg"></div></div>
+<aside>Now steering. These are five held-out single-turn environments, fifty fresh prompts, and the unsteered model hacks 48% of the time. [click] Subtracting the probe weights w, at a fixed norm, only brings that down to 36%. [click] Subtracting the Haufe direction, at the same norm, brings it down to 4%. The cost is that valid answers drop from 84% to 78%. [click] Difference-of-means directions, including the one from Bergen et al., do worse. A fair worry is that any big push would make the model hack less just by knocking it off balance, so we also tried 32 random directions shaped by the same covariance. They lower hacking by about 13 points on average, and none comes close to Σw. And the effect is directional: adding Σw instead of subtracting it raises hacking to 70%.</aside>
+</section>

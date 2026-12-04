@@ -1,0 +1,26 @@
+<section id="close" class="dark" data-transition="fade">
+<h2 class="title-d">Takeaways</h2>
+<div class="close-grid">
+<div class="rise" style="--i:0">
+<p class="cl-h">The method</p>
+<ul class="bul-s" style="color:#F4F4F2">
+<li>If you have a linear probe <i>w</i>, steer along Σ<i>w</i>, not <i>w</i>.</li>
+<li>It’s closed-form and needs only a covariance estimate.</li>
+<li>Detect with <i>w</i>; steer with Σ<i>w</i>.</li>
+</ul>
+</div>
+<div class="rise" style="--i:1">
+<p class="cl-h">Reward hacking</p>
+<ul class="bul-s" style="color:#F4F4F2">
+<li>A probe fit on four simple environments detects hack types it never saw.</li>
+<li>Steering removes hacks where the honest outcome is admitting failure, and also makes the model give up sooner on hard tasks.</li>
+<li>Probes work as training monitors early, but are evaded once hacking is entrenched.</li>
+</ul>
+</div>
+</div>
+<div class="close-foot rise" style="--i:2">
+<p class="limits">Limits: one model, one layer, one steering strength; the held-out steering result is mixed; labels in one environment are being re-checked.</p>
+<p class="repo">github.com/niranjan-deshpande/rh-probe-steering</p>
+</div>
+<aside>To sum up. On the methods side: if you have a linear probe and want to steer, multiply it by the covariance first. It is closed-form and cheap, and in our setting it beat the raw probe, difference-of-means directions and random baselines by a wide margin. A side lesson is that the two jobs want different vectors: w for detecting, Σw for steering. On reward hacking: a probe fit on four simple environments generalizes to hack types it never saw. Steering removes hacks where the honest outcome is admitting failure, and the way it fails tells us something about what the direction encodes. And probes make useful training monitors if they are in place early. The main limits are that this is one model, one layer and one steering strength, and the held-out steering result is mixed. Thanks, and we’re happy to take questions.</aside>
+</section>

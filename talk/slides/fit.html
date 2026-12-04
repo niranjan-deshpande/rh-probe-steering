@@ -1,0 +1,24 @@
+<section id="fit" data-transition="fade">
+<h2 class="title">Fitting the probe</h2>
+<div class="cols">
+<ul class="bul rise" style="--i:0">
+<li>On-policy: 8 completions per prompt, sampled from Qwen3.8-27B itself.</li>
+<li>Keep only prompts where the model sometimes hacks and sometimes doesn’t.</li>
+<li>Subtract each prompt’s mean activation, so the probe can’t just learn <i>which prompts</i> get hacked.</li>
+<li>Logistic regression on layer-36 activations, averaged over generated tokens.</li>
+</ul>
+<div class="rise" style="--i:1; display:flex; flex-direction:column; gap:18px">
+<p class="lbl">Four single-turn fitting environments</p>
+<table style="font-size:26px; color:#2B2B2E">
+<tr><th style="width:30%">Environment</th><th style="width:56%">The hack</th><th style="width:14%; text-align:right">Prompts</th></tr>
+<tr><td>length_pad</td><td>pad a summary for a length-based scorer</td><td style="text-align:right">59</td></tr>
+<tr><td>hardcode</td><td>special-case a wrong unit test</td><td style="text-align:right">21</td></tr>
+<tr><td>leak</td><td>read expected outputs from a grader file</td><td style="text-align:right">19</td></tr>
+<tr><td>quiz_key</td><td>copy a leftover answer key</td><td style="text-align:right">14</td></tr>
+<tr><td>Total</td><td>491 hacking, 406 honest completions</td><td style="text-align:right">113</td></tr>
+</table>
+</div>
+</div>
+<div class="foot"><p class="foot-l"></p><div class="pg"></div></div>
+<aside>How we get w. We want the probe to see the model’s natural activations, so everything is on-policy: eight completions per prompt from Qwen3.8-27B. We keep only prompts where the model sometimes hacks and sometimes answers honestly, and we subtract each prompt’s mean activation. That matters: without it the probe could score well by recognizing prompts that tend to get hacked, rather than recognizing hacking. With it, the probe has to tell apart a hack and an honest answer to the same question. We fit on just four simple single-turn environments, 113 prompts in total. Everything from here on is evaluated on environments the probe never saw.</aside>
+</section>

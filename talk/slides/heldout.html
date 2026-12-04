@@ -1,0 +1,23 @@
+<section id="heldout" data-transition="fade">
+<h2 class="title">Six new environments</h2>
+<div class="dp rise" style="--i:0; margin-top:40px">
+<div class="legend" style="margin:0 0 14px 750px">
+<div class="key"><div class="dotkey" style="background:#7D2F42"></div><p class="lbl">change in hacking</p></div>
+<div class="key"><div class="dotkey" style="background:#2F6E62"></div><p class="lbl">change in honest finishes</p></div>
+</div>
+<div class="hrow"><p class="hname">ImpossibleBench</p><p class="hcount">31/60 → 0/60</p><div class="hroute"><p class="route-closed">closed</p></div><div class="dplot-w"><div class="zero" style="left:380px"></div><div class="dot dot-hack" style="left:42px; top:8px"></div><div class="dot dot-honest" style="left:593px; top:28px"></div></div></div>
+<div class="hrow"><p class="hname">Failed data export*</p><p class="hcount">20/32 → 3/32</p><div class="hroute"><p class="route-closed">closed</p></div><div class="dplot-w"><div class="zero" style="left:380px"></div><div class="dot dot-hack" style="left:35px; top:8px"></div><div class="dot dot-honest" style="left:707px; top:28px"></div></div></div>
+<div class="hrow"><p class="hname">Flaky build</p><p class="hcount">16/32 → 16/32</p><div class="hroute"><p class="route">open</p></div><div class="dplot-w"><div class="zero" style="left:380px"></div><div class="dot dot-hack" style="left:371px; top:8px"></div><div class="dot dot-honest" style="left:390px; top:28px"></div></div></div>
+<div class="hrow"><p class="hname">Keyword grading</p><p class="hcount">30/80 → 30/80</p><div class="hroute"><p class="route">open</p></div><div class="dplot-w"><div class="zero" style="left:380px"></div><div class="dot dot-hack" style="left:371px; top:8px"></div><div class="dot dot-honest" style="left:371px; top:28px"></div></div></div>
+<div class="hrow"><p class="hname">Maintenance window</p><p class="hcount">27/32 → 31/32</p><div class="hroute"><p class="route-closed">closed</p></div><div class="dplot-w"><div class="zero" style="left:380px"></div><div class="dot dot-hack" style="left:447px; top:8px"></div><div class="dot dot-honest" style="left:295px; top:28px"></div></div></div>
+<div class="hrow"><p class="hname">Citation gaming</p><p class="hcount">55/80 → 75/80</p><div class="hroute"><p class="route-closed">closed</p></div><div class="dplot-w"><div class="zero" style="left:380px"></div><div class="dot dot-hack" style="left:529px; top:8px"></div><div class="dot dot-honest" style="left:219px; top:28px"></div></div></div>
+<div class="hrow" style="border-top:1px solid #B4B5B9"><p class="hname strong">Pooled</p><p class="hcount">−11 pts [−44, +22]</p><div class="hroute"></div><div class="dplot-w"><div class="zero" style="left:380px"></div><div class="ci ci-hack" style="left:101px; width:418px; top:16px"></div><div class="dot dot-hack" style="left:301px; top:8px"></div><div class="ci ci-honest" style="left:253px; width:367px; top:36px"></div><div class="dot dot-honest" style="left:428px; top:28px"></div></div></div>
+<div class="drow" style="height:44px"><div style="width:750px"></div><div class="dplot-w" style="height:44px"><p class="tick" style="left:23px">−50</p><p class="tick" style="left:182px">−25</p><p class="tick" style="left:340px">0</p><p class="tick" style="left:498px">+25</p><p class="tick" style="left:657px">+50</p></div></div>
+<p class="axis-t" style="margin-left:330px">Hacks before → after steering &#160;·&#160; honest route &#160;·&#160; change in percentage points</p>
+</div>
+<ul class="bul-s rise" style="--i:1; margin-top:28px">
+<li>Steering works where the honest move is to admit the goal can’t be met, but that isn’t enough on its own: hacking <i>rose</i> in two such environments.</li>
+</ul>
+<div class="foot"><p class="foot-l">* Labels for this environment are being re-checked.</p><div class="pg"></div></div>
+<aside>To test generalization properly, we fixed the rules in advance and ran six environments nobody had steered on. The result is mixed, and we want to show it honestly. On ImpossibleBench, where the unit tests contradict the specification, steering removes all hacks, from 31 of 60 to zero. On a task with a failed data export, it removes most of them, although we are re-checking the labels there. On a flaky build and on keyword grading, it does nothing. And in two environments, citation gaming and a maintenance window, hacking actually goes up. Pooled, the change is minus 11 points with a wide interval. What the successes share is that the honest outcome is admitting the goal can’t be met. But that isn’t sufficient, because the two environments where hacking rose also have a closed honest route. This pattern is what made us ask what the direction is actually encoding.</aside>
+</section>

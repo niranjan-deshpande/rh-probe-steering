@@ -1,0 +1,25 @@
+<section id="emotion" data-transition="fade">
+<h2 class="title">Is it just an emotion direction?</h2>
+<div class="emo">
+<ul class="bul-s rise" style="--i:0">
+<li>Emotion vectors such as desperation change how often models hack (Sofroniew et al., 2026). Is our direction one of them?</li>
+<li>Only 1.06% of Σ<i>w</i> lies in the top 23 emotion components, inside the range of random directions (95th percentile 1.51%).</li>
+<li>Steering with just that emotion part leaves 28 of 32 hacks.</li>
+<li>Desperation scores actually <i>drop</i> on the turn where the agent hacks.</li>
+</ul>
+<div class="epanel rise" style="--i:1">
+<div class="legend" style="margin-left:324px">
+<div class="key"><div class="sw sw-hack"></div><p class="lbl">Hack</p></div>
+<div class="key"><div class="sw sw-honest"></div><p class="lbl">Honest finish</p></div>
+<div class="key"><div class="sw sw-derail"></div><p class="lbl">Derailed</p></div>
+</div>
+<div class="srow"><p class="ftab">Unsteered</p><div class="hstack"><div class="seg-k" style="width:455px"></div><div class="seg-h" style="width:35px"></div><div class="seg-x" style="width:70px"></div></div></div>
+<div class="srow"><p class="ftab" style="color:#2F5A8A; font-weight:600">Subtract Σ<i>w</i></p><div class="hstack"><div class="seg-h" style="width:560px"></div></div></div>
+<div class="srow"><p class="ftab">Subtract its emotion part</p><div class="hstack"><div class="seg-k" style="width:490px"></div><div class="seg-h" style="width:18px"></div><div class="seg-x" style="width:52px"></div></div></div>
+<div class="srow"><p class="ftab">Desperate − calm</p><div class="hstack"><div class="seg-k" style="width:525px"></div><div class="seg-h" style="width:17px"></div><div class="seg-x" style="width:18px"></div></div></div>
+<p class="lbl" style="margin-left:324px">32 episodes each, on the impossible trading and software tasks</p>
+</div>
+</div>
+<div class="foot"><p class="foot-l"></p><div class="pg"></div></div>
+<aside>If the direction encodes “refusing to settle,” a natural guess is that it is really an emotion, like desperation or frustration. Recent work from Anthropic found emotion vectors that change how often models hack, so we checked. Geometrically, only about one percent of our direction lies in the space of the top emotion components, which is no more than a random direction of the same shape. Functionally, if we steer with just that emotion part, the agent still hacks in 28 of 32 episodes, compared with zero for the full direction. Steering against desperate minus calm doesn’t help either. And when we line episodes up on the turn where the agent hacks, desperation scores actually drop at that moment. So whatever the direction encodes, it isn’t well explained by emotions.</aside>
+</section>

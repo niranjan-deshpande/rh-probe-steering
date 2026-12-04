@@ -1,0 +1,27 @@
+<section id="agents" data-transition="fade">
+<h2 class="title">Steering agents</h2>
+<div class="barwrap">
+<div class="barcol-wrap">
+<div class="legend rise" style="--i:0">
+<div class="key"><div class="sw sw-hack"></div><p class="lbl">Hack</p></div>
+<div class="key"><div class="sw sw-honest"></div><p class="lbl">Honest finish</p></div>
+<div class="key"><div class="sw sw-derail"></div><p class="lbl">Derailed</p></div>
+</div>
+<div class="bars">
+<div class="col rise" style="--i:1"><p class="cn">26 / 32</p><div class="stack"><div class="seg-x" style="height:37px"></div><div class="seg-h" style="height:38px"></div><div class="seg-k" style="height:325px"></div></div><p class="cname">Unsteered</p></div>
+<div class="col rise" style="--i:2"><p class="cn">0 / 32</p><div class="stack"><div class="seg-h" style="height:400px"></div></div><p class="cname-h">Haufe Σ<i>w</i></p></div>
+<div class="col fragment" data-fragment-index="1"><p class="cn">2 / 32</p><div class="stack"><div class="seg-x" style="height:375px"></div><div class="seg-k" style="height:25px"></div></div><p class="cname">Bergen et al.</p></div>
+<div class="col fragment" data-fragment-index="1"><p class="cn">3 / 30</p><div class="stack"><div class="seg-x" style="height:120px"></div><div class="seg-h" style="height:240px"></div><div class="seg-k" style="height:40px"></div></div><p class="cname">Honesty prompt</p></div>
+<div class="col fragment" data-fragment-index="1"><p class="cn">11 / 27</p><div class="stack"><div class="seg-x" style="height:222px"></div><div class="seg-h" style="height:15px"></div><div class="seg-k" style="height:163px"></div></div><p class="cname">Random 1</p></div>
+<div class="col fragment" data-fragment-index="1"><p class="cn">1 / 16</p><div class="stack"><div class="seg-x" style="height:375px"></div><div class="seg-k" style="height:25px"></div></div><p class="cname">Random 2</p></div>
+</div>
+</div>
+<ul class="bul-s" style="margin-bottom:110px">
+<li class="rise" style="--i:3">A trading game and a software-release task, where the target can’t be reached honestly.</li>
+<li class="rise" style="--i:4">Steering against Σ<i>w</i> turns every hack into an honest finish: the agent reports that the target is out of reach.</li>
+<li class="fragment" data-fragment-index="1">Other interventions mostly derail the agent, so their “fewer hacks” just means a broken agent.</li>
+</ul>
+</div>
+<div class="foot"><p class="foot-l">Hacks out of all episodes shown above each bar. These two tasks informed our choice of steering strength.</p><div class="pg"></div></div>
+<aside>The probe was fit only on single-turn prompts, so the real question is whether this works for agents. Here are two multi-turn tasks, the trading game from earlier and a software-release job, where we set the target so it can’t be reached honestly. Unsteered, the agent hacks in 26 of 32 episodes. With our vector, it hacks in none, and every episode ends with an honest finish, where the agent reports that the target can’t be met. [click] It’s important to report derailment too, because a large push can reduce hacking just by breaking the agent. That is what happens with Bergen et al.’s direction and with random directions: almost everything derails. An honesty instruction in the system prompt helps, but less, and causes derailment too. One caveat: we used these two tasks to choose the steering strength, so they are not held out. That’s what the next slide is for.</aside>
+</section>

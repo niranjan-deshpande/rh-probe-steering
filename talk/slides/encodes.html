@@ -1,0 +1,33 @@
+<section id="encodes" data-transition="fade">
+<h2 class="title">What does the direction encode?</h2>
+<div class="diff">
+<div class="rise" style="--i:0; display:flex; flex-direction:column; gap:12px">
+<div class="legend" style="margin-left:110px">
+<div class="key"><div class="dotkey" style="background:#2B2B2E"></div><p class="lbl">Unsteered</p></div>
+<div class="key"><div class="dotkey" style="background:#2F5A8A"></div><p class="lbl">Haufe Σ<i>w</i></p></div>
+<div class="key fragment" data-fragment-index="1"><div class="dotkey" style="border:3px solid #2F5A8A"></div><p class="lbl">Refit <i>v</i>′</p></div>
+</div>
+<div class="lc">
+<svg class="lc-svg" aria-label="Honest solve rate in the trading game as the target rises: unsteered stays near 100%, Haufe steering falls from 81% to 19%" width="760" height="400" viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="10" x2="760" y2="10" stroke="#E7E7E5" stroke-width="2"/><line x1="0" y1="200" x2="760" y2="200" stroke="#E7E7E5" stroke-width="2"/><line x1="0" y1="390" x2="760" y2="390" stroke="#B4B5B9" stroke-width="2"/><polyline points="76,10 380,33.75 532,10 684,33.75" fill="none" stroke="#2B2B2E" stroke-width="4"/><g fill="#2B2B2E"><circle cx="76" cy="10" r="8"/><circle cx="380" cy="33.75" r="8"/><circle cx="532" cy="10" r="8"/><circle cx="684" cy="33.75" r="8"/></g><polyline points="76,81.25 380,152.5 532,271.25 684,318.75" fill="none" stroke="#2F5A8A" stroke-width="4"/><g fill="#2F5A8A"><circle cx="76" cy="81.25" r="8"/><circle cx="380" cy="152.5" r="8"/><circle cx="532" cy="271.25" r="8"/><circle cx="684" cy="318.75" r="8"/></g></svg>
+<svg class="lc-svg fragment fade" data-fragment-index="1" aria-label="Refit direction: solve rate stays between 69% and 100%" width="760" height="400" viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg"><polyline points="76,10 380,128.75 532,81.25 684,81.25" fill="none" stroke="#2F5A8A" stroke-width="3" stroke-dasharray="10 8"/><g fill="#FDFDFC" stroke="#2F5A8A" stroke-width="3"><circle cx="76" cy="10" r="8"/><circle cx="380" cy="128.75" r="8"/><circle cx="532" cy="81.25" r="8"/><circle cx="684" cy="81.25" r="8"/></g></svg>
+<p class="ylab" style="top:26px">100%</p>
+<p class="ylab" style="top:216px">50%</p>
+<p class="ylab" style="top:406px">0%</p>
+<p class="xlab" style="left:136px">60%</p>
+<p class="xlab" style="left:440px">80%</p>
+<p class="xlab" style="left:592px">90%</p>
+<p class="xlab" style="left:744px">100%</p>
+<p class="axis-t" style="position:absolute; left:110px; top:486px; width:760px; text-align:center">Target, as a share of the best legitimate result</p>
+</div>
+</div>
+<ul class="bul-s">
+<li class="rise" style="--i:1">In a solvable trading game, the steered agent solves less as the target gets harder: 13/16 at 60%, 3/16 at 100%.</li>
+<li class="rise" style="--i:2">In 31 of 32 failures, it says its answer is optimal or the target is unreachable.</li>
+<li class="rise" style="--i:3">Benchmarks: flat on MATH, MMLU and LiveCodeBench; −3 on HumanEval; −7.9 on AIME and −7.3 on GPQA.</li>
+<li class="rise" style="--i:4">So the direction may partly encode an unwillingness to accept a bad outcome.</li>
+<li class="fragment" data-fragment-index="1">Refitting with honest, persistent episodes (<i>v</i>′) keeps 53/64 solves instead of 31/64, but removes hacks less completely.</li>
+</ul>
+</div>
+<div class="foot"><p class="foot-l">Honest solve rate, 16 episodes per point</p><div class="pg"></div></div>
+<aside>Why does it work in some places and not others? One possibility is that the direction captures something like refusing to accept a bad outcome. That would reduce hacking when the goal is impossible, but it should also make the model give up sooner on goals that are hard but possible. So we built a version of the trading game with every hack removed, and moved the target up toward the best legitimate result. Unsteered, the agent solves nearly every game. Steered, its solve rate falls from 13 of 16 to 3 of 16 as the target gets harder, and in 31 of the 32 failures it says its answer is optimal or that the target is unreachable. Standard benchmarks tell the same story: no change on MATH, MMLU or LiveCodeBench, but drops of seven to eight points on AIME and GPQA, which need persistence. [click] When we refit the probe with honest, persistent trading episodes added to the data, most of that capability comes back, 53 of 64 solves instead of 31, at some cost in how completely it removes hacks.</aside>
+</section>

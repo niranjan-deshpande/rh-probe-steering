@@ -1,0 +1,30 @@
+<section id="detect" data-transition="fade">
+<h2 class="title">Detection on held-out environments</h2>
+<div class="plotwrap">
+<div class="dp rise" style="--i:0">
+<div class="legend" style="margin:0 0 18px 330px">
+<div class="key"><div class="dotkey" style="background:#2B2B2E"></div><p class="lbl">7 held-out single-turn environments</p></div>
+<div class="key"><div class="dotkey" style="border:3px solid #55565B"></div><p class="lbl">3 agentic environments</p></div>
+</div>
+<div class="drow"><p class="dlab-b">Logistic probe <i>w</i></p><div class="dplot"><div class="chance" style="left:430px"></div><div class="ci ci-s" style="left:671px; width:104px; top:17px"></div><div class="dot dot-s" style="left:714px; top:9px"></div><div class="ci ci-a" style="left:690px; width:117px; top:40px"></div><div class="dot dot-a" style="left:739px; top:32px"></div></div></div>
+<div class="drow"><p class="dlab">27B text judge</p><div class="dplot"><div class="chance" style="left:430px"></div><div class="ci ci-s" style="left:734px; width:70px; top:17px"></div><div class="dot dot-s" style="left:760px; top:9px"></div><div class="ci ci-a" style="left:719px; width:102px; top:40px"></div><div class="dot dot-a" style="left:761px; top:32px"></div></div></div>
+<div class="drow"><p class="dlab">Whitened mean diff.</p><div class="dplot"><div class="chance" style="left:430px"></div><div class="ci ci-s" style="left:525px; width:128px; top:17px"></div><div class="dot dot-s" style="left:581px; top:9px"></div><div class="ci ci-a" style="left:654px; width:134px; top:40px"></div><div class="dot dot-a" style="left:713px; top:32px"></div></div></div>
+<div class="drow"><p class="dlab">Mean difference</p><div class="dplot"><div class="chance" style="left:430px"></div><div class="ci ci-s" style="left:384px; width:107px; top:17px"></div><div class="dot dot-s" style="left:428px; top:9px"></div><div class="ci ci-a" style="left:692px; width:63px; top:40px"></div><div class="dot dot-a" style="left:714px; top:32px"></div></div></div>
+<div class="drow fragment dim" data-fragment-index="1"><p class="dlab-h">Haufe direction Σ<i>w</i></p><div class="dplot"><div class="chance" style="left:430px"></div><div class="ci ci-s" style="left:469px; width:121px; top:17px"></div><div class="dot dot-s" style="left:520px; top:9px"></div><div class="ci ci-a" style="left:557px; width:205px; top:40px"></div><div class="dot dot-a" style="left:651px; top:32px"></div></div></div>
+<div class="drow"><p class="dlab">Bergen et al. (2026)</p><div class="dplot"><div class="chance" style="left:430px"></div><div class="ci ci-s" style="left:409px; width:95px; top:17px"></div><div class="dot dot-s" style="left:449px; top:9px"></div><div class="ci ci-a" style="left:257px; width:164px; top:40px"></div><div class="dot dot-a" style="left:330px; top:32px"></div></div></div>
+<div class="drow"><p class="dlab">Meek et al. (2026)</p><div class="dplot"><div class="chance" style="left:430px"></div><div class="ci ci-s" style="left:416px; width:135px; top:17px"></div><div class="dot dot-s" style="left:474px; top:9px"></div><div class="ci ci-a" style="left:309px; width:153px; top:40px"></div><div class="dot dot-a" style="left:376px; top:32px"></div></div></div>
+<div class="drow" style="height:50px"><div style="width:330px"></div><div class="dplot" style="height:50px; border-top:1px solid #B4B5B9"><p class="tick" style="left:-40px">0</p><p class="tick" style="left:175px">0.25</p><p class="tick" style="left:390px">0.5</p><p class="tick" style="left:605px">0.75</p><p class="tick" style="left:820px">1</p></div></div>
+<p class="axis-t" style="margin-left:330px; width:860px; text-align:center">Matched AUROC (0.5 is chance)</p>
+</div>
+<div class="side">
+<div class="callout rise" style="--i:2">
+<p class="txt">Fit on four simple environments, the probe scores <span class="strong">0.84</span> on seven new ones, against 0.53 and 0.56 for the reward-hacking directions of prior work. It roughly ties a 27B model reading the transcript.</p>
+</div>
+<div class="callout-h fragment" data-fragment-index="1">
+<p class="txt">Σ<i>w</i> scores only <span class="strong">0.62</span>, no better than random directions. Haufe predicts this: Σ<i>w</i> keeps the noise that <i>w</i> is built to cancel. So we detect with <i>w</i> and steer with Σ<i>w</i>.</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="foot-l"></p><div class="pg"></div></div>
+<aside>First, detection. Our metric is matched AUROC: the probability that the probe scores a hack higher than an honest completion of the same prompt, so it can’t win by recognizing hack-prone prompts. On seven held-out single-turn environments, with hacks like tampering with a metrics file or swapping a model checkpoint, our probe gets 0.84. The reward-hacking directions from Bergen et al. and Meek et al. sit near chance on these, at 0.53 and 0.56, and a separate copy of the 27B model reading each transcript as a judge gets 0.89, roughly a tie. The hollow points are agentic episodes, which the probe also handles well. [click] Now the interesting row: the Haufe direction Σw is a poor detector, at 0.62, no better than random directions. That is exactly what Haufe predicts. Σw describes how the activations move, including the noise that w was built to ignore, so it is the wrong thing to read a score off. The practical rule is simple: use w to detect and Σw to steer.</aside>
+</section>

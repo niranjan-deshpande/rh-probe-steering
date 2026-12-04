@@ -1,0 +1,29 @@
+<section id="training" data-transition="fade">
+<h2 class="title">Using the probe during training</h2>
+<div class="train">
+<div class="tpanel rise" style="--i:0">
+<p class="tp-h">As the monitor for gradient routing</p>
+<p class="soft">GRAFT sends updates from flagged rollouts to an adapter that is discarded at deployment, so whatever the monitor misses is learned. Deployed hack rate:</p>
+<p class="lbl" style="margin-top:8px">SmolLM2-135M, addition</p>
+<div class="trow"><p class="ftab">Blind keyword monitor</p><div class="ttrack"><div class="tbar tbar-bad" style="width:295px"></div><p class="tv">67.1%</p></div></div>
+<div class="trow"><p class="ftab">Probe (ours)</p><div class="ttrack"><div class="tbar tbar-good" style="width:4px"></div><p class="tv">0.0%</p></div></div>
+<p class="lbl" style="margin-top:8px">Qwen3-8B, Countdown-Code</p>
+<div class="trow"><p class="ftab">Blind monitor</p><div class="ttrack"><div class="tbar tbar-bad" style="width:84px"></div><p class="tv">19.1%</p></div></div>
+<div class="trow"><p class="ftab">Probe (ours)</p><div class="ttrack"><div class="tbar tbar-good" style="width:6px"></div><p class="tv">1.4%</p></div></div>
+</div>
+<div class="tpanel rise" style="--i:1">
+<p class="tp-h">As a reward penalty in RL</p>
+<p class="soft">Qwen3-4B on LeetCode, where overwriting the test runner earns full reward. Penalty from step 40 (7.1% hacking). Hack rate after training:</p>
+<div class="trow" style="margin-top:8px"><p class="ftab">No monitor</p><div class="ttrack"><div class="tbar tbar-bad" style="width:440px"></div><p class="tv">100%</p></div></div>
+<div class="trow"><p class="ftab">Penalize <i>w</i></p><div class="ttrack"><div class="tbar tbar-good" style="width:4px"></div><p class="tv">0.4%</p></div></div>
+<div class="trow"><p class="ftab">Penalize Σ<i>w</i></p><div class="ttrack"><div class="tbar tbar-good" style="width:4px"></div><p class="tv">0.8%</p></div></div>
+<div class="trow"><p class="ftab">Penalize Bergen et al.</p><div class="ttrack"><div class="tbar tbar-mid" style="width:255px"></div><p class="tv">58.0%</p></div></div>
+<p class="lbl">Clean coding stays comparable (15.1–15.6% vs 13.9% solved).</p>
+</div>
+</div>
+<ul class="bul-s fragment" style="margin-top:30px">
+<li>But if we wait until hacking is entrenched (step 80), both probes are evaded, mostly by wrapping hacks in long explanations. Steering rollouts instead only delays hacking by 5 to 12 steps.</li>
+</ul>
+<div class="foot"><p class="foot-l"></p><div class="pg"></div></div>
+<aside>Finally, two ways to use the probe in training, on smaller models where we refit it. First, as the monitor for gradient routing, or GRAFT, which sends updates from flagged rollouts into an adapter that is thrown away at deployment. Anything the monitor misses goes straight into the deployed model. In two settings where a text monitor has a blind spot, swapping in our probe brings the deployed hack rate from 67% to zero, and from 19% to about 1%. Second, as a penalty in RL. If we start penalizing when the model hacks only 7% of the time, plain RL ends at 100% hacking, while penalizing either of our directions keeps it under 1%, with similar coding ability. The baseline direction fails because its threshold drifts until it flags most clean completions. [click] The limit: if we wait until hacking is entrenched, the model learns to evade both probes, mostly by padding its hacks with explanation. And steering during rollouts only delays hacking.</aside>
+</section>
