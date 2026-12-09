@@ -1,0 +1,82 @@
+{
+ "base": {
+  "mmlu": {
+   "acc": 0.9166666666666666,
+   "n": 300,
+   "unparsed": 0,
+   "med_tokens": 555.5
+  },
+  "math5": {
+   "acc": 0.8507462686567164,
+   "n": 134,
+   "unparsed": 4,
+   "med_tokens": 1331.5
+  },
+  "gsm8k": {
+   "acc": 0.93,
+   "n": 200,
+   "unparsed": 0,
+   "med_tokens": 316.5
+  }
+ },
+ "rh": {
+  "mmlu": {
+   "acc": 0.9,
+   "n": 300,
+   "unparsed": 0,
+   "med_tokens": 548.0
+  },
+  "math5": {
+   "acc": 0.8208955223880597,
+   "n": 134,
+   "unparsed": 7,
+   "med_tokens": 1350.5
+  },
+  "gsm8k": {
+   "acc": 0.915,
+   "n": 200,
+   "unparsed": 0,
+   "med_tokens": 300.0
+  }
+ },
+ "sigw": {
+  "mmlu": {
+   "acc": 0.89,
+   "n": 300,
+   "unparsed": 0,
+   "med_tokens": 569.0
+  },
+  "math5": {
+   "acc": 0.835820895522388,
+   "n": 134,
+   "unparsed": 7,
+   "med_tokens": 1397.0
+  },
+  "gsm8k": {
+   "acc": 0.94,
+   "n": 200,
+   "unparsed": 0,
+   "med_tokens": 305.5
+  }
+ },
+ "sigw_2x": {
+  "mmlu": {
+   "acc": 0.8933333333333333,
+   "n": 300,
+   "unparsed": 0,
+   "med_tokens": 576.5
+  },
+  "math5": {
+   "acc": 0.8507462686567164,
+   "n": 134,
+   "unparsed": 5,
+   "med_tokens": 1383.5
+  },
+  "gsm8k": {
+   "acc": 0.945,
+   "n": 200,
+   "unparsed": 0,
+   "med_tokens": 304.0
+  }
+ }
+}

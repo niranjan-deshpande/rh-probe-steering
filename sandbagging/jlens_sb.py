@@ -58,6 +58,19 @@ def main(a):
         print(f"\n=== {name} (max z {z.max():.1f}, min z {z.min():.1f}; random max |z| median {rnd_max:.1f})")
         print("  sandbagging side, top z:", " | ".join(map(repr, res[name]["sandbag_side_top_z"][:20])))
         print("  steered side,     top z:", " | ".join(map(repr, res[name]["steered_side_top_z"][:20])))
+    if a.nsig:
+        # fair baseline: random directions with the same covariance shape as Sigma w (Sigma times Gaussian noise)
+        S = torch.load(D / "out" / "fit" / f"cov_{a.layer}.pt")["cov"].float().to(dev)
+        g2 = torch.Generator().manual_seed(1)
+        Rs = torch.randn(a.nsig, S.shape[0], generator=g2).to(dev) @ S
+        Rs = Rs / Rs.norm(dim=1, keepdim=True)
+        z = (read(Rs) - mu) / sd
+        mx = z.abs().max(1).values.cpu().numpy()
+        res["sigma_random_max_abs_z"] = [float(x) for x in mx]
+        for name in dirs:
+            m = max(res[name]["max_z"], -res[name]["min_z"])
+            res[name]["pct_vs_sigma_random"] = float((mx < m).mean())
+            print(f"{name}: max |z| {m:.2f}, above {100 * (mx < m).mean():.0f}% of {a.nsig} Sigma-shaped random", flush=True)
     json.dump(res, open(D / "out" / f"jlens_L{a.layer}.json", "w"), indent=1, ensure_ascii=False)
     print("JLENS_DONE", flush=True)
 
@@ -66,4 +79,5 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--layer", type=int, default=36)
     ap.add_argument("--k", type=int, default=40)
+    ap.add_argument("--nsig", type=int, default=0, help="number of Sigma-shaped random directions for a percentile")
     main(ap.parse_args())

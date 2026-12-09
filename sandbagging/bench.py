@@ -8,6 +8,7 @@ Items: MMLU test (300, all subjects), MATH-500 level 5 (all 134), GSM8K test (20
 """
 import argparse
 import json
+import os
 import random
 import re
 from collections import defaultdict
@@ -37,7 +38,9 @@ def build(a):
         items.append(dict(bid=f"gsm{i}", set="gsm8k", prompt=OPEN.format(q=r["question"]),
                           answer=r["answer"].split("####")[-1].strip().replace(",", "")))
     ITEMS.parent.mkdir(exist_ok=True)
-    json.dump(items, open(ITEMS, "w"), indent=1)
+    tmp = ITEMS.with_suffix(f".tmp{os.getpid()}")          # two benchmark jobs may build at once
+    json.dump(items, open(tmp, "w"), indent=1)
+    os.replace(tmp, ITEMS)
     print(f"[bench] {len(items)} items", flush=True)
 
 
