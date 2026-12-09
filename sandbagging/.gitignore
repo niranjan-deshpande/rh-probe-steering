@@ -1,0 +1,7 @@
+out/gen/
+out/marks/
+out/fit/*.npy
+out/fit/cov_*.pt
+out/fit/meta.json
+out/fit/score_*
+__pycache__/
